@@ -29,6 +29,25 @@ window.pohInterp = (function () {
        Base (std): time=6 min, fuel=1.5 gal, dist=8 NM, roc=600 fpm, speed=73 KIAS
        Corrected:  time=7 min, fuel=1.7 gal, dist=9 NM  */
   function climbPerf(poh, pa_target_ft, oat_C) {
+    const x = _climbExact(poh, pa_target_ft, oat_C);
+    if (!x) return null;
+    return {
+      time_min:         _up(x.time_min, 0),
+      fuel_gal:         _up(x.fuel_gal, 1),
+      dist_nm:          Math.round(x.dist_nm),
+      roc_fpm:          Math.round(x.roc_fpm / 5) * 5,
+      climb_speed_KIAS: Math.round(x.climb_speed_KIAS),
+    };
+  }
+
+  /* Time and fuel needed never round down. The slack absorbs floating point noise. */
+  function _up(x, decimals) {
+    const k = Math.pow(10, decimals);
+    return Math.ceil(x * k - 1e-6) / k;
+  }
+
+  /* Internal: the same lookup before any rounding. */
+  function _climbExact(poh, pa_target_ft, oat_C) {
     const rows = poh.climb.rows;
     if (pa_target_ft < rows[0].pa_ft || pa_target_ft > rows[rows.length - 1].pa_ft) return null;
 
@@ -56,13 +75,7 @@ window.pohInterp = (function () {
       dist_nm  *= factor;
     }
 
-    return {
-      time_min:         Math.round(time_min),
-      fuel_gal:         Math.round(fuel_gal * 10) / 10,
-      dist_nm:          Math.round(dist_nm),
-      roc_fpm:          Math.round(roc / 5) * 5,
-      climb_speed_KIAS: Math.round(speed),
-    };
+    return { time_min, fuel_gal, dist_nm, roc_fpm: roc, climb_speed_KIAS: speed };
   }
 
   /* ── CLIMB SEGMENT ────────────────────────────────────────────────────────
@@ -77,20 +90,21 @@ window.pohInterp = (function () {
        Delta: time=6 min, climb_fuel=1.5 gal, taxi_fuel=1.4 gal, dist=8 NM  */
   function climbSegment(poh, field_elev_ft, cruise_alt_ft, oat_at_field_C, oat_at_cruise_C) {
     if (field_elev_ft >= cruise_alt_ft) return null;
-    const atField  = climbPerf(poh, field_elev_ft, oat_at_field_C);
-    const atCruise = climbPerf(poh, cruise_alt_ft,  oat_at_cruise_C);
+    const atField  = _climbExact(poh, field_elev_ft, oat_at_field_C);
+    const atCruise = _climbExact(poh, cruise_alt_ft, oat_at_cruise_C);
     if (!atField || !atCruise) return null;
 
+    // Subtract first, then round. Rounding both ends first could lose fuel or time.
     const climb_fuel = Math.max(0, atCruise.fuel_gal - atField.fuel_gal);
     const taxi_fuel  = poh.climb.start_taxi_takeoff_allowance_gal;
 
     return {
-      time_min:         Math.max(0, atCruise.time_min - atField.time_min),
-      climb_fuel_gal:   Math.round(climb_fuel * 10) / 10,
+      time_min:         _up(Math.max(0, atCruise.time_min - atField.time_min), 0),
+      climb_fuel_gal:   _up(climb_fuel, 1),
       taxi_fuel_gal:    taxi_fuel,
-      fuel_gal:         Math.round((climb_fuel + taxi_fuel) * 10) / 10,
-      dist_nm:          Math.max(0, atCruise.dist_nm - atField.dist_nm),
-      climb_speed_KIAS: atField.climb_speed_KIAS,
+      fuel_gal:         _up(climb_fuel + taxi_fuel, 1),
+      dist_nm:          Math.max(0, Math.round(atCruise.dist_nm) - Math.round(atField.dist_nm)),
+      climb_speed_KIAS: Math.round(atField.climb_speed_KIAS),
     };
   }
 
@@ -196,6 +210,7 @@ window.pohInterp = (function () {
       bhp_pct: Math.round( atLo.bhp  + (atHi.bhp  - atLo.bhp)  * f ),
       ktas:    Math.round( atLo.ktas + (atHi.ktas  - atLo.ktas) * f ) - 2,
       gph:     Math.round((atLo.gph  + (atHi.gph   - atLo.gph)  * f) * 10) / 10,
+      gph_exact: atLo.gph + (atHi.gph - atLo.gph) * f,   // the page rounds this up; gph can be lower
     };
   }
 

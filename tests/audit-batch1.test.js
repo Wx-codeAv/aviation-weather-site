@@ -17,7 +17,9 @@ const poh = vm.runInContext('C172S_POH', ctx);
 const cruise = (pa, oat, rpm = 2400) => ctx.window.pohInterp.cruisePerf(poh, pa, oat, rpm);
 
 test('cruisePerf still returns the worked example (106 kt, 8.2 GPH)', () => {
-  assert.deepEqual({ ...cruise(4500, 16) }, { bhp_pct: 58, ktas: 106, gph: 8.2 });
+  const { gph_exact, ...shown } = cruise(4500, 16);
+  assert.deepEqual(shown, { bhp_pct: 58, ktas: 106, gph: 8.2 });
+  assert.ok(Math.abs(gph_exact - 8.20875) < 1e-9);
 });
 
 test('an OAT of 60 C gives no speed, so the Nav Log shows its warning', () => {

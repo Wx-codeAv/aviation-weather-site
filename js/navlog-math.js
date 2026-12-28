@@ -9,14 +9,36 @@
    js/wind-math.js, where East is positive.
    ============================================================ */
 
-/* ── ROUNDING CONVENTIONS (PHAK Ch. 16 / common E6B practice) ── */
+/* ── TEXT ── */
+
+// Everything typed, pasted, or loaded from a file goes through this before it is put into HTML.
+function escHtml(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/* ── ROUNDING ──
+   Fuel and time you need never round down. Fuel and time you have left never round up.
+   The tiny slack keeps 10.000000000000002 from becoming 11. */
+function ceilTo(x, decimals) {
+  const k = Math.pow(10, decimals || 0);
+  return Math.ceil(x * k - 1e-6) / k;
+}
+function floorTo(x, decimals) {
+  const k = Math.pow(10, decimals || 0);
+  return Math.floor(x * k + 1e-6) / k;
+}
+function fmtFuelNeeded(gal) { return ceilTo(gal, 1).toFixed(1); }
+function fmtFuelLeft(gal) { return floorTo(gal, 1).toFixed(1); }
+
 const rnd = {
-  temp:  x => Math.round(x),          // temperature → nearest whole degree
-  gph:   x => Math.ceil(x * 10) / 10, // fuel flow → UP to nearest tenth
-  fuel:  x => Math.floor(x),          // fuel quantity → DOWN to nearest whole gal
-  tas:   x => Math.floor(x),          // true airspeed → DOWN to nearest whole knot
-  min:   x => Math.ceil(x)            // time → UP to nearest whole minute
+  gph:  x => ceilTo(x, 1),    // fuel flow: UP to the nearest tenth
+  fuel: x => ceilTo(x, 0),    // trip fuel: UP to the nearest whole gallon
+  tas:  x => Math.floor(x),   // true airspeed: DOWN to the nearest whole knot
+  min:  x => ceilTo(x, 0)     // time: UP to the nearest whole minute
 };
+
+/* ── WIND TRIANGLE ── */
 
 function wcaDeg(tcDeg, tasCruise, wdDeg, wsKt) {
   if (!wsKt || !tasCruise) return 0;
@@ -26,11 +48,15 @@ function wcaDeg(tcDeg, tasCruise, wdDeg, wsKt) {
   return Math.asin(sinW) * 180 / Math.PI;
 }
 
+// Returns NaN when the airplane would make no progress along the course.
 function gsDeg(tcDeg, tasCruise, wdDeg, wsKt, wca) {
   if (!tasCruise) return NaN;
   if (!wsKt) return tasCruise;
-  const thDegVal = tcDeg + wca;
-  const angleRad = (thDegVal - wdDeg) * Math.PI / 180;
+  const rad = Math.PI / 180;
+  // The square root below is never negative, so check the direction of travel first.
+  const alongCourse = tasCruise * Math.cos(wca * rad) - wsKt * Math.cos((wdDeg - tcDeg) * rad);
+  if (!(alongCourse > 1e-9)) return NaN;
+  const angleRad = (tcDeg + wca - wdDeg) * rad;
   const val = tasCruise * tasCruise + wsKt * wsKt - 2 * tasCruise * wsKt * Math.cos(angleRad);
   return val > 0 ? Math.sqrt(val) : NaN;
 }
@@ -60,29 +86,91 @@ function fmtWCA(deg) {
   return (r >= 0 ? '+' : '') + r.toFixed(1) + '°';
 }
 
+// Time needed: up to the whole minute.
 function fmtETE(min) {
   if (isNaN(min) || min === null || min < 0) return '—';
-  const h = Math.floor(min / 60);
-  const m = Math.round(min % 60);
+  const t = ceilTo(min);
+  const h = Math.floor(t / 60);
+  const m = t % 60;
   return h > 0 ? h + ':' + String(m).padStart(2, '0') : m + ' min';
 }
 
-// Always hh:mm (for endurance/time-on-board cards)
-function fmtHM(min) {
-  if (isNaN(min) || min === null || min < 0) return '—';
-  const t = Math.round(min);
-  const h = Math.floor(t / 60);
-  const m = t % 60;
-  return h + ':' + String(m).padStart(2, '0');
+function hhmm(wholeMin) {
+  return Math.floor(wholeMin / 60) + ':' + String(wholeMin % 60).padStart(2, '0');
+}
+function fmtTimeNeeded(min) {
+  return isNaN(min) || min === null || min < 0 ? '—' : hhmm(ceilTo(min));
+}
+function fmtTimeLeft(min) {
+  return isNaN(min) || min === null || min < 0 ? '—' : hhmm(floorTo(min));
 }
 
-function computeAll(state) {
-  const etdMin = etdToMin(state.meta.etdUtc);
-  let cumEte = 0;
-  let fuelRem = parseFloat(state.meta.fuelOb) || 0;
-  let totDist = 0, totFuel = 0, cumDist = 0;
+/* ── LEGS: BLANK, COMPLETE, OR INCOMPLETE ── */
 
-  const results = state.legs.map(leg => {
+function isEmpty(v) { return v === undefined || v === null || String(v).trim() === ''; }
+
+// New rows start with values the page filled in (leg._auto). A row is blank only while every
+// field is empty or still holds that value. A row saved before _auto existed is blank only if
+// nothing but the profile defaults are in it.
+function isBlankLeg(leg) {
+  if (leg._pohRow) return false;
+  if (!['fix', 'tc', 'dist', 'navFreq', 'navId', 'ate', 'ata'].every(f => isEmpty(leg[f]))) return false;
+  return ['alt', 'wd', 'ws', 'tas', 'varDeg', 'dev', 'gph'].every(f => isEmpty(leg[f]) ||
+    (leg._auto ? leg[f] === leg._auto[f] : ['tas', 'varDeg', 'dev', 'gph'].includes(f)));
+}
+
+// What stops this leg from being computed, or null if nothing does.
+function legProblem(leg) {
+  const tc = parseFloat(leg.tc), tas = parseFloat(leg.tas), wd = parseFloat(leg.wd), ws = parseFloat(leg.ws);
+  const missing = [];
+  if (leg._pohRow) {
+    if (!(leg._pohFuel >= 0)) missing.push('POH fuel');
+    if (leg._pohTime !== undefined && !(parseFloat(leg.dist) > 0)) missing.push('distance');
+  } else {
+    if (isNaN(tc)) missing.push('true course');
+    if (!(tas > 0)) missing.push('true airspeed (TAS)');
+    if (!(parseFloat(leg.dist) > 0)) missing.push('distance');
+    if (!(parseFloat(leg.gph) > 0)) missing.push('fuel flow (GPH)');
+  }
+  // Both blank means no wind was entered, which is calm. One without the other is not calm.
+  const windMissing = ws < 0 || (isNaN(ws) && !isNaN(wd)) ? 'wind speed' : ws > 0 && isNaN(wd) ? 'wind direction' : null;
+  if (windMissing) missing.push(windMissing);
+
+  let wind = null;
+  if (!windMissing && ws > 0 && !isNaN(tc) && tas > 0) {
+    const wca = wcaDeg(tc, tas, wd, ws);
+    if (isNaN(wca)) wind = 'the wind is too strong to hold this course';
+    else if (isNaN(gsDeg(tc, tas, wd, ws, wca))) wind = 'the wind gives a ground speed of zero or less';
+  }
+  if (!missing.length && !wind) return null;
+  return {
+    windUnusable: !!(windMissing || wind),
+    text: [missing.length ? 'missing ' + missing.join(', ') : '', wind || ''].filter(Boolean).join('; ')
+  };
+}
+
+function legName(leg, i) {
+  return 'Leg ' + (i + 1) + (isEmpty(leg.fix) ? '' : ' (' + String(leg.fix).trim() + ')');
+}
+
+/* ── COMPUTE ── */
+
+function computeAll(state) {
+  const meta = state.meta;
+  const etdMin = etdToMin(meta.etdUtc);
+  const fuelOb = parseFloat(meta.fuelOb);
+  let cumEte = 0, totDist = 0, totFuel = 0, started = 0;
+  let distKnown = true;
+  const problems = [];
+
+  const results = state.legs.map((leg, i) => {
+    const none = {
+      id: leg.id, blank: true, problem: null, wca: NaN, th: NaN, mh: NaN, ch: NaN, mc: NaN, gs: NaN, eteMin: NaN, eteRaw: NaN,
+      etaStr: '—', legFuel: NaN, fuelRem: NaN, gsAct: NaN, remTimeMin: NaN, cumDistAfter: NaN, distRem: NaN
+    };
+    if (isBlankLeg(leg)) return none;
+    started++;
+
     const tc  = parseFloat(leg.tc);
     const wd  = parseFloat(leg.wd);
     const ws  = parseFloat(leg.ws) || 0;
@@ -90,333 +178,358 @@ function computeAll(state) {
     const vrg = parseFloat(leg.varDeg) || 0;
     const dev = parseFloat(leg.dev) || 0;
     const dst = parseFloat(leg.dist);
-    const gph = parseFloat(leg.gph) || 0;
+    const gph = parseFloat(leg.gph);
+    const hasDst = dst > 0;
 
-    const hasTC  = !isNaN(tc);
-    const hasTAS = !isNaN(tas) && tas > 0;
-    const hasWD  = !isNaN(wd);
-    const hasDst = !isNaN(dst) && dst > 0;
+    const problem = legProblem(leg);
+    if (problem) problems.push({ index: i, name: legName(leg, i), text: problem.text });
 
-    let wca = 0, th, mh, ch, gs = NaN, eteMin = NaN, eteRaw = NaN;
-    let legFuel = NaN, etaStr = '—';
-
-    if (hasTC && hasTAS) {
-      wca = (hasWD) ? wcaDeg(tc, tas, wd, ws) : 0;
-      th  = norm360(tc + (isNaN(wca) ? 0 : wca));
+    let wca = NaN, th = NaN, mh = NaN, ch = NaN, gs = NaN, eteMin = NaN, eteRaw = NaN, legFuel = NaN;
+    if (!isNaN(tc) && tas > 0 && !(problem && problem.windUnusable)) {
+      wca = ws > 0 ? wcaDeg(tc, tas, wd, ws) : 0;
+      th  = norm360(tc + wca);
       mh  = norm360(th + vrg);
       ch  = norm360(mh + dev);
-
-      if (!isNaN(wca) && hasWD) {
-        gs = gsDeg(tc, tas, wd, ws, wca);
-      } else if (!isNaN(wca)) {
-        gs = tas;
-      }
-
-      if (!isNaN(gs) && gs > 0 && hasDst) {
+      gs  = gsDeg(tc, tas, wd, ws, wca);
+      if (hasDst) {
         eteRaw = (dst / gs) * 60;
         eteMin = rnd.min(eteRaw);   // round each leg's time up to the whole minute
       }
-    } else {
-      th = mh = ch = NaN;
     }
 
-    // POH climb row overrides: use table-derived time and fuel directly
-    if (leg._pohTime !== undefined) { eteMin = leg._pohTime; eteRaw = leg._pohTime; }
-    if (leg._pohFuel !== undefined) {
-      legFuel = leg._pohFuel;
-    } else if (!isNaN(eteMin) && gph > 0) {
+    // POH rows carry time and fuel from the tables
+    if (leg._pohRow) {
+      eteMin = eteRaw = leg._pohTime !== undefined ? leg._pohTime : NaN;
+      if (!problem) legFuel = leg._pohFuel;
+    } else if (!problem) {
       legFuel = (eteMin / 60) * gph;
     }
 
-    if (!isNaN(eteMin)) {
-      cumEte += eteMin;
-      if (etdMin !== null) etaStr = minToUtc(etdMin + cumEte);
-    }
-
-    const fuelRemBefore = fuelRem;
-    if (!isNaN(legFuel)) {
-      fuelRem -= legFuel;
-    }
-
-    if (!isNaN(dst)) { totDist += dst; cumDist += dst; }
+    if (!isNaN(eteMin)) cumEte += eteMin;
     if (!isNaN(legFuel)) totFuel += legFuel;
+    if (hasDst) totDist += dst;
+    else if (!leg._pohRow || leg._pohTime !== undefined) distKnown = false;
+
+    // Once a leg can't be computed, nothing that adds up through it is known.
+    const known = problems.length === 0;
+    const fuelRem = known ? fuelOb - totFuel : NaN;
 
     // Actual ground speed from in-flight ATE: GS = Dist ÷ (ATE/60)
     const ateMin = parseFloat(leg.ate);
-    const gsAct = (!isNaN(ateMin) && ateMin > 0 && hasDst) ? (dst / (ateMin / 60)) : NaN;
-
-    // Fuel on board remaining after this leg, expressed as time
-    const remTimeMin = (gph > 0 && !isNaN(fuelRem)) ? (fuelRem / gph) * 60 : NaN;
-
-    return {
-      wca: isNaN(wca) ? NaN : wca, th, mh, ch, gs, eteMin, eteRaw, etaStr, legFuel, fuelRem,
-      gsAct, remTimeMin, cumDistAfter: cumDist, id: leg.id
-    };
+    return Object.assign(none, {
+      blank: false, problem, wca, th, mh, ch, gs, eteMin, eteRaw, legFuel, fuelRem,
+      mc: isNaN(tc) || isEmpty(leg.varDeg) ? NaN : norm360(tc + vrg),
+      etaStr: known && !isNaN(eteMin) && etdMin !== null ? minToUtc(etdMin + cumEte) : '—',
+      gsAct: ateMin > 0 && hasDst ? dst / (ateMin / 60) : NaN,
+      remTimeMin: gph > 0 ? (fuelRem / gph) * 60 : NaN,
+      cumDistAfter: totDist
+    });
   });
 
-  // Distance remaining after each leg = total route distance − distance flown so far
   results.forEach(r => {
-    r.distRem = totDist > 0 ? Math.max(0, totDist - r.cumDistAfter) : NaN;
+    if (!r.blank && distKnown && totDist > 0) r.distRem = Math.max(0, totDist - r.cumDistAfter);
   });
 
-  const reserveGal = ((parseFloat(state.meta.fuelOb) || 0) > 0)
-    ? ((parseFloat(state.meta.reserveMin) || 30) / 60) * (parseFloat(state.meta.defaultGph) || 8.5)
-    : NaN;
+  const incomplete = problems.length > 0;
+  const defaultGph = parseFloat(meta.defaultGph);
+  const reserveGal = defaultGph > 0 ? (parseFloat(meta.reserveMin) / 60) * defaultGph : NaN;
+  const fuelRemFinal = incomplete ? NaN : fuelOb - totFuel;
+
+  // Why there is no reserve verdict, or null when there is one.
+  const noVerdict = incomplete ? 'No verdict: nav log incomplete'
+    : !(totFuel > 0) ? 'No legs yet'
+    : isNaN(fuelOb) ? 'No verdict: enter fuel on board'
+    : isNaN(reserveGal) ? 'No verdict: enter a default GPH'
+    : null;
 
   return {
-    legs: results,
+    legs: results, problems, incomplete, started, noVerdict,
     totDist, totFuel, totEte: cumEte,
-    fuelRemFinal: fuelRem,
-    reserveGal,
-    etaFinal: (etdMin !== null && cumEte > 0) ? minToUtc(etdMin + cumEte) : '—'
+    fuelRemFinal, reserveGal,
+    meetsReserve: noVerdict === null && fuelRemFinal >= reserveGal - 1e-9,
+    etaFinal: (!incomplete && etdMin !== null && cumEte > 0) ? minToUtc(etdMin + cumEte) : '—'
   };
 }
 
-function hemisphericRuleMsg(alt_ft, mh_deg) {
-  if (!alt_ft || isNaN(alt_ft) || alt_ft < 3000) return null;
-  const thou = Math.floor(alt_ft / 1000);
-  const rem  = Math.round(alt_ft % 1000);
-  const mh   = ((mh_deg % 360) + 360) % 360;
-  const eastbound = mh < 180;
+/* ── VFR CRUISING ALTITUDE (14 CFR 91.159) ──
+   The rule uses magnetic COURSE (true course plus variation), not heading. */
 
-  if (rem !== 500) {
-    return (eastbound ? 'Eastbound (MH 0–179°): odd' : 'Westbound (MH 180–359°): even') +
-      ' thousands + 500 ft required more than 3,000 ft above the surface; altitude is MSL (14 CFR §91.159)';
-  }
-  if (eastbound && thou % 2 === 0) {
-    return `Eastbound (MH ${Math.round(mh)}°): need odd thousands + 500 ft — e.g. ${thou + 1}500 ft, not ${alt_ft.toLocaleString()} ft (14 CFR §91.159)`;
-  }
-  if (!eastbound && thou % 2 === 1) {
-    return `Westbound (MH ${Math.round(mh)}°): need even thousands + 500 ft — e.g. ${thou + 1}500 ft, not ${alt_ft.toLocaleString()} ft (14 CFR §91.159)`;
-  }
-  return null;
+function vfrAltitudeMsg(altFt, magCourse) {
+  if (isNaN(altFt) || altFt < 3000 || isNaN(magCourse)) return null;
+  const east = norm360(magCourse) < 180;
+  const legal = [];
+  for (let a = east ? 3500 : 4500; a < 18000; a += 2000) legal.push(a);
+  if (legal.includes(altFt)) return null;
+
+  const under = legal.filter(a => a < altFt).pop();
+  const over  = legal.find(a => a > altFt);
+  const ft = n => n.toLocaleString('en-US') + ' ft';
+  return `Magnetic course ${Number(norm360(magCourse).toFixed(1))}° is ${east ? 'eastbound (0° to 179°): odd' : 'westbound (180° to 359°): even'}` +
+    ` thousands + 500 ft, such as ${[under, over].filter(Boolean).map(ft).join(' or ')}, required` +
+    ` more than 3,000 ft above the surface; altitude is MSL (14 CFR §91.159). This leg has ${ft(altFt)}.` +
+    (altFt >= 18000 ? ' That rule covers altitudes below 18,000 ft MSL.' : '');
 }
 
-// Diagnostic helper — runs the same logic as waParseFBText but returns details on what it found
-function waDiagnoseParse(text) {
-  const lines = text.replace(/\r/g, '').split('\n');
-  let headerFound = false, altLevels = [], stationCount = 0;
-  let headerIdx = -1;
+/* ── CHECKING A LOADED FILE OR SAVED DATA ──
+   Builds a clean nav log from known keys only, with new row ids. Throws, with a message for the
+   pilot, if anything has the wrong type. The caller keeps its current nav log until this returns. */
 
-  for (let i = 0; i < lines.length; i++) {
-    if (/^\s*FT\s+\d{3,5}/.test(lines[i])) {
-      headerFound = true;
-      headerIdx = i;
-      const altRe = /(\d{4,5})/g; let m;
-      while ((m = altRe.exec(lines[i])) !== null) altLevels.push(parseInt(m[1]));
-      break;
-    }
+const NUMBER_META = ['fuelOb', 'reserveMin', 'defaultTas', 'defaultGph', 'defaultVar', 'climbFpm', 'descentFpm', 'cruiseAlt',
+  'depElev', 'destElev', 'depTpa', 'arrTpa', 'divHdg', 'divDist', 'divGs'];
+const NUMBER_LEG = ['alt', 'tc', 'wd', 'ws', 'tas', 'varDeg', 'dev', 'dist', 'gph', 'ate'];
+const TEXT_LEG = ['fix', 'navFreq', 'navId', 'ata'];
+const MAX_LEGS = 200;
+
+function cleanNavlog(data, defaultMeta, makeId) {
+  const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const fail = why => { throw new Error(why); };
+  const number = (v, what) => {
+    if (v === undefined || v === null || v === '') return '';
+    return typeof v === 'number' && Number.isFinite(v) ? v : fail(`${what} must be a number.`);
+  };
+  const needNumber = (v, what) => (number(v, what) === '' ? fail(`${what} is missing.`) : v);
+  const words = (v, what) => {
+    if (v === undefined || v === null) return '';
+    return typeof v === 'string' ? v : fail(`${what} must be text.`);
+  };
+
+  if (!isObject(data)) fail('It is not a nav log.');
+  if (data.version !== undefined && data.version !== 1) fail('It was made by a different version of the Nav Log.');
+  if (!Array.isArray(data.legs)) fail('It has no list of legs.');
+  if (data.legs.length > MAX_LEGS) fail(`It has more than ${MAX_LEGS} legs.`);
+  if (data.meta !== undefined && !isObject(data.meta)) fail('Its flight profile is not readable.');
+
+  const src = data.meta || {};
+  const meta = {};
+  for (const key of Object.keys(defaultMeta)) {
+    const has = Object.prototype.hasOwnProperty.call(src, key);
+    // Fuel on board is never assumed: a file without it loads with the field blank.
+    if (!has) meta[key] = key === 'fuelOb' ? '' : defaultMeta[key];
+    else meta[key] = NUMBER_META.includes(key) ? number(src[key], `Profile field "${key}"`) : words(src[key], `Profile field "${key}"`);
   }
+  if (meta.reserveMin !== 30 && meta.reserveMin !== 45) fail('The reserve must be 30 or 45 minutes.');
 
-  if (headerFound) {
-    for (let i = headerIdx + 1; i < lines.length; i++) {
-      if (lines[i].length >= 4 && /^[A-Z]{3,4}\b/.test(lines[i])) stationCount++;
+  const wind = (w, what) => {
+    if (!isObject(w)) fail(`${what} is not readable.`);
+    return { dir: needNumber(w.dir, what), spd: needNumber(w.spd, what), calm: w.calm === true };
+  };
+
+  const legs = data.legs.map((leg, i) => {
+    const at = `Leg ${i + 1}`;
+    if (!isObject(leg)) fail(`${at} is not readable.`);
+    const out = { id: makeId() };
+    for (const f of TEXT_LEG) out[f] = words(leg[f], `${at} field "${f}"`);
+    for (const f of NUMBER_LEG) out[f] = number(leg[f], `${at} field "${f}"`);
+    if (leg._auto !== undefined) {
+      if (!isObject(leg._auto)) fail(`${at} is not readable.`);
+      out._auto = {};
+      for (const f of ['alt', 'wd', 'ws', 'tas', 'varDeg', 'dev', 'gph']) out._auto[f] = number(leg._auto[f], `${at} field "${f}"`);
     }
-  }
+    if (leg._pohRow === true) {
+      out._pohRow = true;
+      if (leg._descentRow === true) out._descentRow = true;
+      out._pohFuel = needNumber(leg._pohFuel, `${at} POH fuel`);
+      if (leg._pohTime !== undefined) out._pohTime = needNumber(leg._pohTime, `${at} POH time`);
+      if (out._pohFuel < 0 || out._pohTime < 0) fail(`${at} has a negative POH fuel or time.`);
+    }
+    const wi = leg._windInterp;
+    if (wi !== undefined && wi !== null) {
+      const what = `${at} winds aloft source`;
+      if (!isObject(wi) || !['exact', 'below', 'above', 'lerp'].includes(wi.kind)) fail(`${what} is not readable.`);
+      out._windInterp = { station: words(wi.station, what), valid: words(wi.valid, what), kind: wi.kind, alt: needNumber(wi.alt, what), result: wind(wi.result, what) };
+      if (wi.kind === 'lerp') {
+        Object.assign(out._windInterp, { lo: needNumber(wi.lo, what), hi: needNumber(wi.hi, what), frac: needNumber(wi.frac, what), wLo: wind(wi.wLo, what), wHi: wind(wi.wHi, what) });
+      } else {
+        out._windInterp.level = needNumber(wi.level, what);
+      }
+    }
+    return out;
+  });
 
-  return { headerFound, altLevels, stationCount };
+  return { version: 1, meta, legs };
+}
+
+/* ── WINDS ALOFT PARSERS ──
+   Each returns null if the format doesn't match, { error } if it matches but can't be trusted, or
+   { stations, altLevels, validStr }. stations[id][level] is { dir, spd, calm } or, for a group that
+   could not be read, { unreadable: why, raw }. An unreadable group is never applied. */
+
+const FD_HEADER = /^\s*FT\s+\d{3,5}/;
+
+function columnsOf(line) {
+  return [...line.matchAll(/\S+/g)].map(m => ({ text: m[0], end: m.index + m[0].length }));
 }
 
 function waParseFBText(text) {
-  const lines = text.replace(/\r/g, '').split('\n');
+  // Raw NWS files start each row with a control character. It is not part of the columns.
+  const lines = text.replace(/[\x00-\x08\x0b-\x1f]/g, '').split('\n');
 
-  // Extract VALID line (used for UI display)
-  let validStr = '';
-  for (const line of lines) {
-    if (/VALID/i.test(line)) { validStr = line.trim(); break; }
+  const validLine = lines.find(l => /VALID/i.test(l));
+  const headers = lines.filter(l => FD_HEADER.test(l));
+  if (headers.length === 0) return null;
+  if (headers.length > 1) {
+    return { error: 'This paste has more than one winds table. Each table can have its own levels and valid time, so paste one table at a time.' };
   }
 
-  // Find the header line: "FT  3000    6000   ..." (no leading whitespace in current API format)
-  let headerLine = null, headerIdx = -1;
-  for (let i = 0; i < lines.length; i++) {
-    if (/^\s*FT\s+\d{3,5}/.test(lines[i])) {
-      headerLine = lines[i];
-      headerIdx = i;
-      break;
-    }
-  }
-  if (!headerLine) return null;
+  const headerIdx = lines.indexOf(headers[0]);
+  const levels = columnsOf(lines[headerIdx]).filter(c => /^\d{3,5}$/.test(c.text)).map(c => ({ alt: parseInt(c.text, 10), end: c.end }));
+  const altLevels = levels.map(l => l.alt);
 
-  // Extract ordered altitude levels from header
-  const altLevels = [];
-  const altRe = /(\d{4,5})/g;
-  let m;
-  while ((m = altRe.exec(headerLine)) !== null) altLevels.push(parseInt(m[1]));
-  if (altLevels.length === 0) return null;
-
-  // Parse station data lines
-  // Strategy: split each line by whitespace; first token = station ID,
-  // remaining tokens = wind groups. If fewer groups than altitude levels,
-  // assume the LEFTMOST (lowest) altitude(s) are missing — common for
-  // high-elevation stations that are above the 3,000 ft level.
   const stations = {};
-  for (let i = headerIdx + 1; i < lines.length; i++) {
-    const line = lines[i];
-    if (!line || line.length < 4) continue;
-    const idMatch = line.match(/^([A-Z]{3,4})\b/);
+  for (const line of lines.slice(headerIdx + 1)) {
+    const idMatch = line.match(/^([A-Z]{3,4})\s/);
     if (!idMatch) continue;
     const id = idMatch[1];
+    const groups = columnsOf(line).slice(1);
+    if (groups.length === 0) continue;
 
-    const tokens = line.trim().split(/\s+/).slice(1); // Remove station ID
-    if (tokens.length === 0) continue;
+    let windMap = {};
+    const wholeRow = why => { windMap = {}; for (const a of altLevels) windMap[a] = { unreadable: why, raw: line.trim() }; };
 
-    const windMap = {};
-    const offset = altLevels.length - tokens.length; // How many left-side levels are absent
-    for (let j = 0; j < tokens.length; j++) {
-      const altIdx = j + offset;
-      if (altIdx < 0 || altIdx >= altLevels.length) continue;
-      const w = waParseFDGroup(tokens[j]);
-      if (w) windMap[altLevels[altIdx]] = w;
+    if (stations[id]) {
+      wholeRow('this station is listed twice');
+    } else if (groups.length > levels.length) {
+      wholeRow('the row has more groups than the header has levels');
+    } else if (groups.length === levels.length) {
+      groups.forEach((g, i) => { windMap[altLevels[i]] = waParseFDGroup(g.text, altLevels[i]); });
+    } else {
+      // A short row. Every group must sit exactly under its level, and the row must still have the
+      // wide gap that a blank column leaves. Without that gap the spacing was probably lost in the copy.
+      // Groups end under the level. One printed without its temperature ends 3 characters early.
+      const placed = groups.map(g => levels.find(l => l.end === g.end || (g.text.length === 4 && l.end === g.end + 3)));
+      if (line.includes('\t') || !/\S {2,}\S/.test(line) || placed.some(l => !l)) {
+        wholeRow('the row is missing groups and its columns do not line up with the header');
+      } else {
+        groups.forEach((g, i) => { windMap[placed[i].alt] = waParseFDGroup(g.text, placed[i].alt); });
+        // Levels below the first group are below or near the ground. A gap above it is a missing group.
+        for (const l of levels) if (l.end > placed[0].end && !windMap[l.alt]) windMap[l.alt] = { unreadable: 'no group is printed for this level', raw: '' };
+      }
     }
-
-    if (Object.keys(windMap).length > 0) stations[id] = windMap;
+    stations[id] = windMap;
   }
 
-  return { stations, validStr, altLevels, fetchedAt: Date.now() };
+  return { stations, validStr: validLine ? validLine.trim() : '', altLevels, fetchedAt: Date.now() };
 }
 
-// Parse one FD wind group: "DDSS" or "DDSS±TT"
-// DD = direction in tens of degrees; SS = speed in knots
-// High-wind encoding: if DD > 36 → dir = (DD-50)×10, spd = SS+100
-// 9900 = calm/light and variable
-function waParseFDGroup(token) {
-  if (!token || token.length < 4) return null;
-  const dd = parseInt(token.substring(0, 2));
-  const ss = parseInt(token.substring(2, 4));
-  if (isNaN(dd) || isNaN(ss)) return null;
-  if (dd === 99) return { dir: 0, spd: 0, calm: true }; // 9900 = calm
+// One FB wind group at a known level: DDSS, DDSS+TT, or DDSSTT above 24,000 ft.
+// DD is tens of degrees: 01 to 36, or 51 to 86 for 100 kt or more (subtract 50, add 100 kt).
+// 9900 is light and variable. Any other direction code is unreadable.
+function waParseFDGroup(token, level) {
+  const bad = why => ({ unreadable: why, raw: token });
+  const m = /^(\d{2})(\d{2})([+-]?\d{2})?$/.exec(token);
+  if (!m) return bad('not a winds aloft group');
+  const code = parseInt(m[1], 10);
+  const speed = parseInt(m[2], 10);
 
-  let dir, spd;
-  if (dd > 36) {
-    // High-wind encoding (speed ≥ 100 kt)
-    dir = (dd - 50) * 10;
-    spd = ss + 100;
-  } else {
-    dir = dd * 10;
-    spd = ss;
-  }
-  if (dir < 0) dir += 360;
-  if (dir === 0 && spd === 0) return { dir: 0, spd: 0, calm: true };
+  if (!m[3] && level > 3000) return bad('it has no temperature, and only 3,000 ft and lower groups are read without one');
+  if (m[3] && level <= 3000) return bad('it has a temperature, and groups at 3,000 ft and lower do not');
+  if (m[3] && !/[+-]/.test(m[3]) && level <= 24000) return bad('its temperature has no sign');
+
+  if (code === 99 && speed === 0) return { dir: 0, spd: 0, calm: true };
+  if (code >= 1 && code <= 36) return { dir: code * 10, spd: speed };
+  if (code >= 51 && code <= 86) return { dir: (code - 50) * 10, spd: speed + 100 };
+  return bad(`${m[1]} is not a wind direction code`);
+}
+
+// A wind written out, like 268° 17kts.
+const WRITTEN_WIND = /(\d+)[°˚°]?\s+(\d+)\s*kts/i;
+function waWrittenWind(match) {
+  const dir = parseInt(match[1], 10), spd = parseInt(match[2], 10);
+  if (dir > 360) return { unreadable: 'the direction is over 360°', raw: match[0] };
+  if (spd > 300) return { unreadable: 'the speed is over 300 kt', raw: match[0] };
   return { dir, spd };
 }
 
-/* ── ForeFlight winds aloft parser ──
+/* ── ForeFlight winds aloft ──
    ForeFlight copies its route winds table as three sections:
-     1. Waypoint names (one per line) — same IDs the user planned with
-     2. Altitudes — MSL integers (/^\d+$/) interleaved with AGL references like "-4000 FT" or "Filed"
-     3. Wind data rows — one per waypoint, cells separated by 2+ spaces, format "268° 17kts 28°C"
-*/
+     1. Waypoint names (one per line), the same IDs the user planned with
+     2. Altitudes: MSL integers mixed with AGL references like "-4000 FT" or "Filed"
+     3. Wind rows, one per waypoint, cells separated by 2+ spaces, like "268° 17kts 28°C" */
 function waParseForeflight(text) {
   const lines = text.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(l => l);
+  if (!WRITTEN_WIND.test(text)) return null;
 
-  const windRe = /(\d+)[°˚°]?\s+(\d+)\s*kts/i;
-  if (!windRe.test(text)) return null;
-
-  // Walk the lines in three phases: waypoints → altitudes → winds
   const waypoints = [], altLevels = [], windRows = [];
   let phase = 'waypoints';
-
+  const cellsOf = line => line.split(/\t+|\s{2,}/).filter(c => c.trim());
   for (const line of lines) {
     if (phase === 'waypoints') {
-      if (/^\d+$/.test(line)) {
-        phase = 'altitudes';
-        altLevels.push(parseInt(line, 10));
-      } else {
-        waypoints.push(line);
-      }
+      if (/^\d+$/.test(line)) { phase = 'altitudes'; altLevels.push(parseInt(line, 10)); }
+      else waypoints.push(line);
     } else if (phase === 'altitudes') {
-      if (/^\d+$/.test(line)) {
-        altLevels.push(parseInt(line, 10));
-      } else if (windRe.test(line)) {
-        phase = 'winds';
-        windRows.push(line.split(/\t+|\s{2,}/).filter(c => c.trim()));
-      }
+      if (/^\d+$/.test(line)) altLevels.push(parseInt(line, 10));
+      else if (WRITTEN_WIND.test(line)) { phase = 'winds'; windRows.push(cellsOf(line)); }
       // Skip AGL reference lines ("-4000 FT", "Filed", etc.)
-    } else {
-      if (windRe.test(line)) windRows.push(line.split(/\t+|\s{2,}/).filter(c => c.trim()));
+    } else if (WRITTEN_WIND.test(line)) {
+      windRows.push(cellsOf(line));
     }
   }
-
   if (altLevels.length === 0 || windRows.length === 0) return null;
+  if (windRows.length !== waypoints.length) {
+    return { error: `This paste has ${waypoints.length} waypoints and ${windRows.length} wind rows, so the rows can't be matched to waypoints.` };
+  }
 
   const stations = {};
-  for (let wi = 0; wi < windRows.length; wi++) {
-    const wpName = waypoints[wi];
-    if (!wpName) continue;
-
-    const cells = windRows[wi];
+  windRows.forEach((cells, wi) => {
     const windMap = {};
-    for (let ci = 0; ci < cells.length && ci < altLevels.length; ci++) {
-      const m = cells[ci].match(windRe);
-      if (m) windMap[altLevels[ci]] = { dir: parseInt(m[1], 10), spd: parseInt(m[2], 10) };
-    }
-
-    if (Object.keys(windMap).length === 0) continue;
-
-    // Store under alphanumeric-only uppercase key
-    const key = wpName.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!key) continue;
+    altLevels.forEach((alt, ci) => {
+      const m = cells[ci] && cells[ci].match(WRITTEN_WIND);
+      windMap[alt] = cells.length < altLevels.length ? { unreadable: 'the row has fewer winds than there are altitudes', raw: cells.join('  ') }
+        : m ? waWrittenWind(m) : { unreadable: 'no wind was found', raw: cells[ci] };
+    });
+    const key = waypoints[wi].toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!key) return;
     stations[key] = windMap;
     // Also store K-stripped variant so KDAB → DAB lookup works either direction
     if (key.length === 4 && key[0] === 'K') stations[key.slice(1)] = windMap;
-  }
+  });
 
   if (Object.keys(stations).length === 0) return null;
   return { stations, validStr: '', altLevels, fetchedAt: Date.now() };
 }
 
-/* ── Inline winds parser ──
-   Handles single-line-per-waypoint format: "KDAB 276° 18kts 21°C"
-   No altitude section — each line is one waypoint + one wind reading.
-   Wind is stored under the sentinel altitude 0; waGetWindAtAlt returns it
-   for any requested altitude (because the target will always be ≥ 0).
-*/
+/* ── Inline winds ──
+   One line per waypoint: "KDAB 276° 18kts 21°C". There is no altitude, so the wind is stored under
+   level 0 and used at any leg altitude. */
 function waParseInline(text) {
-  const lines = text.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(l => l);
-  const lineRe = /^([A-Z][A-Z0-9]{1,5})\s+(\d+)[°˚°]?\s+(\d+)\s*kts/i;
-
   const stations = {};
-  for (const line of lines) {
-    const m = line.match(lineRe);
-    if (!m) continue;
-    const id  = m[1].toUpperCase();
-    const dir = parseInt(m[2], 10);
-    const spd = parseInt(m[3], 10);
-    stations[id] = { 0: { dir, spd } };
-    if (id.length === 4 && id[0] === 'K') stations[id.slice(1)] = { 0: { dir, spd } };
+  for (const line of text.replace(/\r/g, '').split('\n')) {
+    const m = line.trim().match(/^([A-Z][A-Z0-9]{1,5})\s+(.*)$/i);
+    const w = m && m[2].match(new RegExp('^' + WRITTEN_WIND.source, 'i'));
+    if (!w) continue;
+    const id = m[1].toUpperCase();
+    stations[id] = { 0: waWrittenWind(w) };
+    if (id.length === 4 && id[0] === 'K') stations[id.slice(1)] = stations[id];
   }
-
   if (Object.keys(stations).length === 0) return null;
   return { stations, validStr: '', altLevels: [0], _inline: true, fetchedAt: Date.now() };
 }
 
-function waGetWindAtAlt(windMap, targetAlt, altLevels) {
-  const d = waGetWindDetail(windMap, targetAlt, altLevels);
-  return d ? d.wind : null;
-}
-
-// Same lookup as waGetWindAtAlt, but also returns how the value was derived
-// ({kind, ...}) so the per-leg show-work panel can display the interpolation math.
+/* ── Altitude interpolation ──
+   Returns { wind, interp } where interp says how the value was derived, { unreadable, raw, level } if
+   a level it needs could not be read, or null if there is no data. An unreadable level is never
+   replaced by its neighbor. */
 function waGetWindDetail(windMap, targetAlt, altLevels) {
   const avail = altLevels.filter(a => windMap[a]).sort((a, b) => a - b);
   if (avail.length === 0) return null;
-  if (windMap[targetAlt]) {
-    return { wind: windMap[targetAlt], interp: { kind: 'exact', alt: targetAlt, level: targetAlt } };
-  }
-  if (targetAlt <= avail[0]) {                                       // Below range — use lowest
-    return { wind: windMap[avail[0]], interp: { kind: 'below', alt: targetAlt, level: avail[0] } };
-  }
-  if (targetAlt >= avail[avail.length - 1]) {                        // Above range — use highest
-    const hiLv = avail[avail.length - 1];
-    return { wind: windMap[hiLv], interp: { kind: 'above', alt: targetAlt, level: hiLv } };
-  }
-  const lo = avail.filter(a => a <= targetAlt).pop();
-  const hi = avail.find(a => a > targetAlt);
+  const lowest = avail[0], highest = avail[avail.length - 1];
+
+  let kind, need;
+  if (windMap[targetAlt])        { kind = 'exact'; need = [targetAlt]; }
+  else if (targetAlt < lowest)   { kind = 'below'; need = [lowest]; }
+  else if (targetAlt > highest)  { kind = 'above'; need = [highest]; }
+  else { kind = 'lerp'; need = [avail.filter(a => a < targetAlt).pop(), avail.find(a => a > targetAlt)]; }
+
+  const badLevel = need.find(a => windMap[a].unreadable);
+  if (badLevel !== undefined) return Object.assign({ level: badLevel }, windMap[badLevel]);
+
+  if (kind !== 'lerp') return { wind: windMap[need[0]], interp: { kind, alt: targetAlt, level: need[0] } };
+  const [lo, hi] = need;
   const frac = (targetAlt - lo) / (hi - lo);
-  const wind = waInterpWind(windMap[lo], windMap[hi], frac);
-  return { wind, interp: { kind: 'lerp', alt: targetAlt, lo, hi, frac, wLo: windMap[lo], wHi: windMap[hi] } };
+  return { wind: waInterpWind(windMap[lo], windMap[hi], frac), interp: { kind, alt: targetAlt, lo, hi, frac, wLo: windMap[lo], wHi: windMap[hi] } };
 }
 
+// Uses u/v components, so 350° to 010° goes through north.
 function waInterpWind(w1, w2, frac) {
   const spd1 = (w1.calm || !w1.spd) ? 0 : w1.spd;
   const spd2 = (w2.calm || !w2.spd) ? 0 : w2.spd;

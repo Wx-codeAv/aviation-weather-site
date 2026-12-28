@@ -130,6 +130,8 @@
       background: rgba(217,165,33,0.1); border: 1px solid var(--sun); color: var(--ink);
     }
     .nl-banner-label { font-weight: 600; }
+    .nl-banner:has(.nl-banner-list) { display: block; }
+    .nl-banner-list { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 
     /* ─── Table section ─── */
     .nl-table-section { padding: 0; }
@@ -246,7 +248,7 @@
       padding: 0.4rem 0.4rem; border-right: 1px solid rgba(255,255,255,0.12);
       text-align: center; font-weight: 600;
     }
-    .nl-totals-row .tot-label { text-align: left; padding-left: 0.7rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(244,236,214,0.6); }
+    .nl-totals-row .tot-label { text-align: left; padding-left: 0.7rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(244,236,214,0.6); white-space: normal; }
 
     /* Add-row button */
     .nl-add-wrap { margin-top: 0.8rem; display: flex; align-items: center; gap: 1rem; }
@@ -410,6 +412,8 @@
       .nl-table { font-size: 7.5pt; min-width: 0; }
       .nl-fix-cell { position: static; }
       .nl-inp { font-size: 7.5pt; }
+      /* Example values must not print as if the pilot had entered them. */
+      ::placeholder { color: transparent !important; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
     .nl-print-header { display: none; font-family: var(--font-mono); font-size: 0.82rem; }
@@ -699,7 +703,7 @@
             <label><input type="radio" name="reserve" value="30" data-meta="reserveMin"> 30 min (day)</label>
             <label><input type="radio" name="reserve" value="45" data-meta="reserveMin"> 45 min (night)</label>
           </div>
-          <div class="nl-pf-hint">14 CFR §91.151</div>
+          <div class="nl-pf-hint">14 CFR 91.151 requires 30 minutes by day and 45 minutes at night for airplanes under VFR. The default here is 30, so choose 45 for a night flight.</div>
         </div>
         <div class="nl-pf">
           <label for="pf-tas">Default TAS (kt)</label>
@@ -875,15 +879,15 @@
           <div class="nl-poh-panel-title">Winds Aloft <span style="font-weight:400;font-size:0.85rem;">— paste winds data to fill WD &amp; WS per leg</span></div>
 
           <div class="nl-poh-callout" style="margin-bottom:0.8rem;">
-            <strong>Two formats supported — paste from either source:</strong><br>
+            <strong>Paste winds for your route:</strong><br>
             <span style="font-size:0.85rem;">
-              • <strong>AWC FD text</strong> — go to <strong>aviationweather.gov → Products → Winds/Temps Aloft</strong>, choose your region, click <strong>Text</strong>, and copy the full block (must include the <code>FT  3000  6000…</code> header line).<br>
-              • <strong>ForeFlight</strong> — open the Winds Aloft table for your route, select all and copy the text. The parser reads the waypoint/altitude grid automatically.<br>
-              Waypoint names in the data must match your Fix column entries (e.g. <code>KDAB</code> or <code>DAB</code> — not city names).
+              • <strong>ForeFlight:</strong> open the Winds Aloft table for your route, select all, and copy the text. The parser reads the waypoint and altitude grid.<br>
+              • <strong>FB text:</strong> paste one full table, including the <code>FT  3000  6000…</code> header line and the original spacing. The NWS stopped issuing these tables for the U.S. on November 3, 2026 (NWS SCN 26-47), so check the VALID line on any you find.<br>
+              Waypoint names in the data must match your Fix column entries (such as <code>KDAB</code> or <code>DAB</code>, not city names). You can also type WD and WS into each row by hand.
             </span>
           </div>
 
-          <textarea id="nl-wa-paste-text" style="width:100%;height:110px;font-family:var(--font-mono);font-size:0.72rem;background:var(--buff);border:1px solid var(--rule);padding:0.5rem;color:var(--ink);resize:vertical;box-sizing:border-box;" placeholder="Paste AWC FD text or ForeFlight winds aloft data here…"></textarea>
+          <textarea id="nl-wa-paste-text" style="width:100%;height:110px;font-family:var(--font-mono);font-size:0.72rem;background:var(--buff);border:1px solid var(--rule);padding:0.5rem;color:var(--ink);resize:vertical;box-sizing:border-box;" aria-label="Winds aloft text" placeholder="Paste ForeFlight winds or FB text here…"></textarea>
 
           <div style="margin-top:0.6rem;display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
             <button class="nl-toolbar-btn" id="nl-wa-parse-paste">Parse &amp; Preview</button>
@@ -895,34 +899,17 @@
           <div class="nl-poh-callout" id="nl-wa-callout" style="margin-top:0.7rem;display:none;"></div>
           <div id="nl-wa-preview" style="margin-top:0.7rem;display:none;"></div>
 
-          <details class="nl-poh-details" style="margin-top:0.8rem;">
-            <summary>Try live fetch (currently blocked — AWC sends no CORS headers)</summary>
-            <div class="nl-poh-details-body">
-              <p>Attempts to fetch directly from <code>aviationweather.gov</code>. This endpoint doesn't send an <code>Access-Control-Allow-Origin</code> header, so every browser blocks the response — this won't succeed from this or any other static site, hosted or local. Kept here as a one-click check in case AWC adds CORS support later; use the paste method above for now.</p>
-              <div style="margin-bottom:0.6rem;">
-                <div class="nl-pf" style="max-width:200px;">
-                  <label for="wa-fcst">Forecast window</label>
-                  <select id="wa-fcst">
-                    <option value="06">6-hour</option>
-                    <option value="12" selected>12-hour</option>
-                    <option value="24">24-hour</option>
-                  </select>
-                </div>
-              </div>
-              <button class="nl-toolbar-btn" id="nl-wa-fetch">↓ Try live fetch</button>
-            </div>
-          </details>
-
           <details class="nl-poh-details" style="margin-top:0.4rem;">
             <summary>How parsing &amp; station matching works</summary>
             <div class="nl-poh-details-body">
               <p>Two formats are supported:</p>
               <ul>
-                <li><strong>AWC FD text</strong> — the FAA/NWS Winds and Temperatures Aloft Forecast, issued 4× daily (00Z, 06Z, 12Z, 18Z). Identified by a header line starting with <code>FT  3000  6000…</code>. Stations are 3-letter AWC IDs; the leading K is stripped automatically (<code>KDAB</code> → <code>DAB</code>).</li>
+                <li><strong>FB text:</strong> the NWS Winds and Temperatures Aloft Forecast, found by a header line starting with <code>FT  3000  6000…</code>. Stations are 3-letter IDs, and a leading K is ignored (<code>KDAB</code> matches <code>DAB</code>). U.S. tables ended on November 3, 2026 (NWS SCN 26-47).</li>
                 <li><strong>ForeFlight route winds</strong> — the winds aloft table ForeFlight generates for your planned route. Identified by wind cells in the format <code>268° 17kts</code>. Waypoint names come directly from your ForeFlight route, so they match your Fix entries naturally (e.g. <code>KDAB</code>).</li>
               </ul>
               <ul>
                 <li><strong>Altitude interpolation:</strong> For altitudes between published levels, direction and speed are interpolated using vector (u/v component) math to correctly handle the 360°/0° wrap. Altitudes outside the published range use the nearest level.</li>
+                <li><strong>Unreadable groups:</strong> Direction codes 01 to 36, 51 to 86, and 9900 are read. Any other group, a group above 3,000 ft with no temperature, or a short row whose columns don't line up with the header is marked unreadable and is not applied.</li>
                 <li><strong>True directions:</strong> Winds aloft are always <strong>true north</strong>. The WD column in this nav log also uses true direction — no conversion needed.</li>
               </ul>
               <p><strong>Data currency:</strong> Winds aloft are a forecast, not observed data. Not a substitute for an official preflight weather briefing.</p>
@@ -999,7 +986,7 @@
               <th class="ch ch-comp" title="Magnetic Heading = TH + Var (+W, −E). Mnemonic: East is least (subtract), West is best (add)">MH °</th>
               <th class="ch" title="Compass deviation from aircraft compass correction card. Enter positive or negative degrees.">Dev °</th>
               <th class="ch ch-comp" title="Compass Heading = MH + Dev. This is the number you fly on the magnetic compass.">CH °</th>
-              <th class="ch" title="Altitude planned for this leg in feet MSL. The hemispheric check applies to VFR cruise more than 3,000 ft above the surface: odd thousands +500 ft eastbound, even thousands +500 ft westbound (14 CFR 91.159). IFR uses odd or even thousands with no 500 ft (14 CFR 91.179).">Alt ft</th>
+              <th class="ch" title="Altitude planned for this leg in feet MSL. The hemispheric check uses magnetic course (TC plus variation), not heading. It applies to VFR cruise more than 3,000 ft above the surface: odd thousands +500 ft eastbound, even thousands +500 ft westbound (14 CFR 91.159). IFR uses odd or even thousands with no 500 ft (14 CFR 91.179).">Alt ft</th>
               <th class="ch" title="NAVAID frequency for this checkpoint (VOR/VORTAC), optional.">NAV Freq</th>
               <th class="ch" title="NAVAID identifier (e.g. ORL), optional.">NAV ID</th>
               <th class="ch" title="Leg distance in nautical miles, measured on your sectional chart with a plotter.">Dist NM</th>
@@ -1020,7 +1007,7 @@
           <tbody id="nl-tbody"></tbody>
           <tfoot>
             <tr class="nl-totals-row" id="nl-totals">
-              <td class="tot-label">TOTALS</td>
+              <td class="tot-label" id="tot-label">TOTALS</td>
               <td colspan="13"></td>
               <td id="tot-dist">—</td>
               <td></td>
@@ -1060,7 +1047,7 @@
         <div class="nl-fuel-card">
           <div class="nl-fuel-label">Total Trip Fuel</div>
           <div class="nl-fuel-val" id="fs-trip">— <span>gal</span></div>
-          <div class="nl-fuel-sub" id="fs-trip-sub">All legs combined · rounded down</div>
+          <div class="nl-fuel-sub" id="fs-trip-sub">All legs combined · rounded up</div>
         </div>
         <div class="nl-fuel-card">
           <div class="nl-fuel-label">Reserve Required</div>
@@ -1080,7 +1067,7 @@
         <div class="nl-fuel-card">
           <div class="nl-fuel-label">Total Trip Time</div>
           <div class="nl-fuel-val" id="fs-trip-time">— <span>hh:mm</span></div>
-          <div class="nl-fuel-sub">Sum of all leg ETEs</div>
+          <div class="nl-fuel-sub" id="fs-trip-time-sub">Sum of all leg ETEs</div>
         </div>
         <div class="nl-fuel-card">
           <div class="nl-fuel-label">Fuel Remaining (time)</div>
@@ -1094,8 +1081,8 @@
         </div>
       </div>
       <p class="nl-fuel-reserve-note">
-        Trip fuel includes a <strong>1.4 gal start, taxi, and takeoff allowance</strong> (C172S POH Section 5, Figure 5-7, Note 1) — it appears as the START/TAXI row when you insert the POH climb. Headline trip fuel is rounded down to the whole gallon; per-leg and running totals stay to a tenth so the §91.151 reserve check is exact.
-        <br>14 CFR §91.151 requires fuel to fly to the first intended landing plus 30 min (day VFR) or 45 min (night VFR) at normal cruise consumption.
+        Trip fuel includes a <strong>1.4 gal start, taxi, and takeoff allowance</strong> (C172S POH Section 5, Figure 5-7, Note 1) — it appears as the START/TAXI row when you insert the POH climb. Trip fuel is rounded up to the whole gallon. Other fuel you need is rounded up to a tenth, and fuel you have left is rounded down to a tenth. The reserve check uses the exact numbers.
+        <br>14 CFR §91.151 requires an airplane under VFR to carry enough fuel to fly to the first point of intended landing and then, at normal cruising speed, for at least 30 minutes by day or 45 minutes at night.
         These figures assume all fuel on board is usable. Always consult your aircraft's POH for unusable fuel quantity.
       </p>
     </section>
@@ -1187,6 +1174,9 @@
         <td>SUNSET</td><td id="pr-sunset">—</td>
         <td>NOTES</td><td id="pr-notes"></td>
       </tr>
+      <tr id="pr-status-row" style="display:none">
+        <td>STATUS</td><td id="pr-status" colspan="5"></td>
+      </tr>
     </table>
   </div>
 
@@ -1267,8 +1257,9 @@
             <tr><td>Temperature</td><td>Nearest whole degree.</td></tr>
             <tr><td>Fuel flow (GPH)</td><td><strong>Up</strong> to the nearest tenth — never under-state burn.</td></tr>
             <tr><td>True airspeed</td><td><strong>Down</strong> to the nearest whole knot — conservative ground speed.</td></tr>
-            <tr><td>Time</td><td>Each leg's ETE rounds <strong>up</strong> to the whole minute.</td></tr>
-            <tr><td>Fuel quantity</td><td>Read fuel you <em>have</em> conservatively (round down). Per-leg burns are shown to a tenth so the running total stays accurate; the headline figures are what you'd log.</td></tr>
+            <tr><td>Time</td><td>Time you need rounds <strong>up</strong> to the whole minute.</td></tr>
+            <tr><td>Fuel you need</td><td><strong>Up</strong>: trip fuel to the whole gallon, and leg, reserve, and minimum fuel to a tenth.</td></tr>
+            <tr><td>Fuel and time left</td><td><strong>Down</strong>: gallons to a tenth, and time to the whole minute.</td></tr>
           </table>
         </div>
 
@@ -1340,9 +1331,8 @@
 // Module-level state — declared here so functions called during init can reference them
 let _lastClimbSegment   = null;
 let _lastDescentSegment = null;
+let _savedDataProblem   = '';   // why the saved nav log was not loaded, if it wasn't
 let _windAloftData      = null; // { stations, validStr, altLevels, fetchedAt }
-
-/* ── MATH MODULE ── */
 
 /* ── STATE ── */
 
@@ -1372,7 +1362,7 @@ let state = {
 const workExpanded = new Set();
 
 function newLeg(from) {
-  return {
+  const leg = {
     id: crypto.randomUUID(),
     fix: '', alt: from ? from.alt : '',
     tc: '', wd: from ? from.wd : '', ws: from ? from.ws : '',
@@ -1383,6 +1373,9 @@ function newLeg(from) {
     navFreq: '', navId: '',          // NAVAID reference (entry, optional)
     ate: '', ata: ''                 // actual time en route (min) / actual time of arrival (UTC) — entered in flight
   };
+  // What the page filled in, so an untouched row can be told apart from a started one.
+  leg._auto = { alt: leg.alt, wd: leg.wd, ws: leg.ws, tas: leg.tas, varDeg: leg.varDeg, dev: leg.dev, gph: leg.gph };
+  return leg;
 }
 
 function getLeg(id) { return state.legs.find(l => l.id === id); }
@@ -1400,15 +1393,13 @@ function updateLeg(id, field, rawValue) {
   if (['wd','ws','alt'].includes(field)) delete leg._windInterp;
 }
 
-/* ── COMPUTE ── */
-
 /* ── TABLE RENDER ── */
 
 function buildRow(leg) {
-  const id = leg.id;
+  const id = escHtml(leg.id);
   const isClimb   = leg._pohRow && !leg._descentRow;
   const isDescent = !!leg._descentRow;
-  const v = (f) => (leg[f] === '' || leg[f] === undefined || leg[f] === null) ? '' : leg[f];
+  const v = (f) => escHtml(leg[f]);
 
   const inp = (field, min, max, step, placeholder, cls='') =>
     `<input class="nl-inp${cls ? ' ' + cls : ''}" type="number" min="${min}" max="${max}" step="${step}"
@@ -1418,7 +1409,7 @@ function buildRow(leg) {
     `<input class="nl-inp${cls ? ' ' + cls : ''}" type="text" maxlength="${maxlen}"
       placeholder="${placeholder}" data-lid="${id}" data-field="${field}" value="${v(field)}">`;
 
-  const workOpen = workExpanded.has(id) ? '' : 'display:none';
+  const workOpen = workExpanded.has(leg.id) ? '' : 'display:none';
 
   return `
 <tr class="nl-leg-row${isClimb ? ' nl-climb-row' : isDescent ? ' nl-descent-row' : ''}" data-lid="${id}">
@@ -1452,7 +1443,7 @@ function buildRow(leg) {
   <td class="nl-td-cmp nl-dash" id="nl-rem-${id}">—</td>
   <td class="nl-td-cmp nl-dash" id="nl-remtime-${id}">—</td>
   <td class="nl-td-actions">
-    <button class="nl-btn nl-btn-work${workExpanded.has(id) ? ' active' : ''}" data-lid="${id}" data-action="work" title="Show/hide calculation work">≡</button>
+    <button class="nl-btn nl-btn-work${workExpanded.has(leg.id) ? ' active' : ''}" data-lid="${id}" data-action="work" title="Show/hide calculation work">≡</button>
     <button class="nl-btn" data-lid="${id}" data-action="add" title="Insert row below">+</button>
     <button class="nl-btn nl-btn-del" data-lid="${id}" data-action="del" title="Delete this row">×</button>
     <button class="nl-btn" data-lid="${id}" data-action="up" title="Move up">↑</button>
@@ -1492,7 +1483,7 @@ function updateComputed() {
     set(`nl-gs-${id}`, isNaN(r.gs) ? '—' : Math.round(r.gs) + ' kt');
     set(`nl-ete-${id}`, fmtETE(r.eteMin));
     set(`nl-eta-${id}`, r.etaStr || '—');
-    set(`nl-fuel-${id}`, isNaN(r.legFuel) ? '—' : r.legFuel.toFixed(1));
+    set(`nl-fuel-${id}`, isNaN(r.legFuel) ? '—' : fmtFuelNeeded(r.legFuel));
 
     // Actual GS cell keeps its nl-col-actual class (set() would overwrite className)
     const gsActEl = document.getElementById(`nl-gsact-${id}`);
@@ -1506,12 +1497,12 @@ function updateComputed() {
     const remBelowRes = remOk && !isNaN(c.reserveGal) && r.fuelRem < c.reserveGal;
     const remNeg = remOk && r.fuelRem < 0;
     set(`nl-rem-${id}`,
-      !remOk ? '—' : r.fuelRem.toFixed(1),
+      !remOk ? '—' : fmtFuelLeft(r.fuelRem),
       remNeg ? 'nl-low-fuel' : remBelowRes ? 'nl-warn' : '');
 
-    const reserveMinLeg = parseFloat(state.meta.reserveMin) || 30;
+    const reserveMinLeg = parseFloat(state.meta.reserveMin);
     set(`nl-remtime-${id}`,
-      isNaN(r.remTimeMin) ? '—' : fmtHM(r.remTimeMin),
+      isNaN(r.remTimeMin) ? '—' : fmtTimeLeft(r.remTimeMin),
       (remNeg || (!isNaN(r.remTimeMin) && r.remTimeMin < 0)) ? 'nl-low-fuel'
         : (!isNaN(r.remTimeMin) && r.remTimeMin < reserveMinLeg) ? 'nl-warn' : '');
 
@@ -1521,70 +1512,56 @@ function updateComputed() {
     }
   });
 
-  // Totals row
-  document.getElementById('tot-dist').textContent = c.totDist > 0 ? c.totDist.toFixed(1) + ' NM' : '—';
-  const avgGs = c.totEte > 0 && c.totDist > 0 ? (c.totDist / (c.totEte / 60)) : NaN;
+  // Totals row. With an incomplete leg these are partial sums, marked with a plus sign.
+  const more = c.incomplete ? '+' : '';
+  document.getElementById('tot-label').textContent = c.incomplete ? 'TOTALS: INCOMPLETE' : 'TOTALS';
+  document.getElementById('tot-dist').textContent = c.totDist > 0 ? c.totDist.toFixed(1) + more + ' NM' : '—';
+  const avgGs = !c.incomplete && c.totEte > 0 && c.totDist > 0 ? (c.totDist / (c.totEte / 60)) : NaN;
   document.getElementById('tot-gs').textContent = !isNaN(avgGs) ? Math.round(avgGs) + ' kt' : '';
-  document.getElementById('tot-ete').textContent = c.totEte > 0 ? fmtETE(c.totEte) : '—';
+  document.getElementById('tot-ete').textContent = c.totEte > 0 ? fmtETE(c.totEte) + more : '—';
   document.getElementById('tot-eta').textContent = c.etaFinal;
-  document.getElementById('tot-fuel').textContent = c.totFuel > 0 ? c.totFuel.toFixed(1) + ' gal' : '—';
-  document.getElementById('tot-rem').textContent = !isNaN(c.fuelRemFinal) ? c.fuelRemFinal.toFixed(1) + ' gal' : '—';
+  document.getElementById('tot-fuel').textContent = c.totFuel > 0 ? fmtFuelNeeded(c.totFuel) + more + ' gal' : '—';
+  document.getElementById('tot-rem').textContent = !isNaN(c.fuelRemFinal) ? fmtFuelLeft(c.fuelRemFinal) + ' gal' : '—';
 
-  // Fuel summary cards
-  const fob = parseFloat(state.meta.fuelOb) || 0;
-  const res = isNaN(c.reserveGal) ? 0 : c.reserveGal;
-  const min = c.totFuel + res;
+  // Fuel summary cards. value is text from the formatters in navlog-math.js.
+  const card = (elId, value, unit, danger) => {
+    const el = document.getElementById(elId);
+    el.innerHTML = `${escHtml(value)} <span>${unit}</span>`;
+    el.className = 'nl-fuel-val' + (danger ? ' danger' : '');
+  };
+  const sub = (elId, text) => { document.getElementById(elId).textContent = text; };
+  const reserveMin = parseFloat(state.meta.reserveMin);
+  const hasTrip = !c.incomplete && c.totFuel > 0;
+  const notDone = 'Nav log incomplete';
 
-  document.getElementById('fs-trip').innerHTML = c.totFuel > 0 ? rnd.fuel(c.totFuel) + ' <span>gal</span>' : '— <span>gal</span>';
-  document.getElementById('fs-trip-sub').textContent = c.totFuel > 0
-    ? 'Rounded down · ' + c.totFuel.toFixed(1) + ' gal exact'
-    : 'All legs combined · rounded down';
-  document.getElementById('fs-reserve').innerHTML = !isNaN(c.reserveGal) ? c.reserveGal.toFixed(1) + ' <span>gal</span>' : '— <span>gal</span>';
-  document.getElementById('fs-reserve-sub').textContent = state.meta.reserveMin + ' min × ' + state.meta.defaultGph + ' GPH';
-  document.getElementById('fs-min').innerHTML = c.totFuel > 0 ? min.toFixed(1) + ' <span>gal</span>' : '— <span>gal</span>';
+  card('fs-trip', hasTrip ? String(rnd.fuel(c.totFuel)) : '—', 'gal');
+  sub('fs-trip-sub', c.incomplete ? notDone
+    : hasTrip ? 'Rounded up · ' + fmtFuelNeeded(c.totFuel) + ' gal to the tenth'
+    : 'All legs combined · rounded up');
+  card('fs-reserve', !isNaN(c.reserveGal) ? fmtFuelNeeded(c.reserveGal) : '—', 'gal');
+  sub('fs-reserve-sub', isNaN(c.reserveGal) ? 'Enter a default GPH' : reserveMin + ' min × ' + state.meta.defaultGph + ' GPH');
+  card('fs-min', hasTrip && !isNaN(c.reserveGal) ? fmtFuelNeeded(c.totFuel + c.reserveGal) : '—', 'gal');
 
-  const destEl = document.getElementById('fs-dest');
-  const destSub = document.getElementById('fs-dest-sub');
-  if (!isNaN(c.fuelRemFinal) && c.totFuel > 0) {
-    destEl.innerHTML = c.fuelRemFinal.toFixed(1) + ' <span>gal</span>';
-    const ok = c.fuelRemFinal >= res;
-    destEl.className = 'nl-fuel-val' + (ok ? '' : ' danger');
-    destSub.textContent = ok
-      ? 'Above reserve ✓'
-      : '⚠ Below ' + (isNaN(c.reserveGal) ? 'reserve' : c.reserveGal.toFixed(1) + ' gal reserve');
+  // Fuel left, in gallons and as time at the default GPH
+  const showLeft = hasTrip && !isNaN(c.fuelRemFinal);
+  const below = c.noVerdict === null && !c.meetsReserve;
+  const gphTime = parseFloat(state.meta.defaultGph);
+  const remTimeMin = showLeft && gphTime > 0 ? (c.fuelRemFinal / gphTime) * 60 : NaN;
+  card('fs-dest', showLeft ? fmtFuelLeft(c.fuelRemFinal) : '—', 'gal', below);
+  card('fs-rem-time', fmtTimeLeft(remTimeMin), 'hh:mm', below);
+  if (c.noVerdict !== null) {
+    sub('fs-dest-sub', c.noVerdict);
+    sub('fs-rem-time-sub', c.noVerdict);
   } else {
-    destEl.innerHTML = '— <span>gal</span>';
-    destEl.className = 'nl-fuel-val';
-    destSub.textContent = '';
+    // Left rounds down and needed rounds up, so an exact match can look short by a tenth.
+    const close = c.meetsReserve && floorTo(c.fuelRemFinal, 1) < ceilTo(c.reserveGal, 1) ? ' (by the exact numbers)' : '';
+    sub('fs-dest-sub', c.meetsReserve ? 'Above reserve ✓' + close : '⚠ Below ' + fmtFuelNeeded(c.reserveGal) + ' gal reserve');
+    sub('fs-rem-time-sub', c.meetsReserve ? 'Above ' + reserveMin + '-min reserve ✓' : '⚠ Below ' + reserveMin + '-min reserve (§91.151)');
   }
 
-  // Fuel/time summary cards
-  const gphTime = parseFloat(state.meta.defaultGph) || 0;
-  const reserveMin = parseFloat(state.meta.reserveMin) || 30;
-  const remTimeMin = (!isNaN(c.fuelRemFinal) && gphTime > 0 && c.totFuel > 0)
-    ? (c.fuelRemFinal / gphTime) * 60 : NaN;
-  const fobTimeMin = (!isNaN(remTimeMin) && c.totEte > 0) ? c.totEte + remTimeMin : NaN;
-
-  document.getElementById('fs-trip-time').innerHTML =
-    c.totEte > 0 ? fmtHM(c.totEte) + ' <span>hh:mm</span>' : '— <span>hh:mm</span>';
-
-  const remTimeEl  = document.getElementById('fs-rem-time');
-  const remTimeSub = document.getElementById('fs-rem-time-sub');
-  if (!isNaN(remTimeMin)) {
-    const belowRes = remTimeMin < reserveMin;
-    remTimeEl.innerHTML = fmtHM(remTimeMin) + ' <span>hh:mm</span>';
-    remTimeEl.className = 'nl-fuel-val' + (belowRes ? ' danger' : '');
-    remTimeSub.textContent = belowRes
-      ? '⚠ Below ' + reserveMin + '-min reserve (§91.151)'
-      : 'Above ' + reserveMin + '-min reserve ✓';
-  } else {
-    remTimeEl.innerHTML = '— <span>hh:mm</span>';
-    remTimeEl.className = 'nl-fuel-val';
-    remTimeSub.textContent = 'Remaining gal ÷ GPH';
-  }
-
-  document.getElementById('fs-fob-time').innerHTML =
-    !isNaN(fobTimeMin) ? fmtHM(fobTimeMin) + ' <span>hh:mm</span>' : '— <span>hh:mm</span>';
+  card('fs-trip-time', !c.incomplete && c.totEte > 0 ? fmtTimeNeeded(c.totEte) : '—', 'hh:mm');
+  sub('fs-trip-time-sub', c.incomplete ? notDone : 'Sum of all leg ETEs');
+  card('fs-fob-time', c.totEte > 0 && remTimeMin >= 0 ? fmtTimeLeft(c.totEte + remTimeMin) : '—', 'hh:mm');
 
   // Diversion block
   updateDiversion(c);
@@ -1599,19 +1576,19 @@ function updateComputed() {
   const gph        = parseFloat(state.meta.defaultGph);
   const noteEl     = document.getElementById('nl-climb-note');
   const parts      = [];
-  if (!isNaN(climbFpm) && !isNaN(cruiseAlt) && !isNaN(tas) && climbFpm > 0) {
+  if (!isNaN(climbFpm) && !isNaN(cruiseAlt) && !isNaN(tas) && gph > 0 && climbFpm > 0) {
     const altGain  = Math.max(0, cruiseAlt - depElev);
     const climbMin = altGain / climbFpm;
     const climbNm  = (climbMin / 60) * tas * 0.85;
     const climbGal = climbMin / 60 * (gph * 1.3) + 1.4;
-    parts.push(`<strong>Climb estimate:</strong> ${altGain.toLocaleString()} ft gain at ${climbFpm} fpm → approx <strong>${Math.round(climbMin)} min</strong>, <strong>${climbNm.toFixed(1)} NM</strong> (zero wind), <strong>${climbGal.toFixed(1)} gal</strong> (includes 1.4 gal start/taxi/T.O. per C172S POH §5). Use the POH Climb panel below for table-accurate values.`);
+    parts.push(`<strong>Climb estimate:</strong> ${altGain.toLocaleString()} ft gain at ${climbFpm} fpm → approx <strong>${rnd.min(climbMin)} min</strong>, <strong>${climbNm.toFixed(1)} NM</strong> (zero wind), <strong>${fmtFuelNeeded(climbGal)} gal</strong> (includes 1.4 gal start/taxi/T.O. per C172S POH §5). Use the POH Climb panel below for table-accurate values.`);
   }
-  if (!isNaN(descentFpm) && !isNaN(cruiseAlt) && !isNaN(tas) && descentFpm > 0) {
+  if (!isNaN(descentFpm) && !isNaN(cruiseAlt) && !isNaN(tas) && gph > 0 && descentFpm > 0) {
     const altLoss  = Math.max(0, cruiseAlt - destElev);
     const descMin  = altLoss / descentFpm;
     const descNm   = (descMin / 60) * tas;
     const descGal  = (descMin / 60) * gph * 0.65;
-    parts.push(`<strong>Descent estimate:</strong> ${altLoss.toLocaleString()} ft at ${descentFpm} fpm → approx <strong>${Math.round(descMin)} min</strong>, <strong>${descNm.toFixed(1)} NM</strong> (zero wind), <strong>${descGal.toFixed(1)} gal</strong> (65% cruise GPH). Use the Descent Estimate panel below to insert into the table.`);
+    parts.push(`<strong>Descent estimate:</strong> ${altLoss.toLocaleString()} ft at ${descentFpm} fpm → approx <strong>${rnd.min(descMin)} min</strong>, <strong>${descNm.toFixed(1)} NM</strong> (zero wind), <strong>${fmtFuelNeeded(descGal)} gal</strong> (65% cruise GPH). Use the Descent Estimate panel below to insert into the table.`);
   }
   if (parts.length) {
     noteEl.innerHTML = parts.join('<br>');
@@ -1625,16 +1602,24 @@ function updateComputed() {
   // Print header
   document.getElementById('pr-ac').textContent = (state.meta.tailNum || '—') + ' / ' + (state.meta.acType || '—');
   document.getElementById('pr-etd').textContent = state.meta.etdUtc || '—';
-  document.getElementById('pr-fob').textContent = fob.toFixed(1) + ' gal';
+  const fob = parseFloat(state.meta.fuelOb);
+  document.getElementById('pr-fob').textContent = isNaN(fob) ? '—' : fmtFuelLeft(fob) + ' gal';
   document.getElementById('pr-void').textContent   = state.meta.clncVoid || '—';
   document.getElementById('pr-sunset').textContent = state.meta.sunset || '—';
   document.getElementById('pr-notes').textContent  = state.meta.notes || '';
-  document.getElementById('pr-dist').textContent = c.totDist > 0 ? c.totDist.toFixed(1) + ' NM' : '—';
-  document.getElementById('pr-ete').textContent = c.totEte > 0 ? fmtETE(c.totEte) : '—';
-  document.getElementById('pr-fuel').textContent = c.totFuel > 0 ? c.totFuel.toFixed(1) + ' gal' : '—';
-}
+  const partial = c.incomplete ? ' (INCOMPLETE)' : '';
+  document.getElementById('pr-dist').textContent = c.totDist > 0 ? c.totDist.toFixed(1) + ' NM' + partial : '—';
+  document.getElementById('pr-ete').textContent = c.totEte > 0 ? fmtETE(c.totEte) + partial : '—';
+  document.getElementById('pr-fuel').textContent = c.totFuel > 0 ? fmtFuelNeeded(c.totFuel) + ' gal' + partial : '—';
 
-/* ── HEMISPHERIC ALTITUDE RULE CHECK (14 CFR §91.159) ── */
+  // Banners and the fuel cards don't print, so the printed header carries any problem.
+  const status = c.incomplete ? 'INCOMPLETE, no reserve verdict. ' + c.problems.map(x => `${x.name}: ${x.text}`).join('. ')
+    : c.noVerdict !== null && c.started > 0 ? c.noVerdict
+    : below ? `FUEL BELOW ${reserveMin}-MIN RESERVE. ${fmtFuelLeft(c.fuelRemFinal)} gal left, ${fmtFuelNeeded(c.reserveGal)} gal reserve.`
+    : '';
+  document.getElementById('pr-status').textContent = status;
+  document.getElementById('pr-status-row').style.display = status ? '' : 'none';
+}
 
 /* ── DIVERSION ── */
 
@@ -1649,7 +1634,7 @@ function updateDiversion(c) {
   const gphv    = parseFloat(state.meta.defaultGph) || 0;
 
   // Fallback GS = planned average GS, else default cruise TAS
-  const avgGs   = (c.totEte > 0 && c.totDist > 0) ? c.totDist / (c.totEte / 60) : NaN;
+  const avgGs   = (!c.incomplete && c.totEte > 0 && c.totDist > 0) ? c.totDist / (c.totEte / 60) : NaN;
   const gsAuto  = !(!isNaN(gsIn) && gsIn > 0);
   const usedGs  = gsAuto ? (!isNaN(avgGs) ? avgGs : parseFloat(state.meta.defaultTas)) : gsIn;
 
@@ -1666,16 +1651,16 @@ function updateDiversion(c) {
   const fobTime = (gphv > 0 && !isNaN(fobGal)) ? (fobGal / gphv) * 60 : NaN;
   const short   = !isNaN(divFuel) && !isNaN(fobGal) && divFuel > fobGal;
 
-  el.className = 'nl-poh-callout ' + (short ? 'warn' : 'ok');
+  el.className = 'nl-poh-callout' + (short ? ' warn' : isNaN(fobGal) || isNaN(divFuel) ? '' : ' ok');
   el.innerHTML =
     '<strong>' + (!isNaN(hdg) ? 'HDG ' + fmt3(hdg) + ' · ' : '') + dist.toFixed(1) + ' NM @ ' + Math.round(usedGs) + ' kt' + (gsAuto ? ' (auto)' : '') + '</strong><br>' +
     'ETE <strong>' + fmtETE(eteMin) + '</strong>' +
     (etaStr !== '—' ? '   ETA <strong>' + etaStr + '</strong>' : '') +
-    (!isNaN(divFuel) ? '   Burn <strong>' + divFuel.toFixed(1) + ' gal</strong>' : '') +
-    '<br>FOB (from last leg): <strong>' + (!isNaN(fobGal) ? fobGal.toFixed(1) + ' gal' : '—') + '</strong>' +
-    (!isNaN(fobTime) ? ' (' + fmtHM(fobTime) + ')' : '') +
+    (!isNaN(divFuel) ? '   Burn <strong>' + fmtFuelNeeded(divFuel) + ' gal</strong>' : '') +
+    '<br>FOB (from last leg): <strong>' + (!isNaN(fobGal) ? fmtFuelLeft(fobGal) + ' gal' : '—') + '</strong>' +
+    (!isNaN(fobTime) ? ' (' + fmtTimeLeft(fobTime) + ')' : '') +
     (short ? ' <span style="color:var(--rust);">⚠ diversion burn exceeds fuel remaining</span>' : '') +
-    '<br><span style="font-size:0.75rem;color:var(--ink-soft)">ETE = Dist ÷ GS · ETA = Time + ETE' + (gsAuto ? ' · GS from planned average — enter a GS to override' : '') + '. In flight, verify FOB against the gauge.</span>';
+    '<br><span style="font-size:0.75rem;color:var(--ink-soft)">ETE = Dist ÷ GS · ETA = Time + ETE' + (!gsAuto ? '' : !isNaN(avgGs) ? ' · GS is your planned average. Enter a GS to override' : ' · GS is your default TAS with no wind. Enter a GS to override') + '. In flight, verify FOB against the gauge.</span>';
 }
 
 /* ── BANNERS ── */
@@ -1684,17 +1669,32 @@ function renderBanners(c) {
   const div = document.getElementById('nl-banners');
   const banners = [];
 
+  if (_savedDataProblem) {
+    banners.push(`<div class="nl-banner nl-banner-danger">
+      <span class="nl-banner-label">⚠ SAVED NAV LOG NOT LOADED</span>
+      Your saved nav log could not be read, so this page started blank. ${escHtml(_savedDataProblem)} A copy of the saved data is still in this browser's storage.
+    </div>`);
+  }
+
+  if (c.incomplete) {
+    banners.push(`<div class="nl-banner nl-banner-danger">
+      <span class="nl-banner-label">⚠ NAV LOG INCOMPLETE</span>
+      There is no reserve verdict, and the totals are partial, until every leg you started can be computed.
+      <ul class="nl-banner-list">${c.problems.map(x => `<li>${escHtml(x.name)}: ${escHtml(x.text)}</li>`).join('')}</ul>
+    </div>`);
+  }
+
   // Fuel below reserve at destination
-  if (!isNaN(c.fuelRemFinal) && !isNaN(c.reserveGal) && c.fuelRemFinal < c.reserveGal && c.totFuel > 0) {
+  if (c.noVerdict === null && !c.meetsReserve) {
     banners.push(`<div class="nl-banner nl-banner-danger">
       <span class="nl-banner-label">⚠ FUEL BELOW RESERVE</span>
-      Fuel at destination (${c.fuelRemFinal.toFixed(1)} gal) is below your ${state.meta.reserveMin}-min reserve (${c.reserveGal.toFixed(1)} gal).
+      Fuel at destination (${fmtFuelLeft(c.fuelRemFinal)} gal) is below your ${escHtml(state.meta.reserveMin)}-min reserve (${fmtFuelNeeded(c.reserveGal)} gal).
       Add fuel, shorten route, or plan a fuel stop. 14 CFR §91.151.
     </div>`);
   }
 
-  // Negative fuel remaining
-  if (!isNaN(c.fuelRemFinal) && c.fuelRemFinal < 0 && c.totFuel > 0) {
+  // The legs that can be computed already need more than the fuel on board. True even if others are incomplete.
+  if (c.totFuel > parseFloat(state.meta.fuelOb)) {
     banners.push(`<div class="nl-banner nl-banner-danger">
       <span class="nl-banner-label">⚠ FUEL EXHAUSTED EN ROUTE</span>
       Your fuel on board is insufficient to complete this route. Reduce route length or add a fuel stop.
@@ -1707,7 +1707,7 @@ function renderBanners(c) {
     if (!isNaN(r.wca) && Math.abs(r.wca) > 20) {
       banners.push(`<div class="nl-banner nl-banner-warn">
         <span class="nl-banner-label">Check:</span>
-        Leg "${leg.fix || (i+1)}" has WCA = ${fmtWCA(r.wca)}. A correction over 20° is unusually large — verify your wind speed and TAS inputs.
+        ${escHtml(legName(leg, i))} has WCA = ${fmtWCA(r.wca)}. A correction over 20° is unusually large — verify your wind speed and TAS inputs.
       </div>`);
     }
   });
@@ -1716,14 +1716,15 @@ function renderBanners(c) {
   c.legs.forEach((r, i) => {
     const leg = state.legs[i];
     if (leg._pohRow) return;
-    if (!isNaN(r.mh) && leg.alt !== '' && leg.alt !== undefined) {
-      const msg = hemisphericRuleMsg(parseFloat(leg.alt), r.mh);
-      if (msg) {
-        banners.push(`<div class="nl-banner nl-banner-warn">
-          <span class="nl-banner-label">Altitude:</span>
-          Leg "${leg.fix || (i+1)}" — ${msg}
-        </div>`);
-      }
+    if (r.blank || isEmpty(leg.alt) || isEmpty(leg.tc)) return;
+    const msg = isEmpty(leg.varDeg)
+      ? 'Enter variation to check this altitude against 14 CFR §91.159, which uses magnetic course.'
+      : vfrAltitudeMsg(parseFloat(leg.alt), r.mc);
+    if (msg) {
+      banners.push(`<div class="nl-banner nl-banner-warn">
+        <span class="nl-banner-label">Altitude:</span>
+        ${escHtml(legName(leg, i))}. ${escHtml(msg)}
+      </div>`);
     }
   });
 
@@ -1736,7 +1737,7 @@ function renderWorkContent(id, leg, r) {
   const el = document.getElementById(`nl-work-content-${id}`);
   if (!el) return;
 
-  const fixName = leg.fix || ('Leg ' + (state.legs.indexOf(leg) + 1));
+  const fixName = escHtml(leg.fix || ('Leg ' + (state.legs.indexOf(leg) + 1)));
 
   // POH rows (taxi, climb, or descent): show source data instead of wind-triangle math
   if (leg._pohRow) {
@@ -1755,10 +1756,10 @@ function renderWorkContent(id, leg, r) {
   <div class="nl-work-block">
     <div class="nl-work-label">Values Used</div>
     <div class="nl-work-steps">
-      <span class="step">TAS: <span class="result">${leg.tas} kt</span></span>
-      <span class="step">Time: <span class="result">${leg._pohTime} min</span></span>
-      <span class="step">Distance (zero-wind): <span class="result">${leg.dist} NM</span></span>
-      <span class="step">Fuel: <span class="result">${leg._pohFuel} gal</span> (≈ 65% cruise GPH)</span>
+      <span class="step">TAS: <span class="result">${escHtml(leg.tas)} kt</span></span>
+      <span class="step">Time: <span class="result">${escHtml(leg._pohTime)} min</span></span>
+      <span class="step">Distance (zero-wind): <span class="result">${escHtml(leg.dist)} NM</span></span>
+      <span class="step">Fuel: <span class="result">${escHtml(leg._pohFuel)} gal</span> (≈ 65% cruise GPH)</span>
       <span class="step-indent">Add margin for ATC vectors, terrain, and traffic</span>
     </div>
   </div>
@@ -1779,10 +1780,10 @@ function renderWorkContent(id, leg, r) {
   <div class="nl-work-block">
     <div class="nl-work-label">Climb-Only Values</div>
     <div class="nl-work-steps">
-      <span class="step">Climb Speed: <span class="result">${leg.tas} KIAS</span></span>
-      <span class="step">Time en route: <span class="result">${leg._pohTime} min</span></span>
-      <span class="step">Distance (zero-wind): <span class="result">${leg.dist} NM</span></span>
-      <span class="step">Fuel (climb only): <span class="result">${leg._pohFuel} gal</span></span>
+      <span class="step">Climb Speed: <span class="result">${escHtml(leg.tas)} KIAS</span></span>
+      <span class="step">Time en route: <span class="result">${escHtml(leg._pohTime)} min</span></span>
+      <span class="step">Distance (zero-wind): <span class="result">${escHtml(leg.dist)} NM</span></span>
+      <span class="step">Fuel (climb only): <span class="result">${escHtml(leg._pohFuel)} gal</span></span>
       <span class="step-indent">Start/taxi/T.O. allowance is tracked separately in the START/TAXI row above</span>
       <span class="step-indent">Temperature correction applied (10% per 10°C above ISA)</span>
     </div>
@@ -1801,7 +1802,7 @@ function renderWorkContent(id, leg, r) {
   <div class="nl-work-block">
     <div class="nl-work-label">Allowance</div>
     <div class="nl-work-steps">
-      <span class="step">Fuel: <span class="result">${leg._pohFuel} gal</span></span>
+      <span class="step">Fuel: <span class="result">${escHtml(leg._pohFuel)} gal</span></span>
       <span class="step-indent">Covers engine start, taxi to runway, and takeoff roll</span>
       <span class="step-indent">ETE and distance: ground operations, not counted in route time</span>
     </div>
@@ -1820,10 +1821,10 @@ function renderWorkContent(id, leg, r) {
   const dst = parseFloat(leg.dist);
   const gph = parseFloat(leg.gph) || 0;
 
-  const valid = !isNaN(tc) && !isNaN(tas) && tas > 0;
-
-  if (!valid) {
-    el.innerHTML = `<p class="nl-work-na">Enter TC and TAS for this leg to see the calculation work.</p>`;
+  if (isNaN(r.th)) {
+    el.innerHTML = r.problem
+      ? `<p class="nl-work-na">This leg can't be computed: ${escHtml(r.problem.text)}.</p>`
+      : `<p class="nl-work-na">Enter TC and TAS for this leg to see the calculation work.</p>`;
     return;
   }
 
@@ -1855,7 +1856,7 @@ function renderWorkContent(id, leg, r) {
     const fw = w => (!w || w.calm || !w.spd) ? 'calm'
       : `${String(Math.round(w.dir)).padStart(3, '0')}°/${Math.round(w.spd)} kt`;
     const ft = n => Number(n).toLocaleString('en-US');
-    html += `<div class="nl-work-block"><div class="nl-work-label">Winds Aloft — ${wi.station}</div><div class="nl-work-steps">`;
+    html += `<div class="nl-work-block"><div class="nl-work-label">Winds Aloft — ${escHtml(wi.station)}</div><div class="nl-work-steps">`;
     if (wi.kind === 'lerp') {
       const pct = Math.round(wi.frac * 100);
       html += `<span class="step">Leg altitude ${ft(wi.alt)} ft falls between reported levels</span>`;
@@ -1873,7 +1874,7 @@ function renderWorkContent(id, leg, r) {
       html += `<span class="step-indent">Using nearest level ${ft(wi.level)} ft (no extrapolation)</span>`;
       html += `<span class="step result">= ${fw(wi.result)}</span>`;
     }
-    html += `<span class="step nl-work-mnemonic">Source: FB winds aloft, valid ${wi.valid}</span>`;
+    html += `<span class="step nl-work-mnemonic">Source: pasted winds aloft${wi.valid ? ', ' + escHtml(wi.valid) : ''}</span>`;
     html += `</div></div>`;
   }
 
@@ -1915,6 +1916,7 @@ function renderWorkContent(id, leg, r) {
     html += `<span class="step-indent">Variation: ${vrgDesc}</span>`;
     html += `<span class="step-indent">= ${fmt3(thVal)} + (${vrg >= 0 ? '+' : ''}${vrg.toFixed(1)}°)</span>`;
     html += `<span class="step result">= ${fmt3(mhVal)}</span>`;
+    if (!isNaN(r.mc)) html += `<span class="step">Magnetic course = TC + Variation = ${fmt3(r.mc)} (14 CFR §91.159 uses this for VFR altitudes)</span>`;
     html += `<span class="step nl-work-mnemonic">"East is least (subtract), West is best (add)"</span>`;
     html += `</div></div>`;
   }
@@ -1952,11 +1954,11 @@ function renderWorkContent(id, leg, r) {
     html += `<div class="nl-work-block"><div class="nl-work-label">ETE and Fuel</div><div class="nl-work-steps">`;
     html += `<span class="step">ETE = (Dist / GS) × 60</span>`;
     html += `<span class="step-indent">= (${dst} NM / ${r.gs.toFixed(1)} kt) × 60</span>`;
-    html += `<span class="step result">= ${(isNaN(r.eteRaw) ? r.eteMin : r.eteRaw).toFixed(1)} min → ${fmtETE(r.eteMin)} <span style="color:var(--ink-soft)">(rounded up to whole min)</span></span>`;
+    html += `<span class="step result">= ${ceilTo(isNaN(r.eteRaw) ? r.eteMin : r.eteRaw, 1).toFixed(1)} min → ${fmtETE(r.eteMin)} <span style="color:var(--ink-soft)">(rounded up to whole min)</span></span>`;
     if (!isNaN(r.legFuel) && gph > 0) {
       html += `<span class="step" style="margin-top:0.4rem">Fuel = ETE(hrs) × GPH</span>`;
-      html += `<span class="step-indent">= ${(r.eteMin/60).toFixed(3)} hr × ${gph} gph</span>`;
-      html += `<span class="step result">= ${r.legFuel.toFixed(2)} gal</span>`;
+      html += `<span class="step-indent">= ${ceilTo(r.eteMin / 60, 3).toFixed(3)} hr × ${gph} gph</span>`;
+      html += `<span class="step result">= ${ceilTo(r.legFuel, 2).toFixed(2)} gal</span>`;
     }
     html += `</div></div>`;
   }
@@ -1970,12 +1972,12 @@ function renderWorkContent(id, leg, r) {
     }
     if (!isNaN(r.remTimeMin)) {
       html += `<span class="step" style="margin-top:0.4rem">Fuel remaining (time) = Rem gal ÷ GPH</span>`;
-      html += `<span class="step-indent">= ${r.fuelRem.toFixed(1)} gal ÷ ${gph} gph × 60</span>`;
-      html += `<span class="step result">= ${fmtHM(r.remTimeMin)} of fuel on board</span>`;
+      html += `<span class="step-indent">= ${fmtFuelLeft(r.fuelRem)} gal ÷ ${gph} gph × 60</span>`;
+      html += `<span class="step result">= ${fmtTimeLeft(r.remTimeMin)} of fuel on board</span>`;
     }
     if (!isNaN(r.gsAct)) {
       html += `<span class="step" style="margin-top:0.4rem">Actual GS = Dist ÷ (ATE/60)</span>`;
-      html += `<span class="step-indent">= ${dst} NM ÷ (${leg.ate} min / 60)</span>`;
+      html += `<span class="step-indent">= ${dst} NM ÷ (${escHtml(leg.ate)} min / 60)</span>`;
       html += `<span class="step result">= ${Math.round(r.gsAct)} kt actual${!isNaN(r.gs) ? ' (planned ' + Math.round(r.gs) + ' kt)' : ''}</span>`;
     } else {
       html += `<span class="step nl-work-na" style="margin-top:0.4rem">Enter ATE in flight to compute actual GS (Dist ÷ ATE).</span>`;
@@ -2002,8 +2004,9 @@ function syncMetaFromDOM() {
     if (el.type === 'radio') {
       if (el.checked) state.meta[field] = parseFloat(el.value);
     } else if (el.type === 'number') {
+      // A cleared field is blank, not its old value.
       const v = parseFloat(el.value);
-      if (!isNaN(v)) state.meta[field] = v;
+      state.meta[field] = isNaN(v) ? '' : v;
     } else {
       state.meta[field] = el.value;
     }
@@ -2130,19 +2133,31 @@ function save() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     const el = document.getElementById('nl-save-status');
     el.textContent = 'Saved · ' + new Date().toLocaleTimeString();
-  } catch(e) {}
+  } catch(e) {
+    document.getElementById('nl-save-status').textContent = 'Not saved: this browser refused to store it.';
+  }
+}
+
+// Reads nav log JSON into a new, checked state. Throws without touching the current one.
+function readNavlog(text) {
+  let data;
+  try { data = JSON.parse(text); }
+  catch (err) { throw new Error('It is not valid JSON.'); }
+  return cleanNavlog(data, DEFAULT_META, () => crypto.randomUUID());
 }
 
 function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch(e) {}
+  if (!raw) return false;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return false;
-    const saved = JSON.parse(raw);
-    if (!saved || !saved.legs) return false;
-    state = saved;
-    state.meta = Object.assign({}, DEFAULT_META, saved.meta || {});
+    state = readNavlog(raw);
     return true;
-  } catch(e) { return false; }
+  } catch(err) {
+    _savedDataProblem = err.message;
+    try { localStorage.setItem(STORAGE_KEY + '.unreadable', raw); } catch(e) {}
+    return false;
+  }
 }
 
 /* ── JSON EXPORT / IMPORT ── */
@@ -2167,16 +2182,14 @@ document.getElementById('nl-file-input').addEventListener('change', e => {
   const reader = new FileReader();
   reader.onload = ev => {
     try {
-      const parsed = JSON.parse(ev.target.result);
-      if (!parsed.legs) throw new Error('Not a valid nav log file');
-      state = parsed;
-      state.meta = Object.assign({}, DEFAULT_META, parsed.meta || {});
+      state = readNavlog(ev.target.result);
+      _savedDataProblem = '';
       workExpanded.clear();
       populateMetaDOM();
       render();
       save();
     } catch(err) {
-      alert('Could not load file: ' + err.message);
+      alert('Could not load this file. ' + err.message + ' Your current nav log is unchanged.');
     }
     e.target.value = '';
   };
@@ -2327,7 +2340,7 @@ function pohUpdateCruise() {
 
   // Aviation rounding conventions: TAS down to whole kt, GPH up to nearest tenth
   const ktas = rnd.tas(result.ktas);
-  const gph  = rnd.gph(result.gph);
+  const gph  = rnd.gph(result.gph_exact);
   const stdT  = pohInterp.stdTempC(pa);
   const dev   = oat - stdT;
   const devStr = (dev >= 0 ? '+' : '') + dev.toFixed(0) + '°C from ISA';
@@ -2343,6 +2356,7 @@ function pohUpdateCruise() {
   state.legs.forEach(leg => {
     if (leg._pohRow) return;
     leg.tas = ktas; leg.gph = gph;
+    if (leg._auto) { leg._auto.tas = ktas; leg._auto.gph = gph; }
   });
   state.meta.defaultTas = ktas;
   state.meta.defaultGph = gph;
@@ -2481,18 +2495,23 @@ function pohUpdateDescent() {
     return;
   }
 
-  const tas     = parseFloat(state.meta.defaultTas) || 110;
-  const gph     = parseFloat(state.meta.defaultGph) || 8.5;
+  const tas     = parseFloat(state.meta.defaultTas);
+  const gph     = parseFloat(state.meta.defaultGph);
+  if (!(tas > 0) || !(gph > 0)) {
+    callout.className = 'nl-poh-callout';
+    callout.textContent = 'Set Default TAS and Default GPH in the Flight Profile to enable descent calculation.';
+    return;
+  }
   const timeMin = altLoss / descentFpm;
   const distNm  = Math.round((timeMin / 60) * tas * 10) / 10;
-  const fuelGal = Math.round((timeMin / 60) * gph * 0.65 * 10) / 10;
+  const fuelGal = ceilTo((timeMin / 60) * gph * 0.65, 1);
 
-  _lastDescentSegment = { altLoss, timeMin: Math.round(timeMin), distNm, fuelGal, tas, destElev, cruiseAlt };
+  _lastDescentSegment = { altLoss, timeMin: rnd.min(timeMin), distNm, fuelGal, tas, destElev, cruiseAlt };
 
   callout.className = 'nl-poh-callout ok';
   callout.innerHTML =
     '<strong>' + cruiseAlt.toLocaleString() + ' ft → ' + destElev.toLocaleString() + ' ft (' + altLoss.toLocaleString() + ' ft loss)</strong><br>' +
-    'Time <strong>' + Math.round(timeMin) + ' min</strong>   Distance <strong>' + distNm + ' NM</strong>   Fuel <strong>' + fuelGal + ' gal</strong> (65% cruise GPH)' +
+    'Time <strong>' + rnd.min(timeMin) + ' min</strong>   Distance <strong>' + distNm + ' NM</strong>   Fuel <strong>' + fuelGal + ' gal</strong> (65% cruise GPH)' +
     '<br><span style="font-size:0.75rem;color:var(--ink-soft)">TAS ' + tas + ' kt. <strong style="color:var(--ink)">Distance is zero-wind</strong> — simplified estimate, no POH descent table. Add a buffer for ATC and terrain.</span>';
 }
 
@@ -2533,17 +2552,15 @@ function pohInsertDescentRow() {
 }
 
 /* ══════════════════════════════════════════════════════
-   WINDS ALOFT — FB FORECAST INTEGRATION
-   Fetches FAA/NWS Winds and Temperatures Aloft (FB text)
-   from the Aviation Weather Center public API, parses the
-   fixed-format FD text, and fills WD/WS for each matched leg.
+   WINDS ALOFT FROM PASTED TEXT
+   Reads a ForeFlight winds table, one-line winds, or FB text,
+   and fills WD/WS for each matched leg. The parsers are in
+   js/navlog-math.js. Nothing is fetched.
    ══════════════════════════════════════════════════════ */
 
 function waInit() {
-  const fetchBtn = document.getElementById('nl-wa-fetch');
   const applyBtn = document.getElementById('nl-wa-apply');
   const pasteBtn = document.getElementById('nl-wa-parse-paste');
-  if (fetchBtn) fetchBtn.addEventListener('click', waFetch);
   if (applyBtn) applyBtn.addEventListener('click', waApply);
   if (pasteBtn) pasteBtn.addEventListener('click', waParsePaste);
 }
@@ -2562,190 +2579,98 @@ function waParsePaste() {
     if (callout) {
       callout.className = 'nl-poh-callout warn';
       callout.style.display = 'block';
-      callout.innerHTML = `<strong>Internal error:</strong> ${err.message}`;
+      callout.innerHTML = `<strong>Internal error:</strong> ${escHtml(err.message)}`;
     }
   }
 }
 
 function _waParsePasteInner(ta, pStatus, applyBtn, callout, preview) {
+  // The last paste no longer applies, whatever happens with this one.
+  _windAloftData = null;
+  applyBtn.disabled = true;
+  preview.style.display = 'none';
+  document.getElementById('nl-wa-status').textContent = '';
+
   const raw = ta ? ta.value : '';
   if (!raw.trim()) {
+    callout.style.display = 'none';
     pStatus.textContent = 'Paste winds data above first.';
     pStatus.style.color = '';
     return;
   }
 
-  // Detect format by fingerprint
-  const hasFDHeader = /^\s*FT\s+\d{3,5}/m.test(raw);
-  // Match "276° 18kts" — accept degree sign (U+00B0), ring above (U+02DA), or no symbol at all
-  const hasFFWinds  = /\d+[°˚°]?\s+\d+\s*kts/i.test(raw);
-
-  let parsed = null;
-  let formatName = '';
-
-  if (hasFDHeader) {
-    const diag = waDiagnoseParse(raw);
-    console.log('[CrosswindWx] AWC FD parse diagnostic:', diag);
-    if (diag.stationCount === 0) {
-      pStatus.textContent = '⚠ FT header found but no station rows';
-      pStatus.style.color = 'var(--rust)';
-      callout.className = 'nl-poh-callout warn';
-      callout.style.display = 'block';
-      callout.innerHTML =
-        `<strong>FT header found (levels: ${diag.altLevels.join(', ')} ft) but no station rows parsed.</strong><br>` +
-        `<span style="font-size:0.75rem;">Station rows must begin with a 3–4 letter code, e.g. <code>DAB  2314 2318+05 …</code>. ` +
-        `Make sure you copied the full text block including the station data rows.</span>`;
-      return;
-    }
-    parsed = waParseFBText(raw);
-    formatName = 'AWC FD text';
-  } else if (hasFFWinds) {
-    parsed = waParseForeflight(raw);         // three-section route-grid format
-    if (!parsed) parsed = waParseInline(raw); // single-line-per-waypoint format
-    formatName = parsed && parsed._inline ? 'inline winds' : 'ForeFlight';
-  } else {
-    pStatus.textContent = '⚠ Unrecognized format';
+  const small = html => `<br><span style="font-size:0.75rem;">${html}</span>`;
+  const start = `First 80 chars of your paste: <code>${escHtml(raw.slice(0, 80))}</code>`;
+  const refuse = (status, html) => {
+    pStatus.textContent = '⚠ ' + status;
     pStatus.style.color = 'var(--rust)';
     callout.className = 'nl-poh-callout warn';
     callout.style.display = 'block';
-    callout.innerHTML =
-      `<strong>Could not detect winds format.</strong><br>` +
-      `<span style="font-size:0.75rem;">Two formats are supported:<br>` +
-      `• <strong>AWC FD text</strong> — copy the text product from aviationweather.gov; it must include a line starting with <code>FT  3000  6000…</code><br>` +
-      `• <strong>ForeFlight</strong> — copy the winds aloft table for your route; it contains values like <code>268° 17kts</code><br>` +
-      `First 80 chars of your paste: <code>${raw.slice(0,80).replace(/</g,'&lt;')}</code></span>`;
+    callout.innerHTML = html;
+  };
+
+  // Detect format by fingerprint
+  const isFB = raw.split('\n').some(line => FD_HEADER.test(line));
+  let parsed = null, formatName = '';
+  if (isFB) {
+    formatName = 'FB text';
+    parsed = waParseFBText(raw);
+  } else if (WRITTEN_WIND.test(raw)) {
+    formatName = 'ForeFlight';
+    parsed = waParseForeflight(raw);          // three-section route grid
+    if (!parsed) {
+      parsed = waParseInline(raw);            // one line per waypoint
+      formatName = 'one-line winds';
+    }
+  } else {
+    refuse('Unrecognized format', `<strong>Could not detect the winds format.</strong>` + small(
+      `Two formats are supported:<br>` +
+      `• <strong>ForeFlight</strong>: the winds aloft table for your route, with values like <code>268° 17kts</code><br>` +
+      `• <strong>FB text</strong>: a full table with a line starting with <code>FT  3000  6000…</code><br>${start}`));
     return;
   }
 
+  if (parsed && parsed.error) {
+    refuse('Not read', `<strong>These winds were not read.</strong>` + small(escHtml(parsed.error)));
+    return;
+  }
   if (!parsed || Object.keys(parsed.stations).length === 0) {
-    pStatus.textContent = '⚠ No waypoints parsed';
-    pStatus.style.color = 'var(--rust)';
-    callout.className = 'nl-poh-callout warn';
-    callout.style.display = 'block';
-    callout.innerHTML =
-      `<strong>Format detected (${formatName}) but no usable wind data was found.</strong><br>` +
-      `<span style="font-size:0.75rem;">` +
-      (formatName === 'ForeFlight'
-        ? `Make sure your paste includes the waypoint names and the wind data rows. The parser expects the route-grid layout from ForeFlight's Winds Aloft table.`
-        : `Check that the station data rows are included in your paste.`) +
-      ` First 80 chars: <code>${raw.slice(0,80).replace(/</g,'&lt;')}</code></span>`;
+    refuse('No winds found', `<strong>This looks like ${formatName}, but no usable winds were found.</strong>` + small(
+      (isFB ? `Station rows must begin with a 3 or 4 letter code, such as <code>DAB 2314 2318+05 …</code>. Copy the full table, including the station rows. `
+            : `Make sure your paste includes the waypoint names and the wind rows. `) + start));
+    return;
+  }
+
+  const ids = Object.keys(parsed.stations);
+  const groups = ids.flatMap(id => Object.values(parsed.stations[id]));
+  const unreadable = groups.filter(w => w.unreadable).length;
+  if (unreadable === groups.length) {
+    refuse('Unreadable', `<strong>All ${groups.length} wind groups are unreadable, so none can be applied.</strong>` + small(`Reason: ${escHtml(groups[0].unreadable)}. ${start}`));
+    _windAloftData = parsed;
+    waUpdatePreview();
     return;
   }
 
   _windAloftData = parsed;
-  const n = Object.keys(parsed.stations).length;
-  const unitLabel = formatName === 'ForeFlight' ? 'waypoints' : 'stations';
-  pStatus.textContent = `Parsed: ${n} ${unitLabel}`;
-  pStatus.style.color = 'var(--sage)';
+  const n = ids.length;
+  const unitLabel = isFB ? 'stations' : 'waypoints';
+  pStatus.textContent = `Parsed: ${n} ${unitLabel}` + (unreadable ? `, ${unreadable} unreadable group${unreadable === 1 ? '' : 's'}` : '');
+  pStatus.style.color = unreadable ? 'var(--rust)' : 'var(--sage)';
 
-  const ids = Object.keys(parsed.stations);
-  const idPreview = ids.slice(0,8).join(', ') + (n > 8 ? '…' : '');
-
-  const altDisplay = parsed._inline
-    ? 'applied at leg altitude'
-    : `${parsed.altLevels.join(', ')} ft`;
-
-  callout.className = 'nl-poh-callout ok';
+  callout.className = 'nl-poh-callout ' + (unreadable ? 'warn' : 'ok');
   callout.style.display = 'block';
   callout.innerHTML =
     `<strong>${n} ${unitLabel} parsed</strong> from ${formatName}` +
-    (parsed.validStr ? ` · <span style="font-family:var(--font-mono);font-size:0.9em;">${parsed.validStr}</span>` : '') +
+    (parsed.validStr ? ` · <span style="font-family:var(--font-mono);font-size:0.9em;">${escHtml(parsed.validStr)}</span>` : '') +
+    (unreadable ? `<br><strong>${unreadable} of ${groups.length} wind groups can't be read (unreadable) and won't be applied.</strong> The table below says which of your legs they affect.` : '') +
     `<br><span style="font-size:0.75rem;color:var(--ink-soft);">` +
-    `Altitude: ${altDisplay} · ` +
-    (formatName === 'AWC FD text'
-      ? `Stations in data: ${idPreview}. Fix names must match AWC station IDs (e.g. <code>DAB</code> or <code>KDAB</code>).`
-      : `Waypoints in data: ${idPreview}. Your Fix names must match these exactly (e.g. <code>KDAB</code> — not a city name).`) +
-    `</span>`;
+    `Altitude: ${parsed._inline ? 'applied at leg altitude' : escHtml(parsed.altLevels.join(', ')) + ' ft'} · ` +
+    `In this data: ${escHtml(ids.slice(0, 8).join(', '))}${n > 8 ? '…' : ''}. ` +
+    `Your Fix names must match these (such as <code>KDAB</code> or <code>DAB</code>, not a city name).</span>`;
 
   waUpdatePreview();
   applyBtn.disabled = false;
 }
-
-/* ── Fetch ── */
-
-async function waFetch() {
-  const fetchBtn = document.getElementById('nl-wa-fetch');
-  const applyBtn = document.getElementById('nl-wa-apply');
-  const status   = document.getElementById('nl-wa-status');
-  const callout  = document.getElementById('nl-wa-callout');
-  const preview  = document.getElementById('nl-wa-preview');
-  const fcst     = document.getElementById('wa-fcst').value;
-
-  fetchBtn.disabled = true;
-  applyBtn.disabled = true;
-  status.textContent = 'Fetching…';
-  callout.className  = 'nl-poh-callout';
-  callout.textContent = 'Contacting aviationweather.gov…';
-  preview.style.display = 'none';
-
-  // AWC public API — no key required, but sends no Access-Control-Allow-Origin
-  // header (verified via curl against both /metar and /windtemp), so this fetch
-  // is blocked by every browser regardless of how the page is hosted. Kept as
-  // an opt-in "try it" button in case AWC adds CORS support later.
-  // level=low returns 3000/6000/9000/12000 ft levels for continental US
-  const url = `https://aviationweather.gov/api/data/windtemp?region=all&level=low&fcst=${fcst}`;
-
-  try {
-    const resp = await fetch(url, { headers: { 'Accept': 'text/plain, */*' } });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} ${resp.statusText} from aviationweather.gov`);
-    const text = await resp.text();
-
-    // Detect unexpected JSON/HTML response (means API format changed)
-    const trimmed = text.trimStart();
-    if (trimmed.startsWith('{') || trimmed.startsWith('[') || trimmed.startsWith('<')) {
-      console.error('[CrosswindWx] AWC API returned unexpected format. First 300 chars:', text.slice(0, 300));
-      throw new Error(`AWC API returned unexpected format — first chars: "${text.slice(0, 60)}". Try the manual paste option below.`);
-    }
-
-    console.log('[CrosswindWx] Winds aloft raw response:\n', text.slice(0, 800));
-    _windAloftData = waParseFBText(text);
-
-    if (!_windAloftData || Object.keys(_windAloftData.stations).length === 0) {
-      console.error('[CrosswindWx] Parse failed. Response preview:\n', text.slice(0, 500));
-      throw new Error('No station data parsed — the API format may have changed. Check the browser console for the raw text, or use the manual paste option below.');
-    }
-
-    const n = Object.keys(_windAloftData.stations).length;
-    status.textContent = `${n} stations · ${_windAloftData.validStr}`;
-    callout.className  = 'nl-poh-callout ok';
-    callout.style.display = 'block';
-    callout.innerHTML  =
-      `<strong>${n} stations fetched</strong> · ` +
-      `<span style="font-family:var(--font-mono);font-size:0.9em;">${_windAloftData.validStr}</span><br>` +
-      `<span style="font-size:0.75rem;color:var(--ink-soft);">Altitude levels: ${_windAloftData.altLevels.join(', ')} ft. Review the match table below, then click Apply to All Matched Legs.</span>`;
-
-    waUpdatePreview();
-    applyBtn.disabled = false;
-
-  } catch (err) {
-    _windAloftData = null;
-    status.textContent = 'Fetch failed';
-    callout.className  = 'nl-poh-callout warn';
-    callout.style.display = 'block';
-    callout.innerHTML  =
-      `⚠ Could not fetch winds aloft: <strong>${err.message}</strong><br>` +
-      `<span style="font-size:0.75rem;">aviationweather.gov doesn't send CORS headers, so browsers block this request regardless of how the page is hosted — this isn't a connectivity issue or something deploying the site differently would fix. Use the manual paste option below.</span>`;
-    preview.style.display = 'none';
-  } finally {
-    fetchBtn.disabled = false;
-  }
-}
-
-/* ── FB Text Parser ── */
-// Format: each data line is "STA  DDSS DDSSsTT DDSSsTT ..."
-//   - Station ID: 3-4 uppercase letters at start of line
-//   - Tokens after ID: one per altitude level, space-separated
-//   - 3000 ft:  4 chars (DDSS, no temperature)
-//   - 6000+ ft: 7 chars (DDSS±TT) or 6 chars (DDSSHH above FL240)
-//   - 9900: calm/light and variable
-//   - Stations with no 3000 ft data have one fewer token (high-elevation fields)
-
-/* ── Altitude interpolation ── */
-// Uses u/v component math to correctly handle the 360°/0° boundary.
-
-/* ── Station name resolution ── */
-// FB stations are 3-letter codes (no K prefix).
-// Pilots commonly enter ICAO identifiers (KDAB, KORL, etc.).
 
 /* ── Match preview table ── */
 
@@ -2774,8 +2699,12 @@ function waUpdatePreview() {
     } else if (!hasAlt) {
       icon = '⚠ need Alt ft in leg'; iconStyle = 'color:var(--ink-soft)';
     } else {
-      const wind = waGetWindAtAlt(_windAloftData.stations[stId], alt, _windAloftData.altLevels);
-      if (wind) {
+      const detail = waGetWindDetail(_windAloftData.stations[stId], alt, _windAloftData.altLevels);
+      if (detail && detail.unreadable) {
+        icon = `⚠ unreadable, not applied: ${detail.level ? detail.level.toLocaleString('en-US') + ' ft ' : ''}${detail.raw ? '"' + detail.raw + '", ' : ''}${detail.unreadable}`;
+        iconStyle = 'color:var(--rust)';
+      } else if (detail) {
+        const wind = detail.wind;
         wdStr = wind.dir + '°'; wsStr = wind.spd + ' kt';
         icon = '✓ matched'; iconStyle = 'color:var(--sage)';
       } else {
@@ -2784,21 +2713,21 @@ function waUpdatePreview() {
     }
 
     return `<tr>
-      <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:0.78rem;">${fix}</td>
-      <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:0.78rem;">${stId || '—'}</td>
+      <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:0.78rem;">${escHtml(fix)}</td>
+      <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:0.78rem;">${escHtml(stId || '—')}</td>
       <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);text-align:center;font-family:var(--font-mono);font-size:0.78rem;">${hasAlt ? alt.toLocaleString() + ' ft' : '—'}</td>
       <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);text-align:center;font-family:var(--font-mono);font-size:0.78rem;">${wdStr}</td>
       <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);text-align:center;font-family:var(--font-mono);font-size:0.78rem;">${wsStr}</td>
-      <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:0.72rem;${iconStyle}">${icon}</td>
+      <td style="padding:0.2rem 0.5rem;border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:0.72rem;${iconStyle}">${escHtml(icon)}</td>
     </tr>`;
   }).join('');
 
   const noMatchCount = legs.filter(l => !waResolveStation(l.fix, _windAloftData.stations)).length;
   const matchNote = noMatchCount > 0
     ? `<p style="font-family:var(--font-mono);font-size:0.72rem;color:var(--rust);margin:0.5rem 0 0;">` +
-      `${noMatchCount} leg(s) show "no station match" — Fix names must be 3-letter AWC IDs (e.g. <strong>DAB</strong>) or ICAO codes starting with K (e.g. <strong>KDAB</strong>). ` +
+      `${noMatchCount} leg(s) show "no station match". Fix names must match the data, such as <strong>DAB</strong> or <strong>KDAB</strong>. ` +
       `Full city names like "Daytona Beach" will not match. ` +
-      `Stations in this data: <strong>${availableIds.slice(0,10).join(', ')}${availableIds.length > 10 ? '…' : ''}</strong></p>`
+      `Stations in this data: <strong>${escHtml(availableIds.slice(0,10).join(', '))}${availableIds.length > 10 ? '…' : ''}</strong></p>`
     : '';
 
   const thStyle = 'text-align:left;padding:0.2rem 0.5rem;border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-soft);';
@@ -2824,8 +2753,9 @@ function waUpdatePreview() {
 function waApply() {
   if (!_windAloftData) return;
   let count = 0;
+  const skipped = [];
 
-  state.legs.forEach(leg => {
+  state.legs.forEach((leg, i) => {
     if (leg._pohRow) return;
     const stId = waResolveStation(leg.fix, _windAloftData.stations);
     if (!stId) return;
@@ -2834,6 +2764,7 @@ function waApply() {
 
     const detail = waGetWindDetail(_windAloftData.stations[stId], alt, _windAloftData.altLevels);
     if (!detail) return;
+    if (detail.unreadable) { skipped.push(legName(leg, i)); return; }
     const wind = detail.wind;
 
     leg.wd = wind.dir;
@@ -2856,19 +2787,24 @@ function waApply() {
   const status  = document.getElementById('nl-wa-status');
   const callout = document.getElementById('nl-wa-callout');
 
-  if (count > 0) {
+  const skippedNote = skipped.length ? `<br><strong>Not changed, because the wind is unreadable:</strong> ${escHtml(skipped.join(', '))}. Enter WD and WS by hand.` : '';
+  if (count === 0 && skipped.length) {
+    status.textContent = 'No winds applied.';
+    callout.className  = 'nl-poh-callout warn';
+    callout.innerHTML  = '⚠ No winds were applied.' + skippedNote;
+  } else if (count > 0) {
     status.textContent = `Applied to ${count} leg${count === 1 ? '' : 's'}.`;
-    callout.className  = 'nl-poh-callout ok';
+    callout.className  = 'nl-poh-callout ' + (skipped.length ? 'warn' : 'ok');
     callout.innerHTML  =
-      `<strong>${count} leg${count === 1 ? '' : 's'} updated</strong> from ${_windAloftData.validStr}.<br>` +
+      `<strong>${count} leg${count === 1 ? '' : 's'} updated</strong> from the pasted winds${_windAloftData.validStr ? ` (${escHtml(_windAloftData.validStr)})` : ''}.${skippedNote}<br>` +
       `<span style="font-size:0.75rem;color:var(--ink-soft);">WD/WS cells are now editable — manual overrides work normally. ` +
-      `FB winds are true directions; no magnetic conversion needed in this tool.</span>`;
+      `Winds aloft are true directions, so no magnetic conversion is needed here.</span>`;
   } else {
     status.textContent = 'No legs matched.';
     callout.className  = 'nl-poh-callout warn';
     callout.textContent =
-      '⚠ No legs matched. Verify that Fix names match AWC 3-letter station IDs ' +
-      '(e.g., enter "KDAB" or "DAB", not "Daytona Beach"). All matched legs must also have an altitude set.';
+      '⚠ No legs matched. Verify that Fix names match the pasted data ' +
+      '(such as "KDAB" or "DAB", not "Daytona Beach"). All matched legs must also have an altitude set.';
   }
 }
 </script>
