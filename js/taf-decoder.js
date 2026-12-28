@@ -165,7 +165,7 @@ function tafStateFromGroup(group) {
     weather: group.nsw ? [] : group.weather,
     sky: group.sky,
     skyKnown: group.sky.length > 0 || cavok,
-    windShear: group.windShear,
+    windShears: group.windShears,
     unreadable: group.unreadable,
     unreadableCovers: group.unreadableCovers,
     windUnreadable: group.windUnreadable,
@@ -205,7 +205,8 @@ function mergeTafGroup(state, group) {
     weather: (group.nsw || cavok) ? [] : (group.weather.length ? group.weather : (hides('weather') ? [] : state.weather)),
     sky: cavok ? [] : (group.sky.length ? group.sky : (hides('sky') ? [] : state.sky)),
     skyKnown: group.sky.length > 0 || cavok || (hides('sky') ? false : state.skyKnown),
-    windShear: group.windShear || state.windShear,
+    // A group that gives any wind shear replaces the whole set, the way sky layers do.
+    windShears: group.windShears.length ? group.windShears : state.windShears,
     unreadable: group.unreadable || (clears ? null : state.unreadable),
     // An element the group restates is no longer in doubt. Weather doesn't decide the flight
     // category, so an unread weather group stays in doubt even after visibility and sky are restated.
@@ -354,6 +355,7 @@ function resolveTafGroups(parsed) {
       !g.visibility && !hides('visibility') && prior.visibility && prior.visibility.raw,
       ...(!g.nsw && !cavok && !g.weather.length && !hides('weather') ? prior.weather.map(w => w.raw) : []),
       ...(!cavok && !g.sky.length && !hides('sky') ? prior.sky.map(l => l.raw) : []),
+      ...(!g.windShears.length ? prior.windShears.map(ws => ws.raw) : []),
     ].filter(Boolean).join(' ');
   }
 }
@@ -439,7 +441,7 @@ function parseGroup(tokens, isBase) {
     visibility: null,
     weather: [],
     sky: [],
-    windShear: null,
+    windShears: [],         // every wind shear group, in the order given
     nsw: false,
     flightCategory: null,   // set by resolveTafGroups, which knows what the group inherits
     carriedOver: '',
@@ -570,7 +572,7 @@ function parseGroup(tokens, isBase) {
 
   // ── Wind shear right after the wind, the order Canadian TAFs use (16010KT WS005/19030KT P6SM)
   while (i < tokens.length && TAF_WIND_SHEAR.test(tokens[i])) {
-    group.windShear = readWindShear(tokens[i]);
+    group.windShears.push(readWindShear(tokens[i]));
     i++;
   }
 
@@ -653,8 +655,12 @@ function parseGroup(tokens, isBase) {
   if (group.wind) group.unreadableCovers = group.unreadableCovers.filter(el => el !== 'wind');
 
   // ── Wind shear: WS###/dddssKT (anywhere in remaining tokens)
+  // One that looks like wind shear but can't be read is kept and shown as unreadable, not dropped.
+  let inRemarks = false;
   for (let j = i; j < tokens.length; j++) {
-    if (TAF_WIND_SHEAR.test(tokens[j])) group.windShear = readWindShear(tokens[j]);
+    if (TAF_REMARK_START.test(tokens[j])) inRemarks = true;
+    if (TAF_WIND_SHEAR.test(tokens[j])) group.windShears.push(readWindShear(tokens[j]));
+    else if (!inRemarks && /^WS\d/.test(tokens[j])) group.windShears.push({ raw: tokens[j], unread: true });
   }
 
   return group;
@@ -788,7 +794,6 @@ function buildGroupCard(group) {
   const visStr  = buildVisStr(group.visibility);
   const wxStr   = group.nsw ? 'No sig wx' : group.weather.map(w => w.raw).join(' ');
   const skyStr  = buildSkyStr(group.sky);
-  const wsStr   = group.windShear ? buildWsStr(group.windShear) : '';
 
   // A group that leaves an element out shows nothing for it. A group with a token we couldn't
   // read shows that, since the element might be what we couldn't read.
@@ -803,7 +808,7 @@ function buildGroupCard(group) {
       : unread('weather') && '<span class="taf-chip taf-chip-wx">Weather couldn\'t be read</span>',
     skyStr ? `<span class="taf-chip taf-chip-sky">${escHtml(skyStr)}</span>`
       : unread('sky') && '<span class="taf-chip taf-chip-sky">Sky couldn\'t be read</span>',
-    wsStr    && `<span class="taf-chip taf-chip-ws">${escHtml(wsStr)}</span>`,
+    ...group.windShears.map(ws => `<span class="taf-chip taf-chip-ws">${escHtml(buildWsStr(ws))}</span>`),
     ...(group.hazards || []).map(h => `<span class="taf-chip taf-chip-ws">${escHtml(h.label)}</span>`),
   ].filter(Boolean).join('');
   const inherited = group.unreadableInherited || [];
@@ -860,6 +865,7 @@ function buildWindStr(wind) {
 }
 
 function buildWsStr(ws) {
+  if (ws.unread) return `Wind shear couldn't be read (${ws.raw})`;
   return `WS ${ws.altitude.toLocaleString('en-US')} ft: ${ws.dir}° / ${ws.speed} ${ws.unit}`;
 }
 
@@ -902,7 +908,7 @@ function buildConditionsStr(group) {
 function tafNothingReadable(parsed) {
   if (parsed.validFrom && parsed.validTo) return false;
   return (parsed.groups || []).every(g =>
-    !g.wind && !g.visibility && !(g.weather && g.weather.length) && !(g.sky && g.sky.length) && !g.windShear && !g.nsw);
+    !g.wind && !g.visibility && !(g.weather && g.weather.length) && !(g.sky && g.sky.length) && !g.windShears.some(ws => !ws.unread) && !g.nsw);
 }
 
 function initTafDecoder() {

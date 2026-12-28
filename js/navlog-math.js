@@ -346,7 +346,11 @@ function cleanNavlog(data, defaultMeta, makeId) {
     return out;
   });
 
-  return { version: 1, meta, legs };
+  // Which zero-by-default boxes the pilot typed in. Files from before this was tracked have no list.
+  if (data.entered !== undefined && !Array.isArray(data.entered)) fail('Its list of entered boxes is not readable.');
+  const entered = (data.entered || []).filter(key => Object.prototype.hasOwnProperty.call(defaultMeta, key) && defaultMeta[key] === 0);
+
+  return { version: 1, meta, entered: [...new Set(entered)], legs };
 }
 
 /* ── WINDS ALOFT PARSERS ──

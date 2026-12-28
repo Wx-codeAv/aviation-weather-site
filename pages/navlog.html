@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../css/main.css?v=2026-12-28c">
+  <link rel="stylesheet" href="../css/main.css?v=2026-12-28d">
   <style>
     /* ─── Hero ─── */
     .nl-hero { padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--rule); }
@@ -451,6 +451,8 @@
     .nl-print-header td { padding: 0.1rem 0.5rem; border: 0.5pt solid #999; }
     .nl-print-header td:nth-child(odd) { font-weight: 600; color: #333; width: 1.35in; }
     .nl-print-status { margin: 0 0 0.1in; padding: 0.3rem 0.5rem; border: 2pt solid #a03318; color: #a03318; font-weight: 600; }
+    .nl-print-status p { margin: 0; }
+    .nl-print-status p + p { margin-top: 0.03in; }
     .nl-print-extra section { break-inside: avoid; margin-top: 0.12in; }
     .nl-print-extra h2 { font-size: 9pt; margin: 0 0 0.04in; border-bottom: 0.5pt solid #999; color: #000; }
     .nl-print-extra dl { display: flex; flex-wrap: wrap; gap: 0.03in 0.3in; margin: 0; }
@@ -991,7 +993,7 @@
           <td>RESERVE NEEDED</td><td id="pr-reserve">—</td>
         </tr>
       </table>
-      <p class="nl-print-status" id="pr-status" hidden></p>
+      <div class="nl-print-status" id="pr-status" hidden></div>
     </div>
 
     <section class="nl-table-section wf-step">
@@ -1369,9 +1371,9 @@
     </div>
   </div>
 
-<script src="../js/poh-c172s.js?v=2026-12-28c"></script>
-<script src="../js/poh-interp.js?v=2026-12-28c"></script>
-<script src="../js/navlog-math.js?v=2026-12-28c"></script>
+<script src="../js/poh-c172s.js?v=2026-12-28d"></script>
+<script src="../js/poh-interp.js?v=2026-12-28d"></script>
+<script src="../js/navlog-math.js?v=2026-12-28d"></script>
 <script>
 /* ══════════════════════════════════════════════════════
    NAV LOG CALCULATOR — CrosswindWx
@@ -1406,6 +1408,7 @@ const DEFAULT_META = {
 let state = {
   version: 1,
   meta: Object.assign({}, DEFAULT_META),
+  entered: [],   // boxes that start at 0 and that the pilot has typed in
   legs: []
 };
 
@@ -1663,17 +1666,66 @@ function updateComputed() {
   document.getElementById('pr-ete').textContent = c.totEte > 0 ? fmtETE(c.totEte) + partial : '—';
   document.getElementById('pr-fuel').textContent = c.totFuel > 0 ? fmtFuelNeeded(c.totFuel) + ' gal' + partial : '—';
 
-  // Banners and the fuel cards don't print, so the printed header carries any problem.
-  const status = [
-    c.incomplete ? '⚠ NAV LOG INCOMPLETE. No reserve verdict, and the totals are partial. ' + c.problems.map(x => `${x.name}: ${x.text}`).join(' ')
-      : c.noVerdict !== null && c.started > 0 ? '⚠ ' + c.noVerdict
-      : below ? `⚠ FUEL BELOW ${reserveMin}-MIN RESERVE. ${fmtFuelLeft(c.fuelRemFinal)} gal left, ${fmtFuelNeeded(c.reserveGal)} gal reserve.`
-      : '',
-    c.totFuel > fob ? '⚠ FUEL EXHAUSTED EN ROUTE. The fuel on board is not enough for this route.' : ''
-  ].filter(Boolean).join(' ');
-  document.getElementById('pr-status').textContent = status;
-  document.getElementById('pr-status').hidden = !status;
+  _printCalc = c;
+  renderPrintWarnings();
   renderPrintExtra();
+}
+
+/* ── PRINT: EVERY ACTIVE WARNING, ABOVE THE TABLE ── */
+
+let _printCalc = null;
+
+// Panels that show warnings of their own, away from the banners.
+const WARNING_PANELS = [
+  ['nl-da-callout', 'Density altitude'], ['nl-cruise-callout', 'Cruise performance'], ['nl-climb-callout', 'Climb performance'],
+  ['nl-descent-callout', 'Descent'], ['nl-wa-callout', 'Winds aloft'], ['nl-div-callout', 'Diversion']
+];
+
+// The warning text in a panel, as HTML with no tags, or ''. A panel can be all warning (class warn)
+// or a result with a marked warning inside it.
+function panelWarning(id) {
+  const el = document.getElementById(id);
+  if (!el || el.style.display === 'none') return '';
+  // Everything from the first nl-hint on is help text, which doesn't print.
+  const text = html => html.replace(/<span class="nl-hint"[\s\S]*$/, '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, '').replace(/</g, '&lt;').replace(/⚠/g, '').replace(/\s+/g, ' ').trim();
+  const marked = [...el.innerHTML.matchAll(/<span class="nl-warn-text"[^>]*>([\s\S]*?)<\/span>/g)].map(m => text(m[1]));
+  if (marked.length) return marked.join('. ');
+  return /\bwarn\b/.test(el.className) ? text(el.innerHTML) : '';
+}
+
+// Runs again just before printing, because the panels can change without a table update.
+function renderPrintWarnings() {
+  const c = _printCalc;
+  if (!c) return;
+  const reserveMin = parseFloat(state.meta.reserveMin);
+  const out = [];
+  if (_savedDataProblem) out.push(`<strong>SAVED NAV LOG NOT LOADED.</strong> This page started blank. ${escHtml(_savedDataProblem)}`);
+  if (c.incomplete) out.push('<strong>NAV LOG INCOMPLETE.</strong> No reserve verdict, and the totals are partial. ' + c.problems.map(x => escHtml(`${x.name}: ${x.text}`)).join('; '));
+  else if (c.noVerdict !== null && c.started > 0) out.push(escHtml(c.noVerdict));
+  else if (c.noVerdict === null && !c.meetsReserve) out.push(`<strong>FUEL BELOW ${reserveMin}-MIN RESERVE.</strong> ${fmtFuelLeft(c.fuelRemFinal)} gal left, ${fmtFuelNeeded(c.reserveGal)} gal reserve.`);
+  if (c.totFuel > parseFloat(state.meta.fuelOb)) out.push('<strong>FUEL EXHAUSTED EN ROUTE.</strong> The fuel on board is not enough for this route.');
+
+  // One line for each kind of leg warning, naming every leg, so a long log still fits.
+  const { wca, altitude, noVariation } = legWarnings(c);
+  if (wca.length) out.push('<strong>CHECK WIND SPEED AND TAS.</strong> Wind correction angle over 20°: ' + wca.map(x => escHtml(`${x.name} ${fmtWCA(x.wca)}`)).join(', '));
+  if (altitude.length) {
+    const side = (east, rule) => {
+      const legs = altitude.filter(x => x.east === east);
+      return legs.length ? ` ${rule}: ${legs.map(x => escHtml(`${x.name}, course ${Number(x.mc.toFixed(1))}°, ${x.alt.toLocaleString('en-US')} ft`)).join('; ')}.` : '';
+    };
+    out.push('<strong>ALTITUDE.</strong> 14 CFR §91.159, VFR cruise more than 3,000 ft above the surface, magnetic course, MSL.' +
+      side(true, 'Eastbound (0° to 179°) needs odd thousands + 500 ft') + side(false, 'Westbound (180° to 359°) needs even thousands + 500 ft') +
+      (altitude.some(x => x.alt >= 18000) ? ' The rule covers altitudes below 18,000 ft MSL.' : ''));
+  }
+  if (noVariation.length) out.push('<strong>ALTITUDE NOT CHECKED.</strong> No variation entered, and 14 CFR §91.159 uses magnetic course: ' + noVariation.map(escHtml).join(', '));
+  if (state.meta.etdUtc && etdToMin(state.meta.etdUtc) === null) out.push('<strong>ETD NOT READABLE.</strong> Use hh:mm in UTC. No arrival times are shown.');
+  for (const [id, name] of WARNING_PANELS) {
+    const text = panelWarning(id);
+    if (text) out.push(`<strong>${name.toUpperCase()}.</strong> ${text}`);
+  }
+  const box = document.getElementById('pr-status');
+  box.innerHTML = out.map(x => `<p>⚠ ${x}</p>`).join('');
+  box.hidden = !out.length;
 }
 
 /* ── PRINT: BOXES THE PILOT FILLED IN ── */
@@ -1686,8 +1738,8 @@ function renderPrintExtra() {
       const input = box.querySelector('[data-meta]:not(.nl-oplabel)');
       const value = String(state.meta[input.dataset.meta] ?? '').trim();
       const typedLabel = own ? String(state.meta[own.dataset.meta] ?? '').trim() : '';
-      // Field elevations start at 0, so a 0 is not something the pilot typed.
-      const blank = value === '' || (DEFAULT_META[input.dataset.meta] === 0 && Number(value) === 0);
+      // Field elevations start at 0, so a 0 prints only if the pilot typed it.
+      const blank = value === '' || (DEFAULT_META[input.dataset.meta] === 0 && Number(value) === 0 && !state.entered.includes(input.dataset.meta));
       if (blank && !typedLabel) return '';
       const label = own ? typedLabel || 'Time limit' : box.querySelector('label').textContent.replace('(opt)', '').trim();
       return `<div><dt>${escHtml(label)}: </dt><dd>${blank ? '________' : escHtml(value)}</dd></div>`;
@@ -1745,11 +1797,26 @@ function updateDiversion(c) {
     (!isNaN(divFuel) ? '   Burn <strong>' + fmtFuelNeeded(divFuel) + ' gal</strong>' : '') +
     '<br>FOB (from last leg): <strong>' + (!isNaN(fobGal) ? fmtFuelLeft(fobGal) + ' gal' : '—') + '</strong>' +
     (!isNaN(fobTime) ? ' (' + fmtTimeLeft(fobTime) + ')' : '') +
-    (short ? ' <span style="color:var(--rust);">⚠ diversion burn exceeds fuel remaining</span>' : '') +
+    (short ? ' <span class="nl-warn-text" style="color:var(--rust);">⚠ Diversion burn exceeds fuel remaining</span>' : '') +
     '<br><span class="nl-div-help" style="font-size:0.75rem;color:var(--ink-soft)">ETE = Dist ÷ GS · ETA = Time + ETE' + (!gsAuto ? '' : !isNaN(avgGs) ? ' · GS is your planned average. Enter a GS to override' : ' · GS is your default TAS with no wind. Enter a GS to override') + '. In flight, verify FOB against the gauge.</span>';
 }
 
 /* ── BANNERS ── */
+
+// Legs with a warning of their own, for the banners and the printout.
+function legWarnings(c) {
+  const wca = [], altitude = [], noVariation = [];
+  c.legs.forEach((r, i) => {
+    const leg = state.legs[i], name = legName(leg, i);
+    if (!isNaN(r.wca) && Math.abs(r.wca) > 20) wca.push({ name, wca: r.wca });
+    // Hemispheric altitude rule (14 CFR §91.159). Skips POH rows (taxi/climb).
+    if (leg._pohRow || r.blank || isEmpty(leg.alt) || isEmpty(leg.tc)) return;
+    if (isEmpty(leg.varDeg)) { noVariation.push(name); return; }
+    const msg = vfrAltitudeMsg(parseFloat(leg.alt), r.mc);
+    if (msg) altitude.push({ name, msg, mc: norm360(r.mc), east: norm360(r.mc) < 180, alt: parseFloat(leg.alt) });
+  });
+  return { wca, altitude, noVariation };
+}
 
 function renderBanners(c) {
   const div = document.getElementById('nl-banners');
@@ -1787,32 +1854,17 @@ function renderBanners(c) {
     </div>`);
   }
 
-  // Large WCA warnings
-  c.legs.forEach((r, i) => {
-    const leg = state.legs[i];
-    if (!isNaN(r.wca) && Math.abs(r.wca) > 20) {
-      banners.push(`<div class="nl-banner nl-banner-warn">
+  const { wca, altitude, noVariation } = legWarnings(c);
+  wca.forEach(x => banners.push(`<div class="nl-banner nl-banner-warn">
         <span class="nl-banner-label">Check:</span>
-        ${escHtml(legName(leg, i))} has WCA = ${fmtWCA(r.wca)}. A correction over 20° is unusually large — verify your wind speed and TAS inputs.
-      </div>`);
-    }
-  });
-
-  // Hemispheric altitude rule (14 CFR §91.159) — skip POH rows (taxi/climb)
-  c.legs.forEach((r, i) => {
-    const leg = state.legs[i];
-    if (leg._pohRow) return;
-    if (r.blank || isEmpty(leg.alt) || isEmpty(leg.tc)) return;
-    const msg = isEmpty(leg.varDeg)
-      ? 'Enter variation to check this altitude against 14 CFR §91.159, which uses magnetic course.'
-      : vfrAltitudeMsg(parseFloat(leg.alt), r.mc);
-    if (msg) {
-      banners.push(`<div class="nl-banner nl-banner-warn">
+        ${escHtml(x.name)} has WCA = ${fmtWCA(x.wca)}. A correction over 20° is unusually large. Verify your wind speed and TAS inputs.
+      </div>`));
+  const altitudeBanner = (name, msg) => banners.push(`<div class="nl-banner nl-banner-warn">
         <span class="nl-banner-label">Altitude:</span>
-        ${escHtml(legName(leg, i))}. ${escHtml(msg)}
+        ${escHtml(name)}. ${escHtml(msg)}
       </div>`);
-    }
-  });
+  altitude.forEach(x => altitudeBanner(x.name, x.msg));
+  noVariation.forEach(name => altitudeBanner(name, 'Enter variation to check this altitude against 14 CFR §91.159, which uses magnetic course.'));
 
   div.innerHTML = banners.join('');
 }
@@ -2118,6 +2170,11 @@ function populateMetaDOM() {
 document.querySelectorAll('[data-meta]').forEach(el => {
   el.addEventListener('input', () => {
     syncMetaFromDOM();
+    const field = el.dataset.meta;
+    if (DEFAULT_META[field] === 0) {
+      state.entered = state.entered.filter(x => x !== field);
+      if (state.meta[field] !== '') state.entered.push(field);
+    }
     updateComputed();
     save();
   });
@@ -2301,6 +2358,7 @@ document.getElementById('nl-toggle-actuals').addEventListener('click', function(
 /* ── PRINT ── */
 
 window.addEventListener('beforeprint', () => {
+  renderPrintWarnings();
   document.querySelectorAll('#nl-tbody .nl-inp').forEach(input => { input.closest('td').dataset.print = input.value; });
 });
 window.addEventListener('afterprint', () => {
@@ -2406,7 +2464,7 @@ function updateDensityAlt(pa, oat) {
   el.innerHTML =
     '<strong>Pressure Alt ' + pa.toLocaleString() + ' ft</strong> · ISA temp ' + isaT.toFixed(0) + '°C (' + devStr + ')' +
     ' · <strong>Density Alt ' + da.toLocaleString() + ' ft</strong>' +
-    (da > pa + 50 ? ' <span style="color:var(--rust);font-size:0.78rem;">⚠ DA above PA — reduced power, lift &amp; climb</span>' : '') +
+    (da > pa + 50 ? ' <span class="nl-warn-text" style="color:var(--rust);font-size:0.78rem;">⚠ DA above PA: reduced power, lift, and climb</span>' : '') +
     '<br><span style="font-size:0.75rem;color:var(--ink-soft)">PA = IndAlt + (29.92 − altimeter)×1000 · DA = PA + 120×(OAT − ISA). PHAK Ch. 16.</span>';
 }
 
@@ -2444,7 +2502,7 @@ function pohUpdateCruise() {
   callout.innerHTML =
     '<strong>PA ' + pa.toLocaleString() + ' ft / OAT ' + oat + '°C (' + devStr + ') / ' + rpm + ' RPM</strong><br>' +
     'TAS <strong>' + ktas + ' kt</strong>   GPH <strong>' + gph.toFixed(1) + '</strong>   BHP <strong>' + result.bhp_pct + '%</strong>' +
-    (result.bhp_pct > 75 ? ' <span style="color:var(--rust);font-size:0.78rem;">⚠ >75% — use full rich</span>' : '') +
+    (result.bhp_pct > 75 ? ' <span class="nl-warn-text" style="color:var(--rust);font-size:0.78rem;">⚠ Over 75% power: use full rich</span>' : '') +
     '<br><span style="font-size:0.75rem;color:var(--ink-soft)">Interpolated from POH Section 5, Figure 5-8 · 2 kt speed-fairings deduction applied · All leg rows updated.</span>';
 
   // Auto-fill TAS and GPH into every leg row (skip POH rows — taxi/climb have their own values)
@@ -2720,7 +2778,7 @@ function _waParsePasteInner(ta, pStatus, applyBtn, callout, preview) {
       formatName = 'one-line winds';
     }
   } else {
-    refuse('Unrecognized format', `<strong>Could not detect the winds format.</strong>` + small(
+    refuse('Unrecognized format', `<strong>Could not detect the winds format, so no winds were read.</strong><span class="nl-hint"></span>` + small(
       `Two formats are supported:<br>` +
       `• <strong>ForeFlight</strong>: the winds aloft table for your route, with values like <code>268° 17kts</code><br>` +
       `• <strong>FB text</strong> (ended for the contiguous U.S., Alaska, and Hawaii): a full table with a line starting with <code>FT  3000  6000…</code><br>${start}`));
@@ -2761,7 +2819,7 @@ function _waParsePasteInner(ta, pStatus, applyBtn, callout, preview) {
     `<strong>${n} ${unitLabel} parsed</strong> from ${formatName}` +
     (parsed.validStr ? ` · <span style="font-family:var(--font-mono);font-size:0.9em;">${escHtml(parsed.validStr)}</span>` : '') +
     (unreadable ? `<br><strong>${unreadable} of ${groups.length} wind groups can't be read (unreadable) and won't be applied.</strong> The table below says which of your legs they affect.` : '') +
-    `<br><span style="font-size:0.75rem;color:var(--ink-soft);">` +
+    `<br><span class="nl-hint" style="font-size:0.75rem;color:var(--ink-soft);">` +
     `Altitude: ${parsed._inline ? 'applied at leg altitude' : escHtml(parsed.altLevels.join(', ')) + ' ft'} · ` +
     `In this data: ${escHtml(ids.slice(0, 8).join(', '))}${n > 8 ? '…' : ''}. ` +
     `Your Fix names must match these (such as <code>KDAB</code> or <code>DAB</code>, not a city name).</span>`;
@@ -2895,7 +2953,7 @@ function waApply() {
     callout.className  = 'nl-poh-callout ' + (skipped.length || _windAloftData.isFB ? 'warn' : 'ok');
     callout.innerHTML  = (_windAloftData.isFB ? OLD_FB_NOTE + '<br>' : '') +
       `<strong>${count} leg${count === 1 ? '' : 's'} updated</strong> from the pasted winds${_windAloftData.validStr ? ` (${escHtml(_windAloftData.validStr)})` : ''}.${skippedNote}<br>` +
-      `<span style="font-size:0.75rem;color:var(--ink-soft);">WD/WS cells are now editable — manual overrides work normally. ` +
+      `<span class="nl-hint" style="font-size:0.75rem;color:var(--ink-soft);">WD/WS cells are now editable — manual overrides work normally. ` +
       `Winds aloft are true directions, so no magnetic conversion is needed here.</span>`;
   } else {
     status.textContent = 'No legs matched.';
@@ -2906,6 +2964,6 @@ function waApply() {
   }
 }
 </script>
-  <script src="../js/main.js?v=2026-12-28c"></script>
+  <script src="../js/main.js?v=2026-12-28d"></script>
 </body>
 </html>
