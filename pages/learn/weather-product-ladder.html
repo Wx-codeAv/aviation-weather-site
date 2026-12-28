@@ -137,7 +137,7 @@
               <rect x="75" y="78" width="550" height="46" fill="#3a6e8a" rx="2"/>
               <text x="101" y="96" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(244,236,214,0.7)" letter-spacing="0.14em">LEVEL 02</text>
               <text x="101" y="112" font-family="Anton,sans-serif" font-size="14" fill="#f4ecd6" letter-spacing="0.04em">REGIONAL FORECASTS</text>
-              <text x="560" y="106" font-family="Manrope,sans-serif" font-size="9.5" fill="rgba(244,236,214,0.8)" text-anchor="end">GFA · AFD · Winds &amp; Temps Aloft (FB)</text>
+              <text x="560" y="106" font-family="Manrope,sans-serif" font-size="9.5" fill="rgba(244,236,214,0.8)" text-anchor="end">GFA · AFD · Winds &amp; Temps Aloft</text>
 
               <!-- connector -->
               <polygon points="348,126 352,126 352,136 348,136" fill="#b9a87a"/>
@@ -256,18 +256,17 @@
               </ul>
             </div>
             <div class="ladder-product">
-              <span class="ladder-product-tag" style="background:#3a6e8a;">Winds &amp; Temps Aloft (FB)</span>
+              <span class="ladder-product-tag" style="background:#3a6e8a;">Winds &amp; Temps Aloft (GFA)</span>
               <ul class="hazard-list">
-                <li>Forecast wind direction, speed, and temperature at standard flight levels: 3,000–48,000 ft</li>
-                <li>Issued 4x daily; valid for 6, 12, and 24-hour periods</li>
+                <li>Forecast wind and temperature by altitude and time, on the GFA at aviationweather.gov</li>
+                <li>Replaces the coded FB table, which ended for the U.S. on November 3, 2026 (NWS SCN 26-47)</li>
                 <li>Use for altitude selection, fuel planning, and finding the freezing level</li>
-                <li>Encoding: first 4 digits = wind direction/speed; last 2 digits = temperature (°C)</li>
               </ul>
             </div>
           </div>
 
           <p>
-            <strong>What to look for:</strong> Icing levels and forecast icing areas in the GFA. Freezing level from the FB — if your planned altitude is near or above the freezing level with visible moisture, review the AIRMETs at Level 3. Read the AFD whenever the GFA shows marginal conditions to understand how much the forecasters trust their own numbers.
+            <strong>What to look for:</strong> Icing levels and forecast icing areas in the GFA. Freezing level from the GFA temperatures: if your planned altitude is near or above the freezing level with visible moisture, review the AIRMETs at Level 3. Read the AFD whenever the GFA shows marginal conditions to understand how much the forecasters trust their own numbers.
           </p>
 
           <p class="ladder-site-link">
@@ -295,7 +294,7 @@
             <div class="ladder-product">
               <span class="ladder-product-tag" style="background:#b53d1f;">Convective SIGMETs</span>
               <ul class="hazard-list">
-                <li>Issued for severe thunderstorms (surface winds of 50 kt or more, or hail ¾ in or larger), tornadoes, embedded thunderstorms, a line of thunderstorms, or heavy-precipitation thunderstorms affecting 40 percent or more of an area of at least 3,000 square miles (AIM 7-1-6)</li>
+                <li>Issued for severe thunderstorms (surface winds of 50 kt or more, or hail ¾ in or larger), tornadoes, embedded thunderstorms, a line of thunderstorms, or heavy-precipitation thunderstorms affecting 40 percent or more of an area of at least 3,000 square miles (AIM 7-1-6). FAA-H-8083-28B §26.2.4.2.2 gives the same hail size.</li>
                 <li>Valid for up to 1 hour (AIM 7-1-6); issued at :55 past each hour and as needed</li>
                 <li>If a Convective SIGMET covers your route, your options are: go around, wait, or cancel</li>
               </ul>
@@ -303,7 +302,7 @@
             <div class="ladder-product">
               <span class="ladder-product-tag" style="background:#b53d1f;">AIRMETs (Sierra · Tango · Zulu)</span>
               <ul class="hazard-list">
-                <li><strong>Sierra</strong> — IFR conditions (ceiling &lt;1,000 ft / vis &lt;3 sm) or mountain obscuration</li>
+                <li><strong>Sierra</strong> — IFR conditions (ceiling &lt;1,000 ft / visibility less than 3 SM) or mountain obscuration</li>
                 <li><strong>Tango</strong> — moderate turbulence, sustained surface winds ≥30 kt, non-convective low-level wind shear</li>
                 <li><strong>Zulu</strong> — moderate icing, freezing level</li>
                 <li>Valid 6 hours; updated every 6 hours or as needed</li>
@@ -420,7 +419,7 @@
               <li><strong>Surface Analysis Chart</strong> — Where are the Highs, Lows, and fronts? What's moving toward my route?</li>
               <li><strong>Prog Charts (12/24hr)</strong> — Will those systems reach my route or destination during my flight window?</li>
               <li><strong>Upper-Level Charts (500/300mb)</strong> — What's driving the surface pattern? Is the jet stream relevant to my altitude?</li>
-              <li><strong>GFA &amp; Winds Aloft (FB)</strong> — What are forecast conditions along my route? What altitude gives me the best winds? Where's the freezing level?</li>
+              <li><strong>GFA, including winds aloft</strong> — What are forecast conditions along my route? What altitude gives me the best winds? Where's the freezing level?</li>
               <li><strong>AFD</strong> — If conditions are marginal at any level, read the forecaster's discussion. How confident are they?</li>
               <li><strong>SIGMETs &amp; Convective SIGMETs</strong> — Is there anything that makes the flight a hard no regardless of other factors?</li>
               <li><strong>AIRMETs (S/T/Z)</strong> — Are there IFR, turbulence, or icing advisories covering my route or destination?</li>

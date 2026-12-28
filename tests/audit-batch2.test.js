@@ -17,9 +17,9 @@ test('turbulence: departure advice follows AIM 7-4-6 and 7-4-9, and the waiver i
   assert.doesNotMatch(t, /Climb at VX or Vy and turn upwind/);
 });
 
-test('winds aloft: issued four times daily, and the high-wind rule is 51 to 86 everywhere', () => {
+test('winds aloft: the retired table is not called current, and the high-wind rule is 51 to 86 everywhere', () => {
   const w = text('learn/winds-aloft-jet-stream.html');
-  assert.match(w, /It is issued four times daily and comes in/);
+  assert.doesNotMatch(w, /It is issued|Issued 4x daily/);
   assert.doesNotMatch(w, /twice daily/);
   assert.doesNotMatch(w, /45 or higher|≥ ?50|50 or above|\(above 36\) is the trigger/);
   assert.equal((w.match(/51 to 86/g) || []).length >= 7, true);
@@ -34,7 +34,7 @@ test('winds aloft scenario: westbound KMCI to KDEN with an even-thousand IFR alt
   assert.match(w, /540 nm \/ 132 kt = 4\.1 hours/);
   assert.match(w, /about 1\.0 hour more than at 10,000 ft/);
   assert.doesNotMatch(w, /gallons/);
-  assert.match(w, /At your 10,000 ft cruise altitude the interpolated FB temperature is about −7°C, and the cloud base is at 11,000 ft, where it is colder still, so every altitude in the cloud layer is below freezing\./);
+  assert.match(w, /At your 10,000 ft cruise altitude the interpolated temperature is about −7°C, and the cloud base is at 11,000 ft, where it is colder still, so every altitude in the cloud layer is below freezing\./);
   assert.match(w, /assume your Cessna T182T \(turbocharged\) cruises at 155 kt TAS at every altitude below/);
   assert.doesNotMatch(w, /Cessna 182T/);
   assert.match(w, /"The briefer will interpolate wind directions and speeds between levels and stations as necessary to provide expected conditions at planned altitudes" \(AIM 7-1-5\)/);
@@ -144,7 +144,7 @@ test('weather charts: data time column, forecast sentence, isobar and bombogenes
   assert.equal((c.match(/<td>00Z and 12Z \(radiosonde observations\)<\/td>/g) || []).length, 5);
   assert.doesNotMatch(c, /4x daily/);
   assert.match(c, /Radiosondes are assigned observation times of 1200 UTC and 0000 UTC \(FAA-H-8083-28 §24\.8\.1\)/);
-  assert.match(c, /The GFS and NAM produce constant pressure level forecasts four times per day, with initial times of 00, 06, 12, and 18 UTC \(FAA-H-8083-28 §27\.11\.1\.1\)/);
+  assert.match(c, /The GFS produces constant pressure level forecasts four times per day, with initial times of 00, 06, 12, and 18 UTC \(FAA-H-8083-28 §27\.11\.1\.1\)/);
   assert.doesNotMatch(c, /between 4 mb isobars/);
   assert.match(c, /about 17\.8 mb over 24 hours at the latitude of New York City/);
   assert.doesNotMatch(c, /1 mb\/hr/);
@@ -154,7 +154,7 @@ test('Convective SIGMETs are valid for up to 1 hour on every page that gives a t
   const a = text('learn/airmets-sigmets.html');
   assert.equal((a.match(/valid for up to 1 hour \(AIM 7-1-6\)/gi) || []).length, 3);
   const ladder = text('learn/weather-product-ladder.html');
-  const criteria = /<li>Issued for severe thunderstorms \(surface winds.*?\(AIM 7-1-6\)<\/li>/;
+  const criteria = /<li>Issued for severe thunderstorms \(surface winds.*?\(AIM 7-1-6\)\. FAA-H-8083-28B §26\.2\.4\.2\.2 gives the same hail size\.<\/li>/;
   assert.match(ladder, /Valid for up to 1 hour \(AIM 7-1-6\); issued at :55/);
   assert.equal(ladder.match(criteria)[0], text('learn/thunderstorm-life-cycle.html').match(criteria)[0]);
   for (const t of [a, ladder, text('learn/thunderstorm-life-cycle.html')]) assert.doesNotMatch(t, /valid[^.<]{0,20} 2 hours|SCN 26-85/i);
@@ -171,7 +171,7 @@ test('the text added in batch 2 has no em dashes', () => {
     ['learn/turbulence.html', 'Note the lead aircraft\'s rotation point', '</li>'],
     ['learn/turbulence.html', 'ATC can waive that 3-minute interval', '</li>'],
     ['learn/winds-aloft-jet-stream.html', 'Option A: File for 10,000 ft', '</summary>'],
-    ['learn/winds-aloft-jet-stream.html', 'The FB has no 10,000 ft entry', '</p>'],
+    ['learn/winds-aloft-jet-stream.html', 'The example data has no 10,000 ft value', '</p>'],
     ['learn/winds-aloft-jet-stream.html', 'That\'s about 1.0 hour more', '. At 18,000'],
     ['learn/winds-aloft-jet-stream.html', 'Start with the altitude that has the least headwind', '</p>'],
     ['learn/pireps.html', 'The Handbook lists these as urgent', '</ul>'],

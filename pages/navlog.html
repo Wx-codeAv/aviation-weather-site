@@ -796,7 +796,7 @@
               <div class="nl-pf-hint">Auto-computed; editable. Data covers 2000–6000 ft</div>
             </div>
             <div class="nl-pf">
-              <label for="poh-cruise-oat" title="Temperature aloft at cruise — from the GFA temperature forecast or your flight planning app, at your altitude.">Temp Aloft (°C)</label>
+              <label for="poh-cruise-oat" title="Temperature aloft at cruise, from the GFA temperature forecast or your flight planning app, at your altitude.">Temp Aloft (°C)</label>
               <input type="number" id="poh-cruise-oat" min="-40" max="60" step="1" placeholder="16">
               <div class="nl-pf-hint">OAT at cruise</div>
             </div>
@@ -1318,8 +1318,8 @@
       <h2 class="nl-gloss-title">Nav Log Glossary</h2>
       <table class="nl-gloss-table">
         <tr><td>TC</td><td><strong>True Course</strong> — Direction of travel measured from chart vs. true north. Read with your plotter from the sectional.</td></tr>
-        <tr><td>WD</td><td><strong>Wind Direction</strong> — Direction the wind blows FROM, in degrees true.</td></tr>
-        <tr><td>WS</td><td><strong>Wind Speed</strong> — Forecast wind speed at your altitude, in knots.</td></tr>
+        <tr><td>WD</td><td><strong>Wind Direction</strong>. Direction the wind blows FROM, in degrees true.</td></tr>
+        <tr><td>WS</td><td><strong>Wind Speed</strong>. Forecast wind speed at your altitude, in knots.</td></tr>
         <tr><td>TAS</td><td><strong>True Airspeed</strong> — Your calibrated airspeed corrected for altitude and temperature. Look up in POH Section 5 cruise table.</td></tr>
         <tr><td>WCA</td><td><strong>Wind Correction Angle</strong> — The crab angle you apply to stay on course despite crosswind. Positive = crab right, negative = crab left.</td></tr>
         <tr><td>TH</td><td><strong>True Heading</strong> — TC ± WCA. Your aircraft's nose direction relative to true north.</td></tr>
@@ -1872,7 +1872,7 @@ function renderWorkContent(id, leg, r) {
 
   let html = `<div class="nl-work-title">Calculation Work — ${fixName}</div><div class="nl-work-grid">`;
 
-  // Winds-aloft interpolation block — only when WD/WS came from pasted winds.
+  // Winds-aloft interpolation block: only when WD/WS came from pasted winds.
   // Cleared the moment the pilot edits WD/WS/alt by hand (see updateLeg).
   const wi = leg._windInterp;
   if (wi) {

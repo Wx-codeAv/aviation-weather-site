@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Winds Aloft &amp; the Jet Stream · CrosswindWx</title>
-  <meta name="description" content="Decoding the FB winds and temperatures aloft forecast — including the high-wind encoding trap. The polar jet stream, CAT zones, tropopause, and how to use winds aloft for altitude selection and fuel planning.">
+  <meta name="description" content="Where to get winds aloft now that the coded FB table has ended, how to read the retired code, the polar jet stream, CAT zones, the tropopause, and how to use winds aloft for altitude selection and fuel planning.">
   <script>
     // Apply saved/system theme before paint so there is no light-mode flash.
     (function () {
@@ -80,11 +80,11 @@
       <p class="hero-eyebrow">Concept · Upper-level weather</p>
       <h1>Winds Aloft &amp; the <span class="accent">Jet Stream</span></h1>
       <p class="lede">
-        The winds at altitude are not a slight variation on the surface wind — they are a completely different phenomenon with speeds that can top 200 knots and directions that have nothing to do with what's on the ground. Misreading a winds aloft forecast can leave you with 30 extra minutes of fuel burn and a headwind you didn't plan for. Getting it right means selecting the altitude that cuts an hour off your trip, correctly identifying the freezing level before departure, and knowing exactly where the jet stream's invisible CAT zones are sitting on your route. The examiner will ask you to decode an FB entry. The instrument student will use this product every preflight.
+        The winds at altitude are not a slight variation on the surface wind — they are a completely different phenomenon with speeds that can top 200 knots and directions that have nothing to do with what's on the ground. Misreading a winds aloft forecast can leave you with 30 extra minutes of fuel burn and a headwind you didn't plan for. Getting it right means selecting the altitude that cuts an hour off your trip, correctly identifying the freezing level before departure, and knowing exactly where the jet stream's invisible CAT zones are sitting on your route. The coded FB table that pilots used for decades ended for the U.S. on November 3, 2026. This lesson covers what replaced it and how to read the old code.
       </p>
       <div class="concept-meta">
         <span class="concept-meta-item"><strong>ACS:</strong> PA.I.C.K2f · IR.I.B.K2e,f · CA.I.C.K2e,f</span>
-        <span class="concept-meta-item"><strong>Sources:</strong> FAA-H-8083-28 §27.2 &amp; §19.2.3.2 &amp; §9.4 · FAA-H-8083-25 §12-20</span>
+        <span class="concept-meta-item"><strong>Sources:</strong> NWS SCN 26-47 · FAA-H-8083-28 §27.2 &amp; §19.2.3.2 &amp; §9.4 · FAA-H-8083-25 §12-20</span>
         <span class="concept-meta-item"><strong>Read time:</strong> ~14 min</span>
       </div>
     </div>
@@ -98,16 +98,16 @@
       <aside class="concept-toc">
         <p class="toc-label">On this page</p>
         <ol>
-          <li><a href="#overview">What the FB is</a></li>
+          <li><a href="#overview">Where winds aloft come from now</a></li>
           <li><a href="#why">Why pilots care</a></li>
-          <li><a href="#format">Format &amp; decoding</a></li>
+          <li><a href="#format">Reading the retired code</a></li>
           <li><a href="#encoding">Three encoding rules</a></li>
           <li><a href="#jetstream">The jet stream</a></li>
           <li><a href="#tropopause">The tropopause</a></li>
           <li><a href="#planning">Using winds aloft</a></li>
           <li><a href="#products">Products that show it</a></li>
           <li><a href="#redflags">Red flags</a></li>
-          <li><a href="#checkride">Checkride questions</a></li>
+          <li><a href="#checkride">Practice questions</a></li>
           <li><a href="#scenario">Would-You-Fly scenario</a></li>
           <li><a href="#takeaway">Pilot takeaway</a></li>
         </ol>
@@ -116,46 +116,53 @@
       <!-- Article body -->
       <article class="concept-article">
 
-        <!-- Section: What the FB is -->
+        <!-- Section: Where winds aloft come from now -->
         <section id="overview">
-          <h2>What the FB is</h2>
-          <p>
-            The <strong>Winds and Temperatures Aloft Forecast (FB)</strong> is the text product that gives forecast wind direction, wind speed, and air temperature at specific altitudes above selected stations across the U.S. It is issued four times daily and comes in three valid-time versions: 6-hour, 12-hour, and 24-hour forecasts. The National Weather Service produces it; it's accessed through aviationweather.gov and most EFB apps.
+          <h2>Where winds aloft come from now</h2>
+          <p class="callout" style="border-left-color: var(--rust);">
+            <strong>The coded table ended on November 3, 2026.</strong> The <strong>Winds and Temperatures Aloft Forecast (FB)</strong> was made from the NAM model, and the National Weather Service shut that model down: "Effective Nov 3 2026, at 1200 Coordinated Universal Time (UTC), the National Centers for Environmental Prediction (NCEP) discontinued the North American Mesoscale (NAM) Forecast System" (<a href="https://www.weather.gov/media/notification/pdf_2026/SCN26-47_Retirement_of_NAM_SREF_HREF_HiresW_NAM_MOS_aad.pdf" target="_blank" rel="noopener">NWS SCN 26-47, updated</a>). The notice lists the FB bulletins for the contiguous U.S., Alaska, and Hawaii among the products that ended.
           </p>
           <p>
-            The product has two primary uses: planning which altitude to fly (to find the best headwind–tailwind–altitude tradeoff), and finding the freezing level (the altitude at which temperature crosses 0°C). Both uses require being able to decode the alphanumeric encoding correctly — including the traps.
+            <strong>Use the GFA instead.</strong> The Aviation Weather Center says: "CONUS, Alaska, and Hawaii wind/temp tables have been discontinued with the retirement of the NAM model. We recommend using the GFA wind and temperature forecast for higher resolution and more frequently updated data" (<a href="https://aviationweather.gov/data/windtemp/" target="_blank" rel="noopener">aviationweather.gov</a>). The GFA is the Graphical Forecasts for Aviation tool on the same site.
+          </p>
+          <p>
+            Winds aloft have two main uses: planning which altitude to fly (to find the best tradeoff between headwind, tailwind, and altitude), and finding the freezing level (the altitude where the temperature crosses 0°C).
           </p>
 
-          <h3>Forecast altitudes</h3>
+          <h3>Why this lesson still covers the FB code</h3>
           <p>
-            The FB covers these standard altitudes: <strong>3,000 · 6,000 · 9,000 · 12,000 · 18,000 · 24,000 · 30,000 · 34,000 · 39,000 ft MSL</strong>, with some products extending to 45,000 and 53,000 ft for high-altitude planning. Two built-in limitations matter for preflight:
+            The FAA's Aviation Weather Handbook (FAA-H-8083-28B, 2026) still teaches the FB in §27.2.1, so you may still see it in study material. If you find a U.S. FB table, check its valid time. It is old, and it is not a forecast for your flight.
+          </p>
+
+          <h3>Which levels the table covered</h3>
+          <p>
+            The FB table gave winds at these altitudes: <strong>3,000 · 6,000 · 9,000 · 12,000 · 18,000 · 24,000 · 30,000 · 34,000 · 39,000 ft MSL</strong>, with some tables reaching 45,000 and 53,000 ft. Two limits explain its gaps: "Wind forecasts are not issued for altitudes within 1,500 ft of a location's elevation. Temperature forecasts are not issued for altitudes within 2,500 ft of a location's elevation" (FAA-H-8083-28B §27.2.1.1).
           </p>
           <ul>
-            <li><strong>No wind reported within 1,500 ft of station elevation.</strong> High-elevation stations (Denver, Albuquerque, Salt Lake City) have blank entries at the lowest altitude levels — the forecast model doesn't produce reliable surface-layer winds. A blank entry doesn't mean calm; it means the level is too close to terrain at that station to be meaningful.</li>
-            <li><strong>No temperature reported at 3,000 ft MSL.</strong> Temperature is provided starting at 6,000 ft.</li>
+            <li><strong>A blank entry never meant calm.</strong> High stations such as Denver, Albuquerque, and Salt Lake City were blank at 3,000 ft because the level was too close to the ground, or below it.</li>
+            <li><strong>A group could have wind and no temperature.</strong> That was usual at 3,000 ft. It also happened higher up at high stations. In the last U.S. table, Salt Lake City had no temperature at 6,000 ft.</li>
           </ul>
-
-          <p class="callout">
-            <strong>FB vs. GFA winds:</strong> The text FB gives numeric values you can directly plan against. The Graphical Forecast for Aviation (GFA) on aviationweather.gov offers the same data as wind barb overlays at selectable altitude slices — useful for seeing the big picture (where the jet stream axis is, which way the wind gradient is running) but the FB numbers are what you use for actual groundspeed calculations. Use both: GFA for situational awareness, FB for the numbers.
-          </p>
         </section>
 
         <!-- Section: Why pilots care -->
         <section id="why">
           <h2>Why pilots care</h2>
           <p>
-            The FB drives three critical preflight decisions: <strong>altitude selection</strong> (which flight level gives the best groundspeed for the fuel burn), <strong>fuel planning</strong> (a 50-kt headwind at 8,000 ft vs. a 20-kt headwind at 12,000 ft can mean the difference between landing with reserves and declaring a fuel emergency), and <strong>freezing level analysis</strong> (the altitude in the temperature column where icing begins).
+            Winds aloft drive three critical preflight decisions: <strong>altitude selection</strong> (which flight level gives the best groundspeed for the fuel burn), <strong>fuel planning</strong> (a 50-kt headwind at 8,000 ft vs. a 20-kt headwind at 12,000 ft can mean the difference between landing with reserves and declaring a fuel emergency), and <strong>freezing level analysis</strong> (the altitude above which icing becomes possible in cloud).
           </p>
           <p>
-            For IFR pilots, the FB is also the primary tool for identifying a potential freezing rain signature: a warm layer aloft over a cold surface layer shows up directly in the temperature column as a positive-negative-positive pattern with altitude. That temperature inversion is the most dangerous icing setup in aviation, and the FB will show it before any forecast or AIRMET confirms it.
+            For IFR pilots, temperatures aloft also help identify a potential freezing rain signature: a warm layer aloft over a cold surface layer shows up in the temperatures as a positive-negative-positive pattern with altitude. That temperature inversion is a very dangerous icing setup.
           </p>
         </section>
 
         <!-- Section: Format and decoding -->
         <section id="format">
-          <h2>Format &amp; decoding</h2>
+          <h2>Reading the retired FB code</h2>
+          <p class="callout" style="border-left-color: var(--rust);">
+            <strong>Retired format.</strong> The NWS stopped issuing these tables for the U.S. on November 3, 2026. Everything in this section and the next is for reading old tables and study material, not for planning a flight.
+          </p>
           <p>
-            Each wind/temperature entry is encoded as a <strong>4-digit group</strong> (wind only, used at 3,000 ft) or a <strong>6- to 7-character group</strong> (wind plus temperature, used at 6,000 ft and above). The structure:
+            Each entry was a <strong>4-digit group</strong> (wind only, where the level was within 2,500 ft of the station's elevation) or a <strong>6- to 7-character group</strong> (wind plus temperature). The structure:
           </p>
 
           <div style="background: #0c2541; color: #f4ecd6; font-family: var(--font-mono); font-size: 0.88rem; padding: 1rem 1.2rem; margin: 1rem 0 1.4rem; line-height: 1.9; border-radius: 2px;">
@@ -169,7 +176,7 @@
           </div>
 
           <p>
-            A worked example — the kind of entry an examiner puts in front of you:
+            A worked example, with example data:
           </p>
 
           <div style="overflow-x: auto; margin: 1rem 0 1.8rem;">
@@ -177,6 +184,7 @@
               <thead>
                 <tr>
                   <th colspan="5" style="text-align: left; font-family: var(--font-mono); letter-spacing: 0.06em;">
+                    EXAMPLE DATA · RETIRED FORMAT<br>
                     FD WINDS/TEMPS ALOFT FORECAST · DATA BASED ON 121200Z · VALID 121800Z<br>
                     TEMPS NEG ABV 24000
                   </th>
@@ -258,22 +266,22 @@
           </div>
 
           <p>
-            Notice the header line: <strong>TEMPS NEG ABV 24000.</strong> At FL240 and above, all temperatures are below freezing. To save space in the encoded group, the negative sign is dropped — the two-digit temperature number is understood to be negative. At 30,000 ft, the "48" in <code>306648</code> means −48°C, not +48°C. Missing this turns a coherent temperature profile into nonsense.
+            Notice the header line: <strong>TEMPS NEG ABV 24000.</strong> Above 24,000 ft, all temperatures are below freezing. To save space in the encoded group, the negative sign is dropped, so the two-digit temperature number is understood to be negative. At 30,000 ft, the "48" in <code>306648</code> means −48°C, not +48°C. Missing this turns a coherent temperature profile into nonsense.
           </p>
         </section>
 
         <!-- Section: Three encoding rules -->
         <section id="encoding">
-          <h2>Three encoding rules you must know</h2>
+          <h2>Three rules of the retired code</h2>
 
-          <h3>Rule 1 — Calm or light and variable (< 5 kt)</h3>
+          <h3>Rule 1: Light and variable (less than 5 kt)</h3>
           <p>
-            Encoded as <strong><code>9900</code></strong> with no temperature appended. The "99" in the direction field is the flag that tells you this is not a real wind direction. If you try to decode 990° as a direction — or 00 as a speed — you'll get nonsense. When you see 9900, the answer is: winds are light and variable (less than 5 kt) at that altitude.
+            Encoded as <strong><code>9900</code></strong>, followed by the temperature where one was forecast, such as <code>9900+01</code>. The "99" in the direction field is the flag that tells you this is not a real wind direction. If you try to decode 990° as a direction — or 00 as a speed — you'll get nonsense. When you see 9900, the answer is: winds are light and variable (less than 5 kt) at that altitude.
           </p>
 
           <h3>Rule 2 — Wind speed ≥ 100 knots (the high-wind encoding trap)</h3>
           <p>
-            This is the encoding rule that produces the most exam errors. When forecast wind speed is <strong>100 knots or greater:</strong>
+            This is the rule that is easiest to miss. When forecast wind speed is <strong>100 knots or greater:</strong>
           </p>
           <ul>
             <li><strong>Add 50 to the two-digit direction group</strong> (the direction in tens of degrees)</li>
@@ -486,7 +494,7 @@
           <ul>
             <li><strong>Winter:</strong> The polar jet dips into the lower 48 states and can reach speeds of 150–200+ kt over the central U.S. Trans-Pacific winds can exceed 200 kt. Westbound trans-continental flights can add 3–5 hours of flight time. Turbulence (CAT) associated with the winter jet is at its most intense.</li>
             <li><strong>Summer:</strong> The polar jet retreats to Canada and weakens substantially (often 50–80 kt). Surface cyclone development slows accordingly. CAT hazard at domestic cruise altitudes decreases significantly but does not disappear — the subtropical jet can still produce moderate CAT even in summer over the southern U.S.</li>
-            <li><strong>Identifying the jet on the winds aloft:</strong> When the FB shows winds increasing dramatically between two adjacent altitudes at the same station, and shifting to a strong westerly component, the jet stream is near. Cross-reference with the 300 mb or 250 mb constant pressure chart on aviationweather.gov — tight isotachs on that chart mark the jet axis precisely.</li>
+            <li><strong>Identifying the jet on the winds aloft:</strong> When winds increase dramatically between two altitudes over the same place, and shift to a strong westerly component, the jet stream is near. Cross-reference with the 300 mb or 250 mb constant pressure chart on aviationweather.gov — tight isotachs on that chart mark the jet axis precisely.</li>
           </ul>
         </section>
 
@@ -512,7 +520,7 @@
           </ul>
 
           <p class="callout">
-            <strong>Above the tropopause — temperatures are always negative:</strong> This is why the FB header says "TEMPS NEG ABV 24000" for standard mid-latitude conditions. FL240 is approximately where temperatures transition from the possibility of being positive or negative to being always negative for mid-latitude mid-continent stations. At high-elevation western stations or in a cold air mass, the "always negative" level may be even lower. The encoding convention exists because the forecast model knows this — the minus sign is simply dropped above that level to save space.
+            <strong>Above the tropopause — temperatures are always negative:</strong> This is why the retired FB header said "TEMPS NEG ABV 24000" for standard mid-latitude conditions. FL240 is approximately where temperatures transition from the possibility of being positive or negative to being always negative for mid-latitude mid-continent stations. At high-elevation western stations or in a cold air mass, the "always negative" level may be even lower. The encoding convention exists because the forecast model knows this — the minus sign is simply dropped above that level to save space.
           </p>
         </section>
 
@@ -528,24 +536,24 @@
             The process, done quickly in preflight:
           </p>
           <ol style="margin: 0.8rem 0 1.2rem; padding-left: 1.4rem; line-height: 2.1;">
-            <li><strong>Extract the forecast winds at candidate altitudes</strong> from the FB for stations along your route. Use the nearest station to your route, or bracket with two if you're between stations.</li>
+            <li><strong>Read the forecast winds at candidate altitudes</strong> from the GFA wind and temperature forecast, or from your flight planning app, at points along your route and at the time you will be there.</li>
             <li><strong>Calculate the headwind/tailwind component</strong> for each altitude: the component = wind speed × cos(angle between wind direction and your course). Most pilots eyeball this — if the wind is within 30° of your course direction, it's essentially a direct component.</li>
             <li><strong>Calculate estimated groundspeed and ETE</strong> at each altitude. A faster groundspeed at the cost of higher fuel flow may or may not be a net win — calculate both ETE and estimated fuel burned.</li>
-            <li><strong>Check temperature and icing risk.</strong> If the temperature column shows 0°C near your candidate altitude and you'll be in IMC, icing becomes a planning factor.</li>
+            <li><strong>Check temperature and icing risk.</strong> If the forecast shows 0°C near your candidate altitude and you'll be in IMC, icing becomes a planning factor.</li>
             <li><strong>Cross-check against airspace and regulations.</strong> VFR hemispheric altitude rules (FAR 91.159), oxygen requirements above FL125 (14 CFR 91.211), and RVSM airspace (FL290–FL410) all constrain altitude selection.</li>
           </ol>
 
           <h3>Finding the freezing level</h3>
           <p>
-            The freezing level — the altitude at which OAT crosses 0°C — is directly readable from the temperature column of the FB. Look for the altitude at which the sign changes from positive to negative. In the example table above (9,000 ft: −1°C, 6,000 ft: +3°C), the freezing level is between 6,000 and 9,000 ft MSL — interpolate to about 8,500 ft for a preliminary estimate.
+            The freezing level — the altitude at which OAT crosses 0°C — can be found from forecast temperatures at several altitudes. Look for where the sign changes from positive to negative. In the example table above (9,000 ft: −1°C, 6,000 ft: +3°C), the freezing level is between 6,000 and 9,000 ft MSL — interpolate to about 8,500 ft for a preliminary estimate.
           </p>
           <p>
             This matters for:
           </p>
           <ul>
             <li><strong>Icing risk in IMC:</strong> Flying in clouds at or below the freezing level where liquid water droplets exist is the condition for structural icing. Temperature alone doesn't cause icing — you need visible moisture too — but knowing where 0°C is tells you the lowest altitude at which you're guaranteed to be above the freezing level in any cloud layer.</li>
-            <li><strong>Multiple freezing levels:</strong> In warm-front situations, a warm layer aloft may exist above a cold surface layer, creating two altitude bands with temperatures above 0°C separated by a band below 0°C. The FB temperature column shows this as a temperature profile that goes positive-negative-positive with altitude — the signature of a temperature inversion with freezing rain potential.</li>
-            <li><strong>Density altitude calculation:</strong> The temperature at your planned cruise altitude directly feeds into density altitude. If the FB shows +15°C at 8,000 ft (well above standard), your density altitude will be significantly higher than pressure altitude — affecting engine and aircraft performance.</li>
+            <li><strong>Multiple freezing levels:</strong> In warm-front situations, a warm layer aloft may exist above a cold surface layer, creating two altitude bands with temperatures above 0°C separated by a band below 0°C. This shows as a temperature profile that goes positive-negative-positive with altitude — the signature of a temperature inversion with freezing rain potential.</li>
+            <li><strong>Density altitude calculation:</strong> The temperature at your planned cruise altitude directly feeds into density altitude. If the forecast shows +15°C at 8,000 ft (well above standard), your density altitude will be significantly higher than pressure altitude — affecting engine and aircraft performance.</li>
           </ul>
 
           <h3>Crosswind en-route and fuel reserve</h3>
@@ -566,21 +574,21 @@
           <h2>Products that show it</h2>
           <div class="card-grid" style="grid-template-columns: 1fr 1fr; margin: 1.5rem 0 2rem;">
             <article class="hazard-card">
-              <h3>Winds and Temperatures Aloft Forecast (FB)</h3>
-              <p class="hazard-mnemonic">The primary numeric wind and temperature product for flight planning.</p>
+              <h3>GFA wind and temperature forecast</h3>
+              <p class="hazard-mnemonic">The replacement the Aviation Weather Center recommends for the coded table.</p>
               <ul class="hazard-list">
-                <li>Issued 4x daily; valid for 6, 12, and 24-hour periods — use the valid time closest to your departure</li>
-                <li>Covers 3,000–53,000 ft at standard levels; no wind within 1,500 ft of station elevation, no temperature at 3,000 ft</li>
-                <li>The numbers you use for groundspeed calculations and freezing level analysis — the GFA winds are for situational awareness, the FB is for the actual numbers</li>
+                <li>At aviationweather.gov. Choose the winds layer, then the altitude and the time you will be there</li>
+                <li>The Aviation Weather Center recommends it for "higher resolution and more frequently updated data"</li>
+                <li>Shows wind changes along a route, and where headwinds turn to tailwinds with altitude</li>
               </ul>
             </article>
             <article class="hazard-card">
-              <h3>GFA Wind Barb Overlay</h3>
-              <p class="hazard-mnemonic">Graphical visualization of the wind field at selectable altitudes.</p>
+              <h3>FB coded table (retired)</h3>
+              <p class="hazard-mnemonic">Ended for the contiguous U.S., Alaska, and Hawaii on November 3, 2026 (NWS SCN 26-47).</p>
               <ul class="hazard-list">
-                <li>Available at aviationweather.gov — select "Winds" layer and step through altitude slices</li>
-                <li>Excellent for seeing the jet stream axis, wind gradient changes along a route, and where headwinds turn to tailwinds with altitude</li>
-                <li>Use for situational awareness and altitude selection strategy; use the FB for the actual numeric planning</li>
+                <li>There is no current U.S. table to pull. Any copy you find is old</li>
+                <li>It covered 3,000 to 53,000 ft at set levels, with no wind within 1,500 ft of the station's elevation and no temperature within 2,500 ft</li>
+                <li>You may still meet the code in study material. See <a href="#format">reading the retired code</a></li>
               </ul>
             </article>
             <article class="hazard-card">
@@ -594,9 +602,9 @@
             </article>
             <article class="hazard-card">
               <h3>Area Forecast Discussion (AFD)</h3>
-              <p class="hazard-mnemonic">The forecaster's narrative behind the winds — useful when the FB looks unusual.</p>
+              <p class="hazard-mnemonic">The forecaster's narrative behind the winds, useful when the forecast looks unusual.</p>
               <ul class="hazard-list">
-                <li>When the FB shows unexpectedly strong headwinds or an unusual temperature profile, the AFD explains the forecaster's reasoning and confidence level</li>
+                <li>When you see unexpectedly strong headwinds or an unusual temperature profile, the AFD may explain the forecaster's reasoning and confidence level</li>
                 <li>Available per NWS forecast office at weather.gov — use the office that covers your destination</li>
                 <li>Particularly valuable for identifying forecast uncertainty on marginal-conditions days</li>
               </ul>
@@ -611,9 +619,9 @@
             <article class="hazard-card hazard-zulu">
               <h3>Temperature crossing 0°C at your planned altitude</h3>
               <ul class="hazard-list">
-                <li>If the FB shows temperatures near or just below 0°C at your planned altitude in cloud, structural icing is possible</li>
-                <li>Cross-check with the AIRMET Zulu and GFA icing overlay — the FB gives you the altitude, they give you the probability</li>
-                <li>A 3,000 ft altitude change may put you above or below the critical icing window — check the full temperature column before committing to a cruise altitude</li>
+                <li>If the forecast shows temperatures near or just below 0°C at your planned altitude in cloud, structural icing is possible</li>
+                <li>Cross-check the temperatures with the GFA icing layer and any icing advisories</li>
+                <li>A 3,000 ft altitude change may put you above or below the critical icing window — check temperatures at several altitudes before committing to a cruise altitude</li>
               </ul>
             </article>
             <article class="hazard-card hazard-zulu">
@@ -628,32 +636,32 @@
               <h3>Strong headwinds consuming fuel reserve</h3>
               <ul class="hazard-list">
                 <li>A 50-kt headwind at your planned altitude can add 30–50% to en-route time and fuel burn — verify reserves against worst-case winds, not forecast winds</li>
-                <li>Check the 12-hour and 24-hour FB to see if winds are strengthening — plan against the worst-case valid time that covers your flight window</li>
+                <li>Step the GFA through the hours of your flight to see if winds are strengthening, and plan against the worst case in that window</li>
                 <li>If headwinds remove your legal fuel reserve, a different altitude or a fuel stop is required — not a hope that the forecast is accurate</li>
               </ul>
             </article>
             <article class="hazard-card hazard-tango">
-              <h3>High-wind encoding trap (direction code 51 to 86 in FB)</h3>
+              <h3>Old tables: the high-wind trap (direction code 51 to 86)</h3>
               <ul class="hazard-list">
-                <li>A direction group from 51 to 86 in the FB means winds of 100 kt or more — subtract 50 from direction, add 100 to speed</li>
+                <li>A direction group from 51 to 86 in an old FB table means winds of 100 kt or more — subtract 50 from direction, add 100 to speed</li>
                 <li>Misreading "7535" as 750°/35 kt instead of 250°/135 kt is a fundamental error that corrupts every calculation that follows</li>
                 <li>Always check: is the direction field 51 to 86? If so, the high-wind encoding is active (FAA-H-8083-28 §27.2.1.1.1)</li>
               </ul>
             </article>
             <article class="hazard-card hazard-sierra">
-              <h3>Blank FB entries at high-elevation stations</h3>
+              <h3>Old tables: blank entries at high stations</h3>
               <ul class="hazard-list">
-                <li>Stations like Denver, Salt Lake City, and Albuquerque will show blank entries at the 3,000 ft level — the level is within 1,500 ft of terrain elevation</li>
+                <li>Stations like Denver, Salt Lake City, and Albuquerque are blank at 3,000 ft, because the level is within 1,500 ft of the station's elevation or below it</li>
                 <li>A blank entry does not mean calm winds — it means the data is not provided for that station at that level</li>
-                <li>Use a nearby lower-elevation station's entry to estimate conditions, or use the GFA wind overlay</li>
+                <li>The same goes for a missing temperature: it was left out within 2,500 ft of the station's elevation</li>
               </ul>
             </article>
             <article class="hazard-card hazard-sierra">
-              <h3>9900 wind entry — do not decode as a direction</h3>
+              <h3>Old tables: 9900 is not a direction</h3>
               <ul class="hazard-list">
                 <li>"9900" means calm or light and variable winds (less than 5 kt) — the "99" is a flag, not a wind direction</li>
-                <li>No temperature is appended to a 9900 group</li>
-                <li>Common exam trap: students try to decode 9900 as a wind from 990° — an impossible direction that should immediately signal the flag (FAA-H-8083-28 §27.2.1.1.1)</li>
+                <li>A temperature can follow it, as in <code>9900-02</code>: light and variable, −2°C</li>
+                <li>Common mistake: trying to decode 9900 as a wind from 990° — an impossible direction that should immediately signal the flag (FAA-H-8083-28 §27.2.1.1.1)</li>
               </ul>
             </article>
           </div>
@@ -661,34 +669,39 @@
 
         <!-- Section: Checkride questions -->
         <section id="checkride">
-          <h2>Checkride questions you'll actually be asked</h2>
+          <h2>Practice questions</h2>
           <p>
-            Winds aloft questions on PPL and instrument orals focus on decoding the FB format — particularly the high-wind encoding rule — and the practical use of the product in planning.
+            These cover using winds aloft in planning, and reading the retired FB code.
           </p>
 
           <details class="qa">
-            <summary>Q: How do you decode a winds aloft forecast entry? What does "2318+03" mean?</summary>
+            <summary>Q: Where do you get winds aloft now that the FB table has ended?</summary>
+            <p>From the GFA at aviationweather.gov. The Aviation Weather Center recommends "using the GFA wind and temperature forecast for higher resolution and more frequently updated data." The coded FB tables for the contiguous U.S., Alaska, and Hawaii ended on November 3, 2026, when the NWS retired the NAM model. (NWS SCN 26-47)</p>
+          </details>
+
+          <details class="qa">
+            <summary>Q: How do you decode an old FB winds aloft entry? What does "2318+03" mean?</summary>
             <p>"2318+03" decodes as: wind from <strong>230°</strong> at <strong>18 knots</strong>, temperature <strong>+3°C</strong>. The first two digits (23) are the direction in tens of degrees (23 × 10 = 230°). The next two digits (18) are the speed in knots. The last portion (+03) is the temperature in degrees Celsius. (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
 
           <details class="qa">
-            <summary>Q: What does "9900" in a winds aloft forecast mean?</summary>
-            <p>"9900" means the winds are calm or light and variable — less than 5 knots. The "99" in the direction field is a flag; it is not a direction. No temperature is appended to a 9900 group. (FAA-H-8083-28 §27.2.1.1.1)</p>
+            <summary>Q: What does "9900" mean in an old FB table?</summary>
+            <p>"9900" means the winds are calm or light and variable — less than 5 knots. The "99" in the direction field is a flag; it is not a direction. A temperature can follow it, as in <code>9900+01</code>. (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
 
           <details class="qa">
-            <summary>Q: What is the high-wind encoding rule in the FB forecast? How do you decode "7535-52"?</summary>
-            <p>When forecast winds are 100 knots or greater, <strong>50 is added to the direction group</strong> and <strong>100 is subtracted from the speed</strong> to keep both values in two-digit format. Any direction group from 51 to 86 is the flag. To decode "7535-52": the first two digits (75) are in the 51 to 86 range, so subtract 50 → 25 → wind from <strong>250°</strong>; add 100 to the speed (35) → <strong>135 kt</strong>; temperature: −52°C. The common exam trap is decoding "7535" as 750° direction and 35 kt — the impossible direction is the giveaway that you've missed the high-wind flag. (FAA-H-8083-28 §27.2.1.1.1)</p>
+            <summary>Q: What was the high-wind rule in the FB code? How do you decode "7535-52"?</summary>
+            <p>When forecast winds are 100 knots or greater, <strong>50 is added to the direction group</strong> and <strong>100 is subtracted from the speed</strong> to keep both values in two-digit format. Any direction group from 51 to 86 is the flag. To decode "7535-52": the first two digits (75) are in the 51 to 86 range, so subtract 50 → 25 → wind from <strong>250°</strong>; add 100 to the speed (35) → <strong>135 kt</strong>; temperature: −52°C. The common mistake is decoding "7535" as 750° direction and 35 kt — the impossible direction is the giveaway that you've missed the high-wind flag. (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
 
           <details class="qa">
-            <summary>Q: Why are temperatures not included in a 3,000 ft winds aloft entry?</summary>
-            <p>By convention, temperature is not reported at the 3,000 ft level in the FB winds aloft forecast. Temperature reporting begins at 6,000 ft. The 3,000 ft entry is a 4-digit wind-only group. Additionally, no wind is reported within 1,500 ft of station elevation — so high-elevation stations will show blank entries at the lowest altitude levels, not because winds are calm, but because the level is too close to the terrain to be meaningful. (FAA-H-8083-28 §27.2.1.1, §27.2.1.1.1)</p>
+            <summary>Q: Why do some groups in an old FB table have no temperature?</summary>
+            <p>Because the level was too close to the ground: "Temperature forecasts are not issued for altitudes within 2,500 ft of a location's elevation." That covers 3,000 ft at most stations, and 6,000 ft at high ones such as Salt Lake City. Wind has its own limit: "Wind forecasts are not issued for altitudes within 1,500 ft of a location's elevation." So a blank entry means the level was too close to the ground, not that the wind was calm. (FAA-H-8083-28B §27.2.1.1)</p>
           </details>
 
           <details class="qa">
-            <summary>Q: The winds aloft forecast header says "TEMPS NEG ABV 24000." What does that mean for decoding the temperature?</summary>
-            <p>At FL240 and above, all temperatures are below freezing, so the negative sign is dropped to save space in the encoded format. A temperature value of "52" at 30,000 ft means −52°C, not +52°C. The header tells you to apply this convention to all temperature values at 24,000 ft and higher in that forecast. If you ignore this rule and read temperatures as positive at high altitude, you'll conclude the atmosphere is far warmer aloft than it actually is — a significant error for icing analysis and aircraft performance planning. (FAA-H-8083-28 §27.2.1.1.1)</p>
+            <summary>Q: The header of an old FB table says "TEMPS NEG ABV 24000." What does that mean for decoding the temperature?</summary>
+            <p>Above 24,000 ft, all temperatures are below freezing, so the negative sign is dropped to save space in the encoded format. A temperature value of "52" at 30,000 ft means −52°C, not +52°C. The header tells you to apply this convention to all temperature values above 24,000 ft in that table. At 24,000 ft and below, the sign is printed. If you ignore this rule and read temperatures as positive at high altitude, you'll conclude the atmosphere is far warmer aloft than it actually is — a significant error for icing analysis and aircraft performance planning. (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
 
           <details class="qa">
@@ -697,12 +710,12 @@
           </details>
 
           <details class="qa">
-            <summary>Q: How do you find the freezing level from a winds aloft forecast?</summary>
-            <p>Look for the altitude at which the temperature column changes sign from positive to negative. In a standard winds aloft forecast, find the entries where temperature goes from, for example, +3°C at 6,000 ft to −1°C at 9,000 ft — the freezing level is between those two altitudes (approximately 8,500 ft by interpolation). This is the altitude above which structural icing becomes possible in any cloud or visible moisture. Also check for a temperature inversion signature (positive-negative-positive with altitude), which indicates warm layer aloft with freezing rain potential below it. (FAA-H-8083-28 §27.2.1.1.1; AC 91-74B §3)</p>
+            <summary>Q: How do you find the freezing level from forecast temperatures aloft?</summary>
+            <p>Compare forecast temperatures at several altitudes and find where the sign changes from positive to negative. If the temperature goes from, for example, +3°C at 6,000 ft to −1°C at 9,000 ft, the freezing level is between those two altitudes (approximately 8,500 ft by interpolation). This is the altitude above which structural icing becomes possible in any cloud or visible moisture. Also check for a temperature inversion signature (positive-negative-positive with altitude), which indicates warm layer aloft with freezing rain potential below it. (FAA-H-8083-28 §27.2.1.1.1; AC 91-74B §3)</p>
           </details>
 
           <details class="qa">
-            <summary>Q: What is the maximum wind speed the FB format can encode?</summary>
+            <summary>Q: What was the highest wind speed the FB code could show?</summary>
             <p>199 knots. When forecast winds reach 200 knots or greater, the format encodes them as 199 kt (the maximum two-digit speed after subtracting 100 in the high-wind convention). An entry showing 199 kt means "200 knots or higher." This occurs in extreme jet stream events — primarily over the Pacific and central U.S. in mid-winter — and is rare at domestic altitudes but can be seen at FL390 and above on trans-Pacific routes. (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
         </section>
@@ -714,23 +727,23 @@
             <strong>Educational example only.</strong> This scenario is designed to teach the questions a pilot should ask — not to make a decision for any actual flight. Always consult official FAA/NWS sources.
           </p>
           <p>
-            You're planning a westbound IFR flight from Kansas City (KMCI) to Denver (KDEN, elevation 5,433 ft), 540 nm. For this scenario, assume your Cessna T182T (turbocharged) cruises at 155 kt TAS at every altitude below. You pull the 12-hour FB for your 14:00Z departure:
+            You're planning a westbound IFR flight from Kansas City (KMCI) to Denver (KDEN, elevation 5,433 ft), 540 nm. For this scenario, assume your Cessna T182T (turbocharged) cruises at 155 kt TAS at every altitude below. The winds and temperatures below are <strong>example data</strong>, not a real forecast. On a real flight, read them from the GFA wind and temperature forecast for the time you will be there. The retired FB code for each one is shown in parentheses for practice:
           </p>
           <ul>
-            <li>6,000 ft: <strong>(blank)</strong> — station is within 1,500 ft of terrain</li>
-            <li>9,000 ft: <strong>2718-05</strong> → winds 270°/18 kt, −5°C</li>
-            <li>12,000 ft: <strong>2832-12</strong> → winds 280°/32 kt, −12°C</li>
-            <li>18,000 ft: <strong>2848-28</strong> → winds 280°/48 kt, −28°C</li>
+            <li>6,000 ft: no wind given, because the level is within 1,500 ft of Denver's elevation (blank in the FB code)</li>
+            <li>9,000 ft: <strong>270°/18 kt, −5°C</strong> (<code>2718-05</code>)</li>
+            <li>12,000 ft: <strong>280°/32 kt, −12°C</strong> (<code>2832-12</code>)</li>
+            <li>18,000 ft: <strong>280°/48 kt, −28°C</strong> (<code>2848-28</code>)</li>
           </ul>
-          <p>The GFA shows an overcast layer from 11,000–16,000 ft along most of the route. AIRMET Zulu is not currently active. At your 10,000 ft cruise altitude the interpolated FB temperature is about −7°C, and the cloud base is at 11,000 ft, where it is colder still, so every altitude in the cloud layer is below freezing.</p>
+          <p>The GFA shows an overcast layer from 11,000–16,000 ft along most of the route. No icing advisory is active. At your 10,000 ft cruise altitude the interpolated temperature is about −7°C, and the cloud base is at 11,000 ft, where it is colder still, so every altitude in the cloud layer is below freezing.</p>
 
           <details class="qa">
             <summary>Option A: File for 10,000 ft, an even thousand for a westbound IFR flight with the smallest headwind of the usable altitudes.</summary>
-            <p><strong>Reasonable, but check the math.</strong> The FB has no 10,000 ft entry, so interpolate between 9,000 ft (270°/18 kt, −5°C) and 12,000 ft (280°/32 kt, −12°C), the way a briefer does for winds: "The briefer will interpolate wind directions and speeds between levels and stations as necessary to provide expected conditions at planned altitudes" (AIM 7-1-5). Temperature works the same way. That gives about 270°/23 kt and −7°C at 10,000 ft. On a westbound track of roughly 270°, that wind is almost a direct headwind of about 23 kt. 155 − 23 = 132 kt groundspeed. 540 nm / 132 kt = 4.1 hours. Fuel: check. 10,000 ft is an even thousand, which 14 CFR 91.179 requires for a magnetic course of 180 through 359 degrees on an IFR flight in level cruise in uncontrolled airspace, so 9,000 ft is not an option here even though its headwind is smaller. Clouds start at 11,000 ft, so 10,000 ft is below the cloud layer. This might be the better choice if you can stay below the clouds. Key question: what are the cloud bases? (FAA-H-8083-28 §27.2.1.1.1)</p>
+            <p><strong>Reasonable, but check the math.</strong> The example data has no 10,000 ft value, so interpolate between 9,000 ft (270°/18 kt, −5°C) and 12,000 ft (280°/32 kt, −12°C), the way a briefer does for winds: "The briefer will interpolate wind directions and speeds between levels and stations as necessary to provide expected conditions at planned altitudes" (AIM 7-1-5). Temperature works the same way. That gives about 270°/23 kt and −7°C at 10,000 ft. On a westbound track of roughly 270°, that wind is almost a direct headwind of about 23 kt. 155 − 23 = 132 kt groundspeed. 540 nm / 132 kt = 4.1 hours. Fuel: check. 10,000 ft is an even thousand, which 14 CFR 91.179 requires for a magnetic course of 180 through 359 degrees on an IFR flight in level cruise in uncontrolled airspace, so 9,000 ft is not an option here even though its headwind is smaller. Clouds start at 11,000 ft, so 10,000 ft is below the cloud layer. This might be the better choice if you can stay below the clouds. Key question: what are the cloud bases? (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
           <details class="qa">
             <summary>Option B: File for 12,000 ft — in the cloud layer with a 32-kt headwind.</summary>
-            <p><strong>Check the icing risk.</strong> 12,000 ft is inside the GFA cloud layer (11,000–16,000 ft) at −12°C. The temperature is in the rime ice range (−15°C to −20°C is typical rime; −12°C is mixed to clear territory). No AIRMET Zulu is active, but the conditions (cloud, below 0°C) make icing possible without an advisory. For a turbocharged T182T with no FIKI, flying in cloud at −12°C for potentially hours is a risk that should be explicitly weighed. PIREPs from aircraft in that layer are your best current data. (FAA-H-8083-28 §20.3; AC 91-74B)</p>
+            <p><strong>Check the icing risk.</strong> 12,000 ft is inside the GFA cloud layer (11,000–16,000 ft) at −12°C. The temperature is in the rime ice range (−15°C to −20°C is typical rime; −12°C is mixed to clear territory). No icing advisory is active, but the conditions (cloud, below 0°C) make icing possible without an advisory. For a turbocharged T182T with no FIKI, flying in cloud at −12°C for potentially hours is a risk that should be explicitly weighed. PIREPs from aircraft in that layer are your best current data. (FAA-H-8083-28 §20.3; AC 91-74B)</p>
           </details>
           <details class="qa">
             <summary>Option C: File for 18,000 ft — above the clouds, smooth air, but 48 kt headwind.</summary>
@@ -738,7 +751,7 @@
           </details>
           <details class="qa">
             <summary>Option D: File for 10,000 ft, check PIREPs for cloud bases, and plan an altitude amendment if the bases are at or below 10,000 ft.</summary>
-            <p><strong>Best approach.</strong> Start with the altitude that has the least headwind among the even thousands (10,000 ft). Before departure, get PIREPs to confirm cloud bases. If the bases are at or below 10,000 ft, you'll be in the clouds at a temperature below freezing, and you need to decide whether to descend or climb to 12,000 ft through the layer. Filing 10,000 ft with a plan to request an amendment keeps options open. The key principle: work the actual numbers from the FB for groundspeed and fuel, don't assume an altitude is better without running the math. (FAA-H-8083-28 §27.2.1.1.1)</p>
+            <p><strong>Best approach.</strong> Start with the altitude that has the least headwind among the even thousands (10,000 ft). Before departure, get PIREPs to confirm cloud bases. If the bases are at or below 10,000 ft, you'll be in the clouds at a temperature below freezing, and you need to decide whether to descend or climb to 12,000 ft through the layer. Filing 10,000 ft with a plan to request an amendment keeps options open. The key principle: work the actual forecast numbers for groundspeed and fuel, don't assume an altitude is better without running the math. (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
         </section>
 
@@ -747,12 +760,13 @@
           <h2>Pilot takeaway</h2>
           <div class="takeaway-box">
             <ul class="takeaway-list">
-              <li><strong>The FB format: DDSS±TT.</strong> Two-digit direction in tens of degrees, two-digit speed in knots, signed temperature in °C. No temperature at 3,000 ft. Blank entries at a station mean the altitude is within 1,500 ft of terrain — not calm winds.</li>
-              <li><strong>"9900" = calm or light and variable (less than 5 kt).</strong> The 99 is a flag, not a direction. Never try to decode it as a wind direction.</li>
-              <li><strong>High-wind encoding: first two digits 51 to 86 means speed 100 kt or more.</strong> Subtract 50 from the direction group, add 100 to the speed. "7535" → 250° at 135 kt, not 750° at 35 kt. Any impossible direction value (above 36, other than 99) is the trigger to apply this rule.</li>
-              <li><strong>"TEMPS NEG ABV 24000" means the minus sign is dropped at FL240+.</strong> A temperature of "52" at 30,000 ft is −52°C. Missing this makes every high-altitude temperature analysis wrong.</li>
+              <li><strong>The coded FB table ended for the U.S. on November 3, 2026.</strong> Use the GFA wind and temperature forecast at aviationweather.gov. Any U.S. FB table you find is old.</li>
+              <li><strong>The retired code: DDSS±TT.</strong> Two-digit direction in tens of degrees, two-digit speed in knots, signed temperature in °C. A blank entry meant the level was within 1,500 ft of the station's elevation, not calm winds. A missing temperature meant within 2,500 ft.</li>
+              <li><strong>In the retired code, "9900" is light and variable (less than 5 kt).</strong> The 99 is a flag, not a direction.</li>
+              <li><strong>In the retired code, first two digits 51 to 86 mean 100 kt or more.</strong> Subtract 50 from the direction group and add 100 to the speed. "7535" is 250° at 135 kt.</li>
+              <li><strong>"TEMPS NEG ABV 24000" means the minus sign was dropped above 24,000 ft.</strong> A temperature of "52" at 30,000 ft is −52°C.</li>
               <li><strong>CAT is most intense on the poleward flank and in the exit region of the jet stream.</strong> The core is often smoother than the flanks. CAT risk extends 100–200 nm from the jet axis. In winter, the polar jet can sit over the contiguous U.S. at FL300–FL380 with 150–200 kt winds and severe CAT zones on both flanks.</li>
-              <li><strong>The freezing level is in the temperature column.</strong> Find where sign changes from positive to negative. A positive-negative-positive temperature profile with altitude means a warm layer aloft — freezing rain risk below the upper cold layer. This is the most dangerous icing setup and it appears directly in the FB numbers.</li>
+              <li><strong>The freezing level comes from temperatures aloft.</strong> Find where the sign changes from positive to negative. A positive-negative-positive temperature profile with altitude means a warm layer aloft — freezing rain risk below the upper cold layer. This is a very dangerous icing setup.</li>
               <li><strong>Use winds aloft to select altitude, not just check winds.</strong> Compare headwind/tailwind component and ETE at each candidate altitude. The "best winds" altitude is not always right — for a naturally aspirated piston, power loss above 8,000–10,000 ft may erase any tailwind gain. Work the numbers.</li>
             </ul>
           </div>
