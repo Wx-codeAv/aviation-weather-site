@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const list = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).map((f) => path.posix.join(dir, f));
-const PAGES = ['index.html', ...list('pages'), ...list('pages/learn')];
+const PAGES = ['index.html', '404.html', ...list('pages'), ...list('pages/learn')];
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('no page writes "less than 3" as a symbol the fonts draw as a heart', () => {
