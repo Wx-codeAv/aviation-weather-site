@@ -668,7 +668,8 @@ function parseGroup(tokens, isBase) {
 
 // ── TAF Renderer ─────────────────────────────────────────────
 
-function renderTaf(parsed) {
+// now is given for live weather, so a wrong device clock can't pick the wrong hour.
+function renderTaf(parsed, now) {
   const output = document.getElementById('taf-output');
   if (!output) return;
 
@@ -705,7 +706,7 @@ function renderTaf(parsed) {
   }
 
   // Hour-by-hour slider
-  if (typeof renderTafSlider === 'function') renderTafSlider(parsed);
+  if (typeof renderTafSlider === 'function') renderTafSlider(parsed, now);
 
   // Timeline (detailed cards)
   const timelineEl = document.getElementById('taf-timeline');

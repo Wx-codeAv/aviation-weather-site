@@ -11,6 +11,11 @@ assets/images/source/
 .env
 .env.local
 .env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.pem
+*.key
 
 # OS / editor noise
 .DS_Store

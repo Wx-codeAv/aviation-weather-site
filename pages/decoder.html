@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../css/main.css?v=2026-12-28d">
+  <link rel="stylesheet" href="../css/main.css?v=2026-12-28e">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -94,6 +94,16 @@
   <div class="decoder-wrapper">
     <div class="container">
 
+      <!-- Live lookup. js/live-weather.js shows it only when the lookup service's address is set. -->
+      <div id="live-lookup" class="live-lookup" hidden>
+        <label for="live-id" class="live-label">Look up an airport</label>
+        <div class="decoder-input-row">
+          <input id="live-id" class="decoder-text-input icao-input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KMCI" aria-describedby="live-help">
+          <button id="live-go" class="decoder-btn" type="button">Get latest weather</button>
+        </div>
+        <p id="live-help" class="decoder-hint">Gets the latest METAR and TAF from <code>aviationweather.gov</code>. The airport ID you type goes through our lookup service, which runs on Cloudflare and doesn't log or save lookups. Your saved minimums stay on this device. You can also paste a report below.</p>
+      </div>
+
       <!-- Product selector: METAR | TAF -->
       <div class="product-selector" role="tablist" aria-label="Product to decode">
         <button class="product-tab active" id="tab-metar" role="tab" aria-selected="true" aria-controls="metar-section" data-product="metar">METAR</button>
@@ -102,10 +112,6 @@
       </div>
 
       <!-- ── METAR INPUT ── -->
-      <!-- Airport-code live lookup removed: aviationweather.gov sends no CORS
-           headers, so it can't succeed from a static site at all (not just
-           when opened as a local file). Revisit if/when a host-locked proxy
-           (e.g. Cloudflare Worker) is built. -->
       <div id="metar-section" class="product-section" role="tabpanel" aria-labelledby="tab-metar">
         <div id="panel-paste" class="decoder-panel">
           <p class="decoder-hint">Paste a raw METAR exactly as it appears in a weather brief or <code>aviationweather.gov</code>.</p>
@@ -124,7 +130,6 @@
       </div>
 
       <!-- ── TAF INPUT ── -->
-      <!-- Airport-code live lookup removed: see note above METAR section. -->
       <div id="taf-section" class="product-section" role="tabpanel" aria-labelledby="tab-taf" hidden>
         <div id="taf-panel-paste" class="taf-subpanel">
           <p class="decoder-hint">Paste a raw TAF exactly as it appears in a weather brief or <code>aviationweather.gov</code>.</p>
@@ -144,6 +149,32 @@
 
     </div>
   </div>
+
+  <!-- ══════════════════════════════════════════
+       LIVE LOOKUP: times, age, and warnings
+       ══════════════════════════════════════════ -->
+  <p id="live-say" class="sr-only" role="status"></p>
+  <section id="live-status" class="live-status" aria-label="Live weather" hidden>
+    <div class="container">
+      <p id="live-error" class="live-error"></p>
+      <div id="live-reports" hidden>
+        <h2 id="live-title" class="live-title"></h2>
+        <div id="live-metar" class="live-report">
+          <p id="live-metar-line" class="live-line"></p>
+          <p id="live-metar-note" class="live-note"></p>
+          <p id="live-metar-raw" class="live-raw"></p>
+          <button id="live-metar-show" class="live-show" type="button">Show the decoded METAR</button>
+        </div>
+        <div id="live-taf" class="live-report">
+          <p id="live-taf-line" class="live-line"></p>
+          <p id="live-taf-note" class="live-note"></p>
+          <p id="live-taf-raw" class="live-raw"></p>
+          <button id="live-taf-show" class="live-show" type="button">Show the decoded TAF</button>
+        </div>
+        <p class="live-source">Source: aviationweather.gov, checked <span id="live-fetched"></span>. Not an official briefing.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- ══════════════════════════════════════════
        METAR OUTPUT
@@ -255,12 +286,13 @@
     </div>
   </footer>
 
-  <script src="../js/metar-decoder.js?v=2026-12-28d"></script>
-  <script src="../js/taf-decoder.js?v=2026-12-28d"></script>
-  <script src="../js/taf-slider.js?v=2026-12-28d"></script>
-  <script src="../js/wind-math.js?v=2026-12-28d"></script>
-  <script src="../js/minimums-check.js?v=2026-12-28d"></script>
-  <script src="../js/taf-minimums.js?v=2026-12-28d"></script>
+  <script src="../js/metar-decoder.js?v=2026-12-28e"></script>
+  <script src="../js/taf-decoder.js?v=2026-12-28e"></script>
+  <script src="../js/taf-slider.js?v=2026-12-28e"></script>
+  <script src="../js/wind-math.js?v=2026-12-28e"></script>
+  <script src="../js/minimums-check.js?v=2026-12-28e"></script>
+  <script src="../js/taf-minimums.js?v=2026-12-28e"></script>
+  <script src="../js/live-weather.js?v=2026-12-28e"></script>
   <script>
     // Product tab switching (METAR ↔ TAF). aria-selected and the roving tabindex follow the active tab,
     // and the arrow keys, Home, and End move between tabs.
@@ -277,6 +309,7 @@
       document.getElementById('taf-section').hidden   = (product !== 'taf');
       document.getElementById('decoder-output').hidden = true;
       document.getElementById('taf-output').hidden     = true;
+      liveTabChanged();
       if (moveFocus) tab.focus();
     }
     productTabs.forEach((tab, i) => {
@@ -291,6 +324,6 @@
       });
     });
   </script>
-  <script src="../js/main.js?v=2026-12-28d"></script>
+  <script src="../js/main.js?v=2026-12-28e"></script>
 </body>
 </html>

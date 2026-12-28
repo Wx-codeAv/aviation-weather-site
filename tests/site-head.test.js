@@ -39,8 +39,11 @@ test('every page sets the content security policy before anything can load', () 
     const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/);
     assert.ok(policy, page);
     assert.ok(policy.index < html.search(/<script|<link|<style/), page);
-    for (const rule of ["default-src 'self'", "connect-src 'self'", "font-src 'self'", "object-src 'none'", "base-uri 'none'"]) assert.ok(policy[1].split('; ').includes(rule), `${page}: ${rule}`);
-    assert.doesNotMatch(policy[1], /https?:|\*/, page);
+    assert.match(policy[1], /(^|; )connect-src 'self'( |;|$)/, page);
+    for (const rule of ["default-src 'self'", "font-src 'self'", "object-src 'none'", "base-uri 'none'"]) assert.ok(policy[1].split('; ').includes(rule), `${page}: ${rule}`);
+    // The decoder may name one outside address, the lookup service. tests/live-weather.test.js checks which.
+    const rest = page === 'pages/decoder.html' ? policy[1].replace(/connect-src 'self' https:\/\/[a-z0-9.-]+(;|$)/, "connect-src 'self'$1") : policy[1];
+    assert.doesNotMatch(rest, /https?:|\*/, page);
   }
 });
 

@@ -1373,9 +1373,7 @@ function escHtml(s) {
 }
 
 // ── Init ─────────────────────────────────────────────────────
-// Note: airport-code live fetch was removed (see decoder.html comment) —
-// aviationweather.gov sends no CORS headers, so it can't succeed from a
-// static site at all, hosted or not. Revisit if a host-locked proxy is built.
+// Looking up an airport is in live-weather.js, which uses these same functions.
 
 function showError(msg) {
   const el = document.getElementById('decoder-error');

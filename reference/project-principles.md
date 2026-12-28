@@ -85,11 +85,21 @@ Decision scenarios are labeled "Educational example only" with explicit framing 
 - Commit often via VS Code Source Control GUI
 - Author is a coding beginner — handle implementation while explaining decisions in plain language
 
+## The one backend exception
+
+Approved by the project author on 2026-12-28: one small Cloudflare Worker that passes along the raw METAR and TAF for an airport, because aviationweather.gov doesn't let a browser on another site read it directly.
+
+- It returns only raw text, times, and an error code. All decoding, flight categories, and minimums checks stay in the browser.
+- It covers all airports, not only U.S. ones.
+- It stores nothing, logs nothing, and holds no secrets.
+- Pasting a report must always work without it.
+- Any other server-side feature needs its own approval.
+
 ## What to push back on
 
 Push back, don't just agree, if a request would:
 - Add a new dependency (Python package, JS library, framework)
-- Require a backend or server-side processing
+- Require a backend or server-side processing. There is one exception, below, and no others
 - Take more than ~2 sessions to build well
 - Add a Learn topic not currently on the prioritized roadmap
 - Pull the site away from its current static, no-build architecture
