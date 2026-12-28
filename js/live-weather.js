@@ -56,6 +56,9 @@ function liveAge(ms) {
   return plural(Math.floor(minutes / 60), 'hour') + (rest ? ` ${plural(rest, 'minute')}` : '');
 }
 
+// A report can carry a time a few minutes ahead. Say so, and never call it "ago".
+const liveAgo = (age) => (age < 0 ? `${liveAge(-age)} ahead of the current time` : `${liveAge(age)} ago`);
+
 // The server's time plus the time passed since the lookup started. performance.now() can stop while a
 // device sleeps, and the device's clock can be changed, so use whichever says more time has passed.
 // Both mistakes then make a report look older, never newer.
@@ -99,7 +102,7 @@ function checkLiveMetar(report, id, now) {
   }
   const age = now - at;
   if (age < -LIVE_FUTURE_MS) return stop('future', `This METAR's time, ${liveZ(at)}, is in the future.`, 'That is an error, so it isn\'t decoded.', raw);
-  const line = `METAR observed ${liveZ(at)}, ${liveAge(Math.max(0, age))} ago`;
+  const line = `METAR observed ${liveZ(at)}, ${liveAgo(age)}`;
   if (age > METAR_TOO_OLD_MS) return stop('tooold', line, 'Too old to use.', raw);
   if (age >= METAR_OLD_MS) return { state: 'old', tone: 'amber', line, note: 'Old report. A newer one should exist.', raw, decode: true };
   return { state: 'ok', tone: 'ok', line, note: '', raw, decode: true };
@@ -119,7 +122,7 @@ function checkLiveTaf(report, id, now) {
   }
   const age = now - report.issued;
   if (age < -LIVE_FUTURE_MS) return stop('future', `This TAF's issue time, ${liveZ(report.issued)}, is in the future.`, 'That is an error, so it isn\'t decoded.', raw);
-  const line = `TAF issued ${liveZ(report.issued)}, ${liveAge(Math.max(0, age))} ago. Valid ${liveZ(report.from)} to ${liveZ(report.to)}`;
+  const line = `TAF issued ${liveZ(report.issued)}, ${liveAgo(age)}. Valid ${liveZ(report.from)} to ${liveZ(report.to)}`;
   if (now >= report.to) return stop('expired', line, 'This TAF has expired.', raw);
   if (age > TAF_OLD_MS) return { state: 'old', tone: 'amber', line, note: 'Old forecast. A newer one may exist.', raw, decode: true };
   if (now < report.from) return { state: 'early', tone: 'ok', line, note: `Its valid period hasn't started yet. It starts at ${liveZ(report.from)}.`, raw, decode: true };
@@ -156,11 +159,15 @@ function liveClear() {
   liveCover(false);
 }
 
+// Brings the live result into view, so a warning is never left off screen on a phone.
+const liveScroll = () => liveEl('live-status').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
 function liveFail(text) {
   liveEl('live-status').hidden = false;
   liveEl('live-reports').hidden = true;
   liveEl('live-error').textContent = text;
   liveEl('live-say').textContent = text;
+  liveScroll();
 }
 const liveLoadFail = (code) => liveFail(`Couldn't load the weather. ${liveReason(code)} You can still paste a report.`);
 
@@ -189,7 +196,6 @@ function liveUpdate() {
       try {
         liveDraw(kind, result.raw, now);
         live.drawn = kind;
-        liveEl('live-status').scrollIntoView({ behavior: 'smooth', block: 'start' });   // the age comes first, then the decode
       } catch (e) {
         live.reply[kind] = { status: 'error', error: 'bad_reply' };
         result = check(live.reply[kind], live.id, now);
@@ -226,6 +232,7 @@ function liveTabChanged() {
   if (!live) return;
   live.drawn = null;
   liveUpdate();
+  liveScroll();
 }
 
 // Three letters are looked up in the airport file. Never add a K by guessing: it's wrong for Alaska and Hawaii.
@@ -253,6 +260,7 @@ async function liveLookup() {
   liveEl('live-status').hidden = false;
   liveEl('live-error').textContent = `Getting the latest weather for ${id}.`;
   liveEl('live-say').textContent = `Getting the latest weather for ${id}.`;
+  liveScroll();
 
   const abort = new AbortController();
   liveAbort = abort;
@@ -284,6 +292,7 @@ async function liveLookup() {
   liveEl('live-error').textContent = '';
   liveEl('live-reports').hidden = false;
   liveUpdate();
+  liveScroll();   // the age comes first, then the decode
 }
 
 // While the page is out of sight, everything live is covered. It is uncovered only after the ages are worked out again.

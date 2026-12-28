@@ -30,14 +30,14 @@ const ok = (body) => ({ ok: true, json: async () => body });
 const MINIMUMS = read('js/minimums-check.js').match(/MINIMUMS_KEY = '([^']+)'/)[1];
 
 function makePage({ address = ADDRESS, serverNow = NOON, deviceNow = serverNow, saved = null } = {}) {
-  const els = {}, listeners = {}, timers = [];
+  const els = {}, listeners = {}, timers = [], scrolled = [];
   const clock = { server: serverNow, wall: deviceNow, steady: 1000 };
   const on = (target) => (type, fn) => { (listeners[`${target}:${type}`] = listeners[`${target}:${type}`] || []).push(fn); };
   const make = (id) => {
     const classes = new Set();
     return {
       id, hidden: new RegExp(`id="${id}"[^>]*\\shidden`).test(PAGE), textContent: '', innerHTML: '', value: '', className: '', title: '', style: {}, dataset: {}, tabIndex: 0,
-      addEventListener: on(id), scrollIntoView() {}, setAttribute() {}, focus() {}, closest: () => make('closest'), querySelector: () => null, querySelectorAll: () => [],
+      addEventListener: on(id), scrollIntoView() { scrolled.push(id); }, setAttribute() {}, focus() { scrolled.push('focus'); }, closest: () => make('closest'), querySelector: () => null, querySelectorAll: () => [],
       classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c), toggle: (c, want) => (want ? classes.add(c) : classes.delete(c)), contains: (c) => classes.has(c) },
     };
   };
@@ -75,7 +75,7 @@ function makePage({ address = ADDRESS, serverNow = NOON, deviceNow = serverNow, 
   const settle = () => new Promise((done) => setImmediate(() => setImmediate(done)));
   const shows = (id) => !el(id).hidden && !el(id).classList.contains('live-covered');
   return {
-    el, fire, settle, clock, requests, context, document, listeners, timers, shows,
+    el, fire, settle, clock, scrolled, requests, context, document, listeners, timers, shows,
     pass(ms, { asleep = false } = {}) { clock.server += ms; clock.wall += ms; if (!asleep) clock.steady += ms; },
     tick() { for (const t of timers) if (!t.once) t.fn(); },
     async look(id, reply) {
@@ -286,7 +286,7 @@ test('a report time more than 10 minutes ahead is an error with no age, category
   assert.equal(page.category(), false);
   assert.equal(page.el('minimums-check').innerHTML, '');
   await page.look('KMCI', answer('KMCI', NOON, metar('KMCI', NOON + 9 * MIN)));
-  assert.match(page.line('metar'), /less than a minute ago$/);
+  assert.match(page.line('metar'), /9 minutes ahead of the current time$/);
 });
 
 test('times that disagree give no age and no decode', async () => {
@@ -510,4 +510,51 @@ test('text with tags in a report is shown as text', async () => {
   const page = makePage();
   await page.look('KMCI', answer('KMCI', NOON, metar('KMCI', NOON - 34 * MIN, '22014KT 10SM CLR 12/04 A2992 RMK <img src=x onerror=alert(1)>')));
   for (const id of ['decoded-raw', 'decoded-fields', 'minimums-check', 'cat-scale']) assert.doesNotMatch(page.el(id).innerHTML, /<img/i, id);
+});
+
+// ── In view ──
+
+test('every result is scrolled into view, most of all the ones with no decode', async () => {
+  const page = makePage();
+  const results = {
+    fresh: answer('KMCI', NOON),
+    'too old': answer('KMCI', NOON, metar('KMCI', NOON - 3 * HOUR)),
+    none: answer('KMCI', NOON, { status: 'none' }, { status: 'none' }),
+    failed: { id: 'KDEN' },
+  };
+  for (const [name, reply] of Object.entries(results)) {
+    await page.look('KMCI');
+    page.scrolled.length = 0;
+    page.requests.at(-1).resolve(ok(reply));
+    await page.settle();
+    assert.equal(page.scrolled.at(-1), 'live-status', name);
+  }
+  await page.look('KMCI', answer('KMCI', NOON, undefined, { ...taf('KMCI', NOON - HOUR, 'CNL') }));
+  page.scrolled.length = 0;
+  page.fire('tab-taf:click');
+  assert.equal(page.scrolled.at(-1), 'live-status', 'the tab of a canceled TAF');
+  page.scrolled.length = 0;
+  page.fire('live-metar-show:click');
+  assert.equal(page.scrolled.at(-1), 'live-status', 'focus moves first, or it would stop the scroll');
+  page.scrolled.length = 0;
+  await page.look('??');
+  assert.deepEqual(page.scrolled, ['live-status'], 'a bad ID');
+  page.scrolled.length = 0;
+  page.tick();
+  assert.deepEqual(page.scrolled, [], 'the page never scrolls by itself while someone reads');
+});
+
+test('the headings in the TAF minimums check follow the page order', () => {
+  assert.doesNotMatch(read('js/taf-minimums.js'), /<h[4-6]/);
+});
+
+test('a time up to 10 minutes ahead is decoded, and the page says it is ahead, never "ago"', async () => {
+  const page = makePage();
+  await page.look('KMCI', answer('KMCI', NOON, metar('KMCI', NOON + 9 * MIN), taf('KMCI', NOON + 5 * MIN)));
+  assert.match(page.line('metar'), /12:09Z, 9 minutes ahead of the current time$/);
+  assert.match(page.line('taf'), /12:05Z, 5 minutes ahead of the current time\. Valid/);
+  assert.equal(page.category(), true);
+  page.pass(10 * MIN);
+  page.tick();
+  assert.match(page.line('metar'), /, 1 minute ago$/);
 });

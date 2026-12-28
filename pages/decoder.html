@@ -309,8 +309,8 @@
       document.getElementById('taf-section').hidden   = (product !== 'taf');
       document.getElementById('decoder-output').hidden = true;
       document.getElementById('taf-output').hidden     = true;
-      liveTabChanged();
-      if (moveFocus) tab.focus();
+      if (moveFocus) tab.focus();   // before the line below, because focus stops its scroll
+      if (typeof liveTabChanged === 'function') liveTabChanged();   // the tabs work even if live-weather.js didn't load
     }
     productTabs.forEach((tab, i) => {
       tab.addEventListener('click', () => selectProductTab(tab, false));

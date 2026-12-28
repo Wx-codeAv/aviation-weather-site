@@ -1,8 +1,8 @@
 {
   "version": "2026-12-28e",
   "files": {
-    "css/main.css": "9105c44715336b549978c00276272e445a81561cc5e06e7e5727093b1b534f23",
-    "js/live-weather.js": "5fdf52088e19feb97a6d703fcb4dfa6857c1dd563b87e32913291809f12ae252",
+    "css/main.css": "4f3c3bdcc436f299d8abdc284ed3345d102198a7bd438d740604ebdfd652714a",
+    "js/live-weather.js": "0de845e54f025ec9a4e0dcf981680ed9f8972bea4dc2ca101ac4a5aa5293d6dc",
     "js/main.js": "4d5fc2595fbf3671ebd0bdf897cf0714f6062df65c67f368d361f9e5f790e53b",
     "js/metar-decoder.js": "039d7cebc67b350312ebd0d4fca55422c8166fcd909b457bb32899cfff210b98",
     "js/minimums-check.js": "228d2a8e6c14cdc990666df5e49829e0e5a086216d9240906fd072ec5361ce38",
@@ -10,7 +10,7 @@
     "js/poh-c172s.js": "615f64ca9dec58341cdd52148afafff911fa2e38b34bc1038cfde1c145725fb6",
     "js/poh-interp.js": "251d9ae50c732a65ecba2ec62d95bce46b3532e16ff3606bdbafac94e8c53855",
     "js/taf-decoder.js": "6a9e00b5f644230249d94ed53d7feda6077254264128350e0194ccdcefe72e37",
-    "js/taf-minimums.js": "f887b5b65e6eec55ccdd4db1ff4201ee19937c2124223b52839c418128acf669",
+    "js/taf-minimums.js": "809e0b51d3fb4a9402aa63e882c329f8005784f98ae21a5fae9c75ec73b35c13",
     "js/taf-slider.js": "201ceeb342d4fb9aa8ce5cd279c32d54161ee7c98da2403bca9346083d0ebc92",
     "js/wind-math.js": "2258d3cade998685ad344c8ba4eadf10096ad08bc23b440ab2591657c62b25ba",
     "assets/data/airports-us.json": "e07afa35f839a02146ad8d842ec288c4bd462b1db03d8f4b6dac7465945092b1"

@@ -2073,7 +2073,7 @@ html[data-theme="dark"] .tl-ov-unknown { color: var(--buff); }
 .live-lookup[hidden] { display: none; }
 .live-label { display: block; margin-bottom: 0.5rem; font-weight: 700; color: var(--buff); }
 .live-lookup .decoder-hint { margin: 0.8rem 0 0; max-width: 68ch; }
-.live-status { padding: 2rem 0 0; scroll-margin-top: 90px; }
+.live-status { padding: 2rem 0 1.5rem; scroll-margin-top: 90px; }
 .live-title { font-size: 1.8rem; margin-bottom: 0.8rem; }
 .live-error { margin: 0; color: var(--ink); }
 .live-error:empty { display: none; }

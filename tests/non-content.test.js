@@ -102,7 +102,8 @@ test('decoder tabs: aria-selected and tabindex follow the active tab, and arrow 
   tabs.forEach((t) => { t.classList.owner = t; });
   const panels = { 'metar-section': { hidden: false }, 'taf-section': { hidden: true }, 'decoder-output': { hidden: false }, 'taf-output': { hidden: false } };
   const document = { querySelectorAll: (sel) => (sel === '.product-tab' ? tabs : []), getElementById: (id) => panels[id] };
-  vm.runInNewContext(script, { document, String });
+  const page = vm.createContext({ document, String });   // without live-weather.js, as when it fails to load
+  vm.runInContext(script, page);
 
   tabs[1].listeners.click();
   assert.equal(tabs[1].attrs['aria-selected'], 'true');
@@ -120,6 +121,11 @@ test('decoder tabs: aria-selected and tabindex follow the active tab, and arrow 
   assert.equal(tabs[0].focused, true);
   tabs[0].listeners.keydown({ key: 'End', preventDefault() {} });
   assert.equal(tabs[1].attrs['aria-selected'], 'true');
+
+  let told = 0;
+  page.liveTabChanged = () => { told++; };
+  tabs[0].listeners.click();
+  assert.equal(told, 1, 'a live result hears about the tab change');
 });
 
 test('crosswind airport mode: every runway pair is reciprocal with matching L/C/R suffixes, so same-pair and different-pair choices are unambiguous', () => {

@@ -182,7 +182,7 @@ function keepTimes(escaped) {
 
 function buildTafMinimumsBlocks(result) {
   return result.blocks.map(b => `<section class="mins-source">
-      <h4 class="mins-source-title">${keepTimes(escHtml(b.label))}${b.range ? ` <span class="mins-source-range">${keepTimes(escHtml(b.range))}</span>` : ''}</h4>
+      <h3 class="mins-source-title">${keepTimes(escHtml(b.label))}${b.range ? ` <span class="mins-source-range">${keepTimes(escHtml(b.range))}</span>` : ''}</h3>
       ${b.lines.length
         ? `<ul class="mins-lines">${buildMinimumsLines(b.lines)}</ul>`
         : '<p class="mins-source-none">This group states no ceiling, visibility, or wind, so there is nothing new to check.</p>'}
