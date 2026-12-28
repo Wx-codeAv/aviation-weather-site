@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../css/main.css?v=2026-12-28c">
   <style>
     /* ─── Hero ─── */
     .nl-hero { padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--rule); }
@@ -930,9 +930,9 @@
           <div id="nl-wa-preview" style="margin-top:0.7rem;display:none;"></div>
 
           <details class="nl-poh-details" style="margin-top:0.4rem;">
-            <summary>FB tables: training and old bulletins only</summary>
+            <summary>FB tables: ended for the contiguous U.S., Alaska, and Hawaii</summary>
             <div class="nl-poh-details-body">
-              <p style="color:var(--rust);"><strong>There is no current FB table to paste.</strong> The NWS stopped issuing FB winds tables for the contiguous U.S., Alaska, and Hawaii on November 3, 2026 (NWS SCN 26-47). Any table you find for those areas is old. Do not use it for a flight.</p>
+              <p style="color:var(--rust);"><strong>There is no current FB table for the contiguous U.S., Alaska, or Hawaii.</strong> The NWS stopped issuing them on November 3, 2026 (NWS SCN 26-47). Any table you find for those areas is old. Do not use it for a flight.</p>
               <p>To practice with an old bulletin, paste one full table in the box above, including the <code>FT  3000  6000…</code> header line and the original spacing.</p>
             </div>
           </details>
@@ -1359,9 +1359,9 @@
     </div>
   </div>
 
-<script src="../js/poh-c172s.js?v=2026-12-28b"></script>
-<script src="../js/poh-interp.js?v=2026-12-28b"></script>
-<script src="../js/navlog-math.js?v=2026-12-28b"></script>
+<script src="../js/poh-c172s.js?v=2026-12-28c"></script>
+<script src="../js/poh-interp.js?v=2026-12-28c"></script>
+<script src="../js/navlog-math.js?v=2026-12-28c"></script>
 <script>
 /* ══════════════════════════════════════════════════════
    NAV LOG CALCULATOR — CrosswindWx
@@ -2614,7 +2614,7 @@ function waInit() {
   if (pasteBtn) pasteBtn.addEventListener('click', waParsePaste);
 }
 
-const OLD_FB_NOTE = '<strong>⚠ This is an old FB table. Do not use it for a flight.</strong> The NWS stopped issuing them for the contiguous U.S., Alaska, and Hawaii on November 3, 2026.';
+const OLD_FB_NOTE = '<strong>⚠ Check where this FB table is from.</strong> If it is for the contiguous U.S., Alaska, or Hawaii, it is an old FB table. Do not use it for a flight: the NWS stopped issuing them for those areas on November 3, 2026. If it is for anywhere else, check that its valid time covers your flight.';
 
 function waParsePaste() {
   const ta       = document.getElementById('nl-wa-paste-text');
@@ -2677,7 +2677,7 @@ function _waParsePasteInner(ta, pStatus, applyBtn, callout, preview) {
     refuse('Unrecognized format', `<strong>Could not detect the winds format.</strong>` + small(
       `Two formats are supported:<br>` +
       `• <strong>ForeFlight</strong>: the winds aloft table for your route, with values like <code>268° 17kts</code><br>` +
-      `• <strong>FB text</strong> (training and old bulletins only): a full table with a line starting with <code>FT  3000  6000…</code><br>${start}`));
+      `• <strong>FB text</strong> (ended for the contiguous U.S., Alaska, and Hawaii): a full table with a line starting with <code>FT  3000  6000…</code><br>${start}`));
     return;
   }
 
@@ -2860,6 +2860,6 @@ function waApply() {
   }
 }
 </script>
-  <script src="../js/main.js?v=2026-12-28b"></script>
+  <script src="../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>

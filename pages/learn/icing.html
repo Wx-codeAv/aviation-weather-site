@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -976,15 +976,16 @@
             Several weather products specifically address icing. Knowing what each one tells you — and where it comes from — is a checkride topic and an operational necessity for any instrument pilot.
           </p>
 
-          <h3>AIRMET Zulu (FAA-H-8083-28 §26.3.1.3)</h3>
+          <h3>G-AIRMET Zulu (AIM 7-1-6; FAA-H-8083-28 §26.3.1)</h3>
           <p>
-            AIRMET Zulu is issued when moderate icing is expected and a freezing-level forecast is always included regardless of icing activity. Key parameters:
+            G-AIRMET Zulu shows areas of moderate icing over the contiguous U.S. Freezing levels are included whether or not icing is forecast. Alaska and Hawaii still get a text AIRMET Zulu. Key parameters:
           </p>
           <ul>
-            <li>Issued every 6 hours, valid 6 hours, with updates as needed</li>
+            <li>Issued every 6 hours, at about 0245, 0845, 1445, and 2045 UTC, with updates as needed. Each issuance has snapshots 3 hours apart, out to 12 hours</li>
+            <li>If icing shows on one snapshot, assume it is there from the snapshot before it to the snapshot after it (AIM 7-1-6)</li>
             <li>Moderate icing: rate of accumulation that would be hazardous if prolonged</li>
             <li>Always contains the freezing level: altitude(s) at which temperature is 0°C</li>
-            <li>No AIRMET Zulu does not mean no icing — it means no <em>moderate</em> icing. Trace and light icing are always possible in clouds in freezing temperatures without an advisory</li>
+            <li>No G-AIRMET Zulu does not mean no icing. It means no moderate icing was <em>forecast</em>. Trace and light icing are always possible in clouds in freezing temperatures without an advisory</li>
           </ul>
 
           <h3>PIREPs (UA / UUA)</h3>
@@ -1004,19 +1005,30 @@
 
           <h3>Freezing levels and the Graphical Forecast for Aviation (GFA)</h3>
           <ul>
-            <li>AIRMET Zulu text (always includes the 0°C isotherm altitude)</li>
+            <li>G-AIRMET Zulu, which includes freezing levels</li>
             <li>Constant Pressure Charts (winds/temps aloft) — find the 0°C temperature altitude</li>
             <li>GFA: graphical freezing level and icing layer forecasts</li>
             <li>Icing Severity and SLD products on aviationweather.gov — overlay icing probability, severity, and SLD by altitude and time</li>
           </ul>
 
           <p class="callout">
-            <strong>Multiple freezing levels:</strong> In warm front environments, a layer of 0°C to +4°C warm air can exist above a colder surface layer. This creates freezing rain aloft — rain that forms above the warm layer, passes through it as liquid, and becomes supercooled below. Clear ice accumulates rapidly from large supercooled rain drops. In the clouds just below a warm front, expect this condition when the sounding shows a warm layer above the surface cold layer. (FAA-H-8083-28 §20.3.7)
+            <strong>Multiple freezing levels:</strong> Near a warm front, a layer of air above 0°C can sit on top of a subfreezing surface layer, with subfreezing air again above it. Going up, the temperature is negative, positive, negative. Precipitation usually starts as ice above, melts in the warm layer, and becomes supercooled in the cold layer below (<a href="https://www.weather.gov/lmk/winter-precip" target="_blank" rel="noopener">NWS Louisville</a>). <strong>The hazard is in that cold layer below the warm layer.</strong> Clear ice builds fast there from large supercooled drops, and "a pilot may be unable to escape it by descending to a lower altitude" (FAA-H-8083-28 §20.3.7).
           </p>
 
           <h3>Known Icing and legal implications</h3>
           <p>
-            14 CFR 91.527 applies to large airplanes, turbojet-powered multiengine airplanes, and fractional ownership program aircraft (14 CFR 91.501). It does not bind a Cessna 172. For aircraft not covered by that subpart there are no specific icing regulations, but 14 CFR 91.9(a) requires you to comply with the operating limitations in your POH and placards (AC 91-74B ¶5-2). Where your POH prohibits flight into <em>known icing conditions</em> (conditions where you have received a forecast or PIREP indicating icing), that is a legal prohibition. Check your POH's limitations. An AIRMET Zulu covering your route makes those conditions "known." The aircraft being certificated for "IFR" and the aircraft being certificated for "flight into known icing" are two entirely different things.
+            14 CFR 91.527 applies to large airplanes, turbojet-powered multiengine airplanes, and fractional ownership program aircraft (14 CFR 91.501). It does not bind a Cessna 172. For aircraft not covered by that subpart there are no specific icing regulations, but 14 CFR 91.9(a) requires you to comply with the operating limitations in your POH and placards (AC 91-74B ¶5-2). Where your POH prohibits flight into <em>known icing conditions</em>, that is a legal prohibition. Check your POH's limitations.
+          </p>
+          <p>
+            The FAA's legal interpretation says known icing conditions "involve instead circumstances where a reasonable pilot would expect a substantial likelihood of ice formation on the aircraft based upon all information available to that pilot." It adds: "Any assessment of known icing conditions is necessarily fact-specific" (<a href="https://www.faa.gov/media/14431" target="_blank" rel="noopener">FAA Chief Counsel, January 16, 2009</a>). So a G-AIRMET Zulu alone does not settle the legal question. It is one part of the information you are judged on, along with clouds, temperatures, and PIREPs. The letter also says the NTSB has found known icing conditions "when a pilot knows or reasonably should know about weather reports in which icing conditions are reported or forecast."
+          </p>
+          <p>
+            The AIM's definition is narrower: "Atmospheric conditions in which the formation of ice is observed or detected in flight" (AIM 7-1-20). The 2009 letter calls that wording "not sufficiently broad" and says the FAA would revise it, but the AIM still uses it. Don't rely on the narrow version.
+          </p>
+          <p>
+            <strong>What to do:</strong> if your airplane isn't approved for icing, stay out of cloud and precipitation inside a G-AIRMET Zulu at your altitude. That is the safe choice whatever a lawyer would call the conditions.
+          </p>
+          <p> The aircraft being certificated for "IFR" and the aircraft being certificated for "flight into known icing" are two entirely different things.
           </p>
         </section>
 
@@ -1025,10 +1037,10 @@
           <h2>Red flags</h2>
           <div class="card-grid card-grid-3" style="margin: 1.5rem 0 2rem;">
             <article class="hazard-card hazard-zulu">
-              <h3>AIRMET Zulu on your route</h3>
+              <h3>G-AIRMET Zulu on your route</h3>
               <ul class="hazard-list">
-                <li>AIRMET Zulu means moderate icing is forecast for aircraft without approved de-icing equipment</li>
-                <li>An active Zulu makes conditions "known icing"; a non-FIKI aircraft should not enter them (14 CFR 91.9(a), where your POH prohibits it)</li>
+                <li>G-AIRMET Zulu means moderate icing is forecast</li>
+                <li>A non-FIKI aircraft should stay out of cloud and precipitation in that area. A Zulu alone does not legally make it "known icing," but with cloud and freezing temperatures at your altitude, a reasonable pilot would expect ice, and 14 CFR 91.9(a) applies where your POH prohibits it</li>
                 <li>Zulu always includes the freezing level — that altitude is where icing begins, not where it's worst</li>
               </ul>
             </article>
@@ -1044,15 +1056,15 @@
               <h3>PIREPs reporting MOD ICG at your altitude</h3>
               <ul class="hazard-list">
                 <li>Moderate icing PIREPs (MOD ICG) within the last 1–2 hours are more reliable than any forecast</li>
-                <li>A PIREP cluster reporting icing along your route confirms what the AIRMET forecast predicted</li>
+                <li>A PIREP cluster reporting icing along your route confirms what the G-AIRMET predicted</li>
                 <li>Absence of icing PIREPs does not mean no icing — traffic may simply be sparse</li>
               </ul>
             </article>
             <article class="hazard-card hazard-tango">
               <h3>Warm layer aloft in the forecast temperatures</h3>
               <ul class="hazard-list">
-                <li>A positive-negative-positive temperature profile with altitude (warm over cold) means freezing rain potential</li>
-                <li>Rain forming above the warm layer falls through it as liquid, then enters the cold surface layer and becomes supercooled — the most dangerous icing scenario in aviation</li>
+                <li>Negative, positive, negative going up from the surface means freezing rain is possible</li>
+                <li>Precipitation usually starts as ice above, melts in the warm layer, and becomes supercooled in the cold layer below it. That cold layer is the most dangerous icing scenario in aviation</li>
                 <li>Maximum risk in the 1,000–5,000 ft layer just ahead of a surface warm front (AC 91-74B §3)</li>
               </ul>
             </article>
@@ -1114,12 +1126,12 @@
 
           <details class="qa">
             <summary>Q: What does "known icing conditions" mean legally?</summary>
-            <p>Known icing conditions exist when a pilot has received a forecast, PIREP, or other reliable indication that icing is present or expected in the airspace to be flown. An AIRMET Zulu covering your route makes those conditions "known." Flying a non-FIKI aircraft into known icing is prohibited where your POH lists it as a limitation, so check your POH's limitations. "IFR certificated" and "certificated for known icing" are not the same thing. (14 CFR 91.9(a); AC 91-74B ¶5-2)</p>
+            <p>The regulations don't define it. The FAA's 2009 legal interpretation says it means "circumstances where a reasonable pilot would expect a substantial likelihood of ice formation on the aircraft based upon all information available to that pilot," and that each case is "necessarily fact-specific" (<a href="https://www.faa.gov/media/14431" target="_blank" rel="noopener">FAA Chief Counsel, January 16, 2009</a>). A G-AIRMET Zulu alone does not decide it, but it counts as part of what you knew, with clouds, temperatures, and PIREPs. Forecasts matter: the letter says the NTSB has found known icing conditions where icing was "reported or forecast." Flying a non-FIKI aircraft into known icing is prohibited where your POH lists it as a limitation, so check your POH's limitations. "IFR certificated" and "certificated for known icing" are not the same thing. (14 CFR 91.9(a); AC 91-74B ¶5-2)</p>
           </details>
 
           <details class="qa">
-            <summary>Q: What is the AIRMET product that covers icing? What else does it always include?</summary>
-            <p>AIRMET Zulu. It covers moderate icing for aircraft that lack approved de-icing or anti-icing equipment. It always includes the freezing level — the altitude at which temperature is 0°C — regardless of whether icing is currently active. It is issued every 6 hours and valid for 6 hours. (FAA-H-8083-28 §26.3.1.3)</p>
+            <summary>Q: Which G-AIRMET covers icing? What else does it include?</summary>
+            <p>G-AIRMET Zulu. It covers moderate icing. It also gives freezing levels, the altitudes where the temperature is 0°C, whether or not icing is forecast. It is issued every 6 hours, with snapshots 3 hours apart out to 12 hours. Alaska and Hawaii get a text AIRMET Zulu instead. (AIM 7-1-6; FAA-H-8083-28 §26.3.1.1)</p>
           </details>
 
           <details class="qa">
@@ -1135,13 +1147,13 @@
             <strong>Educational example only.</strong> This scenario is designed to teach the questions a pilot should ask — not to make a decision for any actual flight. Always consult official FAA/NWS sources.
           </p>
           <p>
-            You're an instrument-rated private pilot flying a non-FIKI Cessna 172 on an IFR flight plan. Your route takes you through a cloud layer between 4,000 and 9,000 ft MSL. Current OAT at 6,000 ft (from the GFA) is −3°C. The GFA shows light to moderate icing in the layer. AIRMET Zulu is active for your route with the freezing level at 3,500 ft MSL. A PIREP filed 45 minutes ago by a Cessna at 7,000 ft reports light icing, rapidly becoming moderate.
+            You're an instrument-rated private pilot flying a non-FIKI Cessna 172 on an IFR flight plan. Your route takes you through a cloud layer between 4,000 and 9,000 ft MSL. Current OAT at 6,000 ft (from the GFA) is −3°C. The GFA shows light to moderate icing in the layer. A G-AIRMET Zulu is active for your route with the freezing level at 3,500 ft MSL. A PIREP filed 45 minutes ago by a Cessna at 7,000 ft reports light icing, rapidly becoming moderate.
           </p>
           <p>You're 20 nm into the layer, on top is at 9,500 ft (above your aircraft's service ceiling for the weight), and you're in IMC with visible ice beginning to accumulate on the leading edge.</p>
 
           <details class="qa">
             <summary>Option A: Continue — light icing is manageable and on top is only 3,500 ft above you.</summary>
-            <p><strong>High risk.</strong> The AIRMET Zulu has already made conditions "known icing" — you're legally in an icing environment in a non-FIKI aircraft. The recent PIREP shows conditions worsening to moderate. "On top is only 3,500 ft above" assumes your aircraft can climb 3,500 ft through a moderate icing layer — in a Cessna 172 with ice already accumulating, that climb performance is degrading in real time. Continuing is a compounding error chain. (14 CFR 91.9(a); AC 91-74B ¶5-2)</p>
+            <p><strong>High risk.</strong> Ice is forming on your airplane, so this is no longer a question about a forecast. You are in icing conditions in a non-FIKI aircraft, and you had a G-AIRMET Zulu and a PIREP telling you to expect it. The recent PIREP shows conditions worsening to moderate. "On top is only 3,500 ft above" assumes your aircraft can climb 3,500 ft through a moderate icing layer — in a Cessna 172 with ice already accumulating, that climb performance is degrading in real time. Continuing is a compounding error chain. (14 CFR 91.9(a); AC 91-74B ¶5-2)</p>
           </details>
           <details class="qa">
             <summary>Option B: Declare an emergency and request an immediate descent to below the freezing level.</summary>
@@ -1152,8 +1164,8 @@
             <p><strong>A reasonable escape option.</strong> You know conditions 20 nm behind you were survivable — you flew through them. A 180° reversal exits the icing layer through an already-traversed path. This is particularly valid if the ice accumulation is still light and you have performance remaining. Coordinate the turn with ATC (you're on an IFR flight plan in IMC) and declare your intentions immediately. (AIM 6-3-1)</p>
           </details>
           <details class="qa">
-            <summary>Option D: The right decision was on the ground — cancel before departure when AIRMET Zulu was active.</summary>
-            <p><strong>Correct — and the lesson of the scenario.</strong> An AIRMET Zulu for your route, a recent PIREP showing moderate icing, and a non-FIKI aircraft is a preflight no-go. The legal threshold (known icing conditions) was crossed before you filed. Options B and C are now reactive damage control. The icing decision — for a non-FIKI aircraft — must be made before engine start, not at 6,000 ft in IMC. (AC 91-74B ¶5-2; 14 CFR 91.9(a))</p>
+            <summary>Option D: The right decision was on the ground — cancel before departure, when the G-AIRMET Zulu was active.</summary>
+            <p><strong>Correct — and the lesson of the scenario.</strong> A G-AIRMET Zulu for your route, a recent PIREP of icing becoming moderate, cloud at your altitude, −3°C, and a non-FIKI aircraft is a preflight no-go. Taken together, that information would lead a reasonable pilot to expect ice, which is how the FAA describes known icing conditions (<a href="https://www.faa.gov/media/14431" target="_blank" rel="noopener">FAA Chief Counsel, January 16, 2009</a>). Options B and C are now reactive damage control. The icing decision — for a non-FIKI aircraft — must be made before engine start, not at 6,000 ft in IMC. (AC 91-74B ¶5-2; 14 CFR 91.9(a))</p>
           </details>
         </section>
 
@@ -1167,8 +1179,8 @@
               <li><strong>Runback ice builds where no boot reaches.</strong> A cycling de-ice boot does not mean the aircraft is ice-free. Clear ice melt water flows aft and refreezes behind the protected zone, creating ridge ice that is aerodynamically more destructive than leading-edge ice — and invisible from the cockpit.</li>
               <li><strong>The tailplane ices faster than the wing</strong> because it is ordinarily thinner and a more efficient collector of ice (AC 91-74B ¶3-7b). It operates as a tail-down force surface — its stall pitches the nose DOWN. Recovery depends on the aircraft, so follow your AFM or POH (AC 91-74B ¶5-10a(2)).</li>
               <li><strong>Follow your AFM or POH on flaps in icing.</strong> Flap extension increases the nose-down pitching moment and demands more tail-down force from the tail, and with ice on the tailplane it "may stall after deployment of flaps" (AC 91-74B ¶3-7a). If the nose pitches down or anything unexpected happens after a flap change, do not assume retracting flaps is right: for some aircraft it could lead to a stall, so follow manufacturer guidance (AC 91-74B ¶5-10a(2)).</li>
-              <li><strong>AIRMET Zulu = moderate icing + always includes freezing level.</strong> No Zulu does not mean no icing — it means no moderate icing. Trace and light icing are always possible without an advisory. PIREPs are your best real-time icing data.</li>
-              <li><strong>"IFR certificated" ≠ "FIKI."</strong> Receiving an AIRMET Zulu covering your route creates known icing conditions. A non-FIKI aircraft may not legally enter known icing. Plan an alternate before departure; don't make the go/no-go call from inside the cloud.</li>
+              <li><strong>G-AIRMET Zulu = moderate icing, plus freezing levels.</strong> No Zulu does not mean no icing. It means no moderate icing was forecast. Trace and light icing are always possible without an advisory. PIREPs are your best real-time icing data.</li>
+              <li><strong>"IFR certificated" ≠ "FIKI."</strong> Where your POH prohibits known icing, 14 CFR 91.9(a) makes that the law. A G-AIRMET Zulu alone doesn't decide the legal question, but it is a strong warning, and a non-FIKI aircraft should stay out of cloud and precipitation inside it. Plan an alternate before departure; don't make the go/no-go call from inside the cloud.</li>
             </ul>
           </div>
         </section>
@@ -1193,6 +1205,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=2026-12-28b"></script>
+  <script src="../../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>

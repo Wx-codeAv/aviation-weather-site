@@ -1,10 +1,10 @@
 {
-  "version": "2026-12-28b",
+  "version": "2026-12-28c",
   "files": {
     "css/main.css": "79ad423ab5806da055c68d39ea9aacaea90210ef32b3cc0231ad1b387c254e60",
     "js/main.js": "4d5fc2595fbf3671ebd0bdf897cf0714f6062df65c67f368d361f9e5f790e53b",
     "js/metar-decoder.js": "438edf67a3f40c5747c6aeeda8dbd89cd23a93d8f7a4192d39980f991913686a",
-    "js/minimums-check.js": "9ad87f5afbec440a51429b5baa5227aad13cc39602dc367ece648a3023b5f0bb",
+    "js/minimums-check.js": "a830b5fe8d422bdb1e550c52ad95801175a5c66d505b1c9325a8b9aa8e511a8f",
     "js/navlog-math.js": "1e191cfd600081eba68f5274ba77c9c2b1d8f979ec4638d9da081a238d078e28",
     "js/poh-c172s.js": "615f64ca9dec58341cdd52148afafff911fa2e38b34bc1038cfde1c145725fb6",
     "js/poh-interp.js": "251d9ae50c732a65ecba2ec62d95bce46b3532e16ff3606bdbafac94e8c53855",

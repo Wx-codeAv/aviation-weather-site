@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -241,7 +241,7 @@
           </div>
 
           <p class="callout">
-            <strong>AIRMET Tango (FAA-H-8083-28 §26.3.1.3):</strong> Moderate turbulence, sustained surface winds of 30 kt or more, and non-convective low-level wind shear (LLWS) below 2,000 ft AGL. Issued every 6 hours, valid 6 hours. Turbulence not covered by Tango would be in a SIGMET (severe or extreme turbulence). Mountain obscuration is AIRMET Sierra; icing is AIRMET Zulu. Know which AIRMET covers which hazard — examiners test this directly.
+            <strong>G-AIRMET Tango (FAA-H-8083-28 §26.3.1.1):</strong> Moderate turbulence, sustained surface winds greater than 30 kt, and non-convective low-level wind shear (LLWS) below 2,000 ft AGL. Issued every 6 hours, with snapshots 3 hours apart out to 12 hours. Turbulence not covered by Tango would be in a SIGMET (severe or extreme turbulence). Mountain obscuration is G-AIRMET Sierra; icing is G-AIRMET Zulu. Know which name covers which hazard — examiners test this directly.
           </p>
         </section>
 
@@ -539,14 +539,14 @@
                   <td>LGT</td>
                   <td>Slight, erratic changes in altitude and/or attitude; occasional minor bumpiness</td>
                   <td>Slight strain against seat belts; walking is possible with difficulty</td>
-                  <td>AIRMET Tango</td>
+                  <td>None. Tango starts at moderate</td>
                 </tr>
                 <tr>
                   <td><strong>Moderate</strong></td>
                   <td>MOD</td>
                   <td>Similar to light but greater intensity; changes in altitude and/or attitude occur, but the aircraft remains in positive control at all times</td>
                   <td>Definite strain against seat belts; walking is difficult; unsecured objects are dislodged</td>
-                  <td>AIRMET Tango</td>
+                  <td>G-AIRMET Tango</td>
                 </tr>
                 <tr>
                   <td><strong>Severe</strong></td>
@@ -602,10 +602,10 @@
           <h2>Products that show it</h2>
           <div class="card-grid" style="grid-template-columns: 1fr 1fr; margin: 1.5rem 0 2rem;">
             <article class="hazard-card">
-              <h3>AIRMETs &amp; SIGMETs</h3>
+              <h3>G-AIRMETs &amp; SIGMETs</h3>
               <p class="hazard-mnemonic">The official turbulence advisory system.</p>
               <ul class="hazard-list">
-                <li><strong>AIRMET Tango</strong> — moderate turbulence, sustained surface winds ≥30 kt, non-convective LLWS; valid 6 hours</li>
+                <li><strong>G-AIRMET Tango</strong> — moderate turbulence, sustained surface winds greater than 30 kt, non-convective LLWS; issued every 6 hours, with snapshots 3 hours apart</li>
                 <li><strong>SIGMET</strong> — severe or extreme turbulence; valid up to 4 hours; a SIGMET on your route is a serious go/no-go factor</li>
                 <li>No Tango does not mean no turbulence — it means no <em>moderate</em> turbulence has been forecast; light turbulence exists without any advisory</li>
               </ul>
@@ -661,7 +661,7 @@
               </ul>
             </article>
             <article class="hazard-card hazard-tango">
-              <h3>AIRMET Tango active on your route</h3>
+              <h3>G-AIRMET Tango active on your route</h3>
               <ul class="hazard-list">
                 <li>Moderate turbulence forecast — plan for altitude options (is there an altitude that's reported smoother?)</li>
                 <li>Cross-check against PIREPs and GTG to understand where the turbulence is worst within the advisory area</li>
@@ -713,8 +713,8 @@
           </details>
 
           <details class="qa">
-            <summary>Q: Which AIRMET covers turbulence? What is the SIGMET threshold?</summary>
-            <p>AIRMET Tango covers moderate turbulence, sustained surface winds ≥ 30 kt, and non-convective LLWS below 2,000 ft AGL. Issued every 6 hours; valid 6 hours. Severe or extreme turbulence requires a SIGMET (not an AIRMET), which is issued as needed and valid for up to 4 hours. Convective turbulence associated with thunderstorms is covered by a Convective SIGMET, not AIRMET Tango. (FAA-H-8083-28 §26.3.1.3)</p>
+            <summary>Q: Which G-AIRMET covers turbulence? What is the SIGMET threshold?</summary>
+            <p>G-AIRMET Tango covers moderate turbulence, sustained surface winds greater than 30 kt, and non-convective LLWS below 2,000 ft AGL. It is issued every 6 hours, with snapshots 3 hours apart out to 12 hours. Severe or extreme turbulence requires a SIGMET (not an AIRMET), which is issued as needed and valid for up to 4 hours. Convective turbulence associated with thunderstorms is covered by a Convective SIGMET, not G-AIRMET Tango. (FAA-H-8083-28 §26.3.1.1)</p>
           </details>
 
           <details class="qa">
@@ -744,7 +744,7 @@
 
           <details class="qa">
             <summary>Q: What is low-level wind shear (LLWS) and what causes it?</summary>
-            <p>LLWS is any significant wind shear (change in wind speed and/or direction over a short distance) occurring below 2,000 ft AGL — where there is insufficient altitude to recover from an upset. Primary causes: frontal boundaries (the most intense LLWS), nocturnal temperature inversions with the low-level jet, microburst outflows from thunderstorms or convective cells, and thunderstorm gust fronts. A microburst is less than 1 mile across as it descends, spreading to about 2.5 miles at the surface, with outflow winds up to 45 kt — up to a 90-knot headwind-to-tailwind change that can cause loss of control on approach or departure. AIRMET Tango covers non-convective LLWS; microburst warnings come from LLWAS and TDWR. (FAA-H-8083-28 §19.2.4.1; AIM 7-1-24)</p>
+            <p>LLWS is any significant wind shear (change in wind speed and/or direction over a short distance) occurring below 2,000 ft AGL — where there is insufficient altitude to recover from an upset. Primary causes: frontal boundaries (the most intense LLWS), nocturnal temperature inversions with the low-level jet, microburst outflows from thunderstorms or convective cells, and thunderstorm gust fronts. A microburst is less than 1 mile across as it descends, spreading to about 2.5 miles at the surface, with outflow winds up to 45 kt — up to a 90-knot headwind-to-tailwind change that can cause loss of control on approach or departure. G-AIRMET Tango covers non-convective LLWS; microburst warnings come from LLWAS and TDWR. (FAA-H-8083-28 §19.2.4.1; AIM 7-1-24)</p>
           </details>
         </section>
 
@@ -755,20 +755,20 @@
             <strong>Educational example only.</strong> This scenario is designed to teach the questions a pilot should ask — not to make a decision for any actual flight. Always consult official FAA/NWS sources.
           </p>
           <p>
-            You're instrument-rated, flying a Cessna 182 IFR at 8,000 ft MSL on a cross-country through the Rocky Mountain foothills. AIRMET Tango is active for moderate turbulence below 12,000 ft in your area. A PIREP from 45 minutes ago — a Piper Archer at 8,000 ft — reported moderate turbulence 30 nm west of your position. You've been in light chop for 20 minutes. ATC advises a company King Air at 12,000 ft reported smooth at their altitude.
+            You're instrument-rated, flying a Cessna 182 IFR at 8,000 ft MSL on a cross-country through the Rocky Mountain foothills. G-AIRMET Tango is active for moderate turbulence below 12,000 ft in your area. A PIREP from 45 minutes ago — a Piper Archer at 8,000 ft — reported moderate turbulence 30 nm west of your position. You've been in light chop for 20 minutes. ATC advises a company King Air at 12,000 ft reported smooth at their altitude.
           </p>
 
           <details class="qa">
             <summary>Option A: Continue at 8,000 ft — it's only light chop and you're nearly through the area.</summary>
-            <p><strong>Acceptable but not optimal.</strong> Light chop is manageable, but the context matters: active AIRMET Tango, a recent moderate PIREP 30 nm west (which is behind you and conditions are improving, or the cell is moving toward you — unclear), and mountain wave terrain. "Nearly through" is not a verified distance — mountain wave turbulence can extend well downwind of ridges. Seat belts on, passengers briefed, airspeed at or below Va are the minimum required actions in this environment. (FAA-H-8083-25 §12-21)</p>
+            <p><strong>Acceptable but not optimal.</strong> Light chop is manageable, but the context matters: active G-AIRMET Tango, a recent moderate PIREP 30 nm west (which is behind you and conditions are improving, or the cell is moving toward you — unclear), and mountain wave terrain. "Nearly through" is not a verified distance — mountain wave turbulence can extend well downwind of ridges. Seat belts on, passengers briefed, airspeed at or below Va are the minimum required actions in this environment. (FAA-H-8083-25 §12-21)</p>
           </details>
           <details class="qa">
             <summary>Option B: Request a climb to 12,000 ft based on the King Air's smooth ride report.</summary>
-            <p><strong>Good option — worth requesting.</strong> The King Air reported smooth at 12,000 ft, 4,000 ft above the AIRMET Tango layer. A climb request from ATC is straightforward when you're on an IFR flight plan and there's no traffic conflict. The caveat: the King Air is a different aircraft type (may be less sensitive to turbulence) and the PIREP was their altitude, not necessarily yours at 12,000 ft. But "pilot reports smooth 4,000 ft above my current altitude in a turbulence environment" is a meaningful data point worth acting on. (AIM 7-1-21)</p>
+            <p><strong>Good option — worth requesting.</strong> The King Air reported smooth at 12,000 ft, 4,000 ft above you and at the top of the G-AIRMET Tango layer. A climb request from ATC is straightforward when you're on an IFR flight plan and there's no traffic conflict. The caveat: the King Air is a different aircraft type (may be less sensitive to turbulence) and the PIREP was their altitude, not necessarily yours at 12,000 ft. But "pilot reports smooth 4,000 ft above my current altitude in a turbulence environment" is a meaningful data point worth acting on. (AIM 7-1-21)</p>
           </details>
           <details class="qa">
             <summary>Option C: Slow to maneuvering speed (Va) and brief the passengers regardless of current conditions.</summary>
-            <p><strong>This should already be done.</strong> In any turbulence environment with an active AIRMET Tango, Va should have been set before entering the advisory area. Passenger briefing ("keep your seat belts fastened, we may encounter rough air") is a preflight or early-flight action — not reactive. These are not options to choose between; they are baseline actions that should have been taken at the first indication of a turbulence environment. (FAA-H-8083-3 §1)</p>
+            <p><strong>This should already be done.</strong> In any turbulence environment with an active G-AIRMET Tango, Va should have been set before entering the advisory area. Passenger briefing ("keep your seat belts fastened, we may encounter rough air") is a preflight or early-flight action — not reactive. These are not options to choose between; they are baseline actions that should have been taken at the first indication of a turbulence environment. (FAA-H-8083-3 §1)</p>
           </details>
           <details class="qa">
             <summary>Option D: Divert to an airport below the terrain that generated the wave and wait for conditions to improve.</summary>
@@ -787,7 +787,7 @@
               <li><strong>CAT has no visual cue and no radar return.</strong> Most severe near jet stream boundaries and tropopause folds at FL250–450. Keep seat belts fastened in cruise. Use GTG forecasts, PIREPs, and constant pressure chart isotach gradients as the best available planning tools.</li>
               <li><strong>Wake vortices are strongest behind heavy, slow, clean aircraft.</strong> They sink several hundred fpm and drift downwind. On approach: stay above the lead aircraft's glide path and land beyond the touchdown point. On departure: rotate before the lead's rotation point and turn upwind. After a larger aircraft's low approach, missed approach, or touch-and-go, wait at least 2 minutes (AIM 7-4-6). ATC's takeoff intervals are 2 minutes behind a heavy and 3 minutes behind a super (AIM 7-4-9).</li>
               <li><strong>The rotor zone is the most dangerous part of a mountain wave.</strong> It sits below the first lenticular cloud and just to the lee of the ridge. Lenticular clouds are a warning; no lenticular clouds in dry air is not a clearance. Reduce to Va before entering wave turbulence; fly attitude, not altitude, in severe conditions.</li>
-              <li><strong>AIRMET Tango = moderate turbulence. SIGMET = severe or extreme.</strong> No Tango does not mean no turbulence — it means no <em>moderate</em> turbulence. Light turbulence exists wherever there is convection, wind shear, or surface heating, without an advisory. PIREPs are the most operationally current turbulence data available.</li>
+              <li><strong>G-AIRMET Tango = moderate turbulence. SIGMET = severe or extreme.</strong> No Tango does not mean no turbulence. It means no moderate turbulence was <em>forecast</em>. Light turbulence exists wherever there is convection, wind shear, or surface heating, without an advisory. PIREPs are the most operationally current turbulence data available.</li>
             </ul>
           </div>
         </section>
@@ -812,6 +812,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=2026-12-28b"></script>
+  <script src="../../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>
