@@ -391,7 +391,7 @@ function waParseFBText(text) {
     } else if (groups.length > levels.length) {
       wholeRow('the row has more groups than the header has levels');
     } else if (groups.length === levels.length) {
-      groups.forEach((g, i) => { windMap[altLevels[i]] = waParseFDGroup(g.text, altLevels[i]); });
+      groups.forEach((g, i) => { windMap[altLevels[i]] = waParseFDGroup(g.text, altLevels[i], i === 0 && g.end + 3 === levels[i].end); });
     } else {
       // A short row. Every group must sit exactly under its level, and the row must still have the
       // wide gap that a blank column leaves. Without that gap the spacing was probably lost in the copy.
@@ -400,7 +400,7 @@ function waParseFBText(text) {
       if (line.includes('\t') || !/\S {2,}\S/.test(line) || placed.some(l => !l)) {
         wholeRow('the row is missing groups and its columns do not line up with the header');
       } else {
-        groups.forEach((g, i) => { windMap[placed[i].alt] = waParseFDGroup(g.text, placed[i].alt); });
+        groups.forEach((g, i) => { windMap[placed[i].alt] = waParseFDGroup(g.text, placed[i].alt, i === 0); });
         // Levels below the first group are below or near the ground. A gap above it is a missing group.
         for (const l of levels) if (l.end > placed[0].end && !windMap[l.alt]) windMap[l.alt] = { unreadable: 'no group is printed for this level', raw: '' };
       }
@@ -414,14 +414,17 @@ function waParseFBText(text) {
 // One FB wind group at a known level: DDSS, DDSS+TT, or DDSSTT above 24,000 ft.
 // DD is tens of degrees: 01 to 36, or 51 to 86 for 100 kt or more (subtract 50, add 100 kt).
 // 9900 is light and variable. Any other direction code is unreadable.
-function waParseFDGroup(token, level) {
+// A group above 3,000 ft may have no temperature only when it is the lowest group in its row and sits
+// clearly under its level: "Temperature forecasts are not issued for altitudes within 2,500 ft of a
+// location's elevation" (FAA-H-8083-28B 27.2.1.1). No station is high enough for that above 12,000 ft.
+function waParseFDGroup(token, level, lowestInColumn = false) {
   const bad = why => ({ unreadable: why, raw: token });
   const m = /^(\d{2})(\d{2})([+-]?\d{2})?$/.exec(token);
   if (!m) return bad('not a winds aloft group');
   const code = parseInt(m[1], 10);
   const speed = parseInt(m[2], 10);
 
-  if (!m[3] && level > 3000) return bad('it has no temperature, and only 3,000 ft and lower groups are read without one');
+  if (!m[3] && level > 3000 && !(lowestInColumn && level <= 12000)) return bad('it has no temperature, and it is not clearly the lowest group in its row');
   if (m[3] && level <= 3000) return bad('it has a temperature, and groups at 3,000 ft and lower do not');
   if (m[3] && !/[+-]/.test(m[3]) && level <= 24000) return bad('its temperature has no sign');
 

@@ -368,15 +368,38 @@ test('an unreadable level is not replaced by the level next to it', () => {
   assert.deepEqual(windFor(text, 'XYZ', 9000).wind, [200, 12]);
 });
 
-test('a group with no temperature never lands above 3,000 ft', () => {
-  // The old code pushed a short row to the right, so 1808 became the 6,000 ft wind.
-  for (const alt of [6000, 7500, 9000]) {
-    assert.equal(windFor('FT  3000    6000    9000\nXYZ 1808 2012+01', 'XYZ', alt).wind, null, String(alt));
+test('a group with no temperature is read above 3,000 ft only as the lowest group, clearly in its column', () => {
+  // "Temperature forecasts are not issued for altitudes within 2,500 ft of a location's elevation" (FAA-H-8083-28B 27.2.1.1).
+  assert.match(FB, /SLC      9900    9900-02 2508-01/);
+  assert.match(FB, /RNO      2005    2123\+06 2129\+01/);
+  assert.deepEqual(windFor(FB, 'SLC', 6000).wind, [0, 0]);
+  assert.deepEqual(windFor(FB, 'SLC', 9000).wind, [0, 0]);
+  assert.deepEqual(windFor(FB, 'SLC', 12000).wind, [250, 8]);
+  assert.deepEqual(windFor(FB, 'RNO', 6000).wind, [200, 5]);
+  assert.deepEqual(windFor(FB, 'RNO', 9000).wind, [210, 23]);
+  assert.deepEqual(windFor(FB, 'MBW', 9000).wind, [350, 20]); // lowest group is at 9,000
+  assert.deepEqual(windFor(FB, 'BFF', 6000).wind, [340, 32]);
+
+  // Not the lowest group in the row.
+  const second = windFor(`${HEADER}\nXYZ 1808 1910    2012+01 2015-05 2020-15 2025-25 203035 204045 205055`, 'XYZ', 6000);
+  assert.equal(second.wind, null);
+  assert.match(second.shown, /unreadable/i);
+  assert.equal(windFor(FB.replace('RNO      2005    2123+06', 'RNO      2005    2123   '), 'RNO', 9000).wind, null);
+
+  // Lowest in the row, but the column is not clear: lost spacing, one space off, or a tab.
+  for (const row of ['XYZ 1808 2012+01', 'XYZ       1808   2012+01', 'XYZ     1808     2012+01', 'XYZ\t1808\t2012+01']) {
+    for (const alt of [6000, 7500, 9000]) assert.equal(windFor(`FT  3000    6000    9000\n${row}`, 'XYZ', alt).wind, null, `${row} ${alt}`);
   }
-  const bff = windFor(FB, 'BFF', 6000); // printed under 6,000 with no temperature
-  assert.equal(bff.wind, null);
-  assert.match(bff.shown, /unreadable/i);
-  assert.deepEqual(windFor(FB, 'BFF', 9000).wind, [10, 24]);
+  // A full row starting above 3,000 ft must line up too.
+  assert.deepEqual(windFor('FT  6000    9000\nXYZ 1808 2012+01', 'XYZ', 6000).wind, null);
+  // No station is within 2,500 ft of 18,000 ft.
+  assert.equal(windFor('FT  12000   18000   24000\nXYZ         2015    2020-25', 'XYZ', 18000).wind, null);
+});
+
+test('every group in the last real US bulletin is read', () => {
+  const p = openNavlog();
+  const bad = p.run(`(() => { const r = waParseFBText(${JSON.stringify(FB)}); return Object.entries(r.stations).flatMap(([id, m]) => Object.entries(m).filter(([, g]) => g.unreadable).map(([l, g]) => id + ' ' + l + ' ' + g.unreadable)); })()`);
+  assert.deepEqual([...bad], []);
 });
 
 test('a short row whose columns were lost is unreadable, not guessed', () => {
@@ -411,6 +434,24 @@ test('route winds: an impossible direction is unreadable, and a short row is not
 });
 
 /* ── Page text ── */
+
+test('typing by hand and ForeFlight come first, and FB tables are labeled as training and old bulletins', () => {
+  const page = read('pages/navlog.html');
+  const at = (text) => { const i = page.indexOf(text); assert.ok(i > 0, text); return i; };
+  assert.ok(at('Type them in.') < at('Paste from ForeFlight.'));
+  assert.ok(at('Paste from ForeFlight.') < at('FB tables: training and old bulletins only'));
+  assert.match(page, /has not been tested with text copied from the real app/);
+  const r = windFor(FB, 'ATL', 6000);
+  assert.match(r.shown, /old FB table/i);
+  assert.match(r.shown, /do not use it for a flight/i);
+  assert.doesNotMatch(windFor('KDAB 276° 18kts', 'KDAB', 3000).shown, /FB table/i);
+});
+
+test('printing shows what was typed in full, and leaves blank boxes blank', () => {
+  const page = read('pages/navlog.html');
+  assert.match(page, /td\[data-print\]::after\s*\{[^}]*content: attr\(data-print\)/);
+  assert.match(page, /addEventListener\('beforeprint'/);
+});
 
 test('no fetch button, and no text that says winds are fetched', () => {
   const page = read('pages/navlog.html');
