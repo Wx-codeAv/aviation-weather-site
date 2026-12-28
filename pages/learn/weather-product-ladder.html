@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -161,7 +161,7 @@
               <rect x="100" y="138" width="500" height="46" fill="#8f3218" rx="2"/>
               <text x="126" y="156" font-family="JetBrains Mono,monospace" font-size="9" fill="#f4ecd6" letter-spacing="0.14em">LEVEL 03</text>
               <text x="126" y="172" font-family="Anton,sans-serif" font-size="14" fill="#f4ecd6" letter-spacing="0.04em">HAZARD ADVISORIES</text>
-              <text x="538" y="166" font-family="Manrope,sans-serif" font-size="9.5" fill="#f4ecd6" text-anchor="end">SIGMETs · Convective SIGMETs · AIRMETs</text>
+              <text x="538" y="166" font-family="Manrope,sans-serif" font-size="9.5" fill="#f4ecd6" text-anchor="end">SIGMETs · Convective SIGMETs · G-AIRMETs</text>
 
               <!-- connector -->
               <polygon points="348,186 352,186 352,196 348,196" fill="#b9a87a"/>
@@ -281,7 +281,7 @@
           </div>
 
           <p>
-            <strong>What to look for:</strong> Icing levels and forecast icing areas in the GFA. Freezing level from the GFA temperatures: if your planned altitude is near or above the freezing level with visible moisture, review the AIRMETs at Level 3. Read the AFD whenever the GFA shows marginal conditions to understand how much the forecasters trust their own numbers.
+            <strong>What to look for:</strong> Icing levels and forecast icing areas in the GFA. Freezing level from the GFA temperatures: if your planned altitude is near or above the freezing level with visible moisture, review the G-AIRMETs at Level 3. Read the AFD whenever the GFA shows marginal conditions to understand how much the forecasters trust their own numbers.
           </p>
 
           <p class="ladder-site-link">
@@ -315,19 +315,19 @@
               </ul>
             </div>
             <div class="ladder-product">
-              <span class="ladder-product-tag" style="background:#b53d1f;">AIRMETs (Sierra · Tango · Zulu)</span>
+              <span class="ladder-product-tag" style="background:#b53d1f;">G-AIRMETs (Sierra · Tango · Zulu)</span>
               <ul class="hazard-list">
                 <li><strong>Sierra</strong> — IFR conditions (ceiling &lt;1,000 ft / visibility less than 3 SM) or mountain obscuration</li>
-                <li><strong>Tango</strong> — moderate turbulence, sustained surface winds ≥30 kt, non-convective low-level wind shear</li>
+                <li><strong>Tango</strong> — moderate turbulence, sustained surface winds greater than 30 kt, non-convective low-level wind shear</li>
                 <li><strong>Zulu</strong> — moderate icing, freezing level</li>
-                <li>Valid 6 hours; updated every 6 hours or as needed</li>
-                <li>Check G-AIRMETs at aviationweather.gov for graphical version</li>
+                <li>Issued every 6 hours, with snapshots 3 hours apart out to 12 hours. Assume a hazard is there between snapshots</li>
+                  <li>Shown as maps at aviationweather.gov. Alaska and Hawaii get text AIRMETs instead</li>
               </ul>
             </div>
           </div>
 
           <p>
-            <strong>What to look for:</strong> Any SIGMET covering your route is significant regardless of its type. For AIRMETs, Sierra on your destination means potential IFR — check if the TAF (Level 4) already shows this. Zulu covering your altitude and route means icing risk — verify against the GFA and your aircraft's equipment and certification.
+            <strong>What to look for:</strong> Any SIGMET covering your route is significant regardless of its type. For G-AIRMETs, Sierra on your destination means potential IFR — check if the TAF (Level 4) already shows this. Zulu covering your altitude and route means icing risk — verify against the GFA and your aircraft's equipment and certification.
           </p>
 
           <p class="ladder-site-link">
@@ -410,7 +410,7 @@
           </div>
 
           <p>
-            <strong>What to look for:</strong> Any recent PIREPs showing turbulence or icing at your planned altitude within the past 1–2 hours. A cluster of moderate icing PIREPs at 8,000 ft means the AIRMET Zulu is confirmed by actual aircraft. Urgent PIREPs (UUA) for your route should be treated as seriously as a SIGMET. For NOTAMs, pay particular attention to TFRs and any procedure changes at your destination.
+            <strong>What to look for:</strong> Any recent PIREPs showing turbulence or icing at your planned altitude within the past 1–2 hours. A cluster of moderate icing PIREPs at 8,000 ft means the G-AIRMET Zulu is confirmed by actual aircraft. Urgent PIREPs (UUA) for your route should be treated as seriously as a SIGMET. For NOTAMs, pay particular attention to TFRs and any procedure changes at your destination.
           </p>
 
           <p class="ladder-site-link">
@@ -437,7 +437,7 @@
               <li><strong>GFA, including winds aloft</strong> — What are forecast conditions along my route? What altitude gives me the best winds? Where's the freezing level?</li>
               <li><strong>AFD</strong> — If conditions are marginal at any level, read the forecaster's discussion. How confident are they?</li>
               <li><strong>SIGMETs &amp; Convective SIGMETs</strong> — Is there anything that makes the flight a hard no regardless of other factors?</li>
-              <li><strong>AIRMETs (S/T/Z)</strong> — Are there IFR, turbulence, or icing advisories covering my route or destination?</li>
+              <li><strong>G-AIRMETs (S/T/Z)</strong> — Are there IFR, turbulence, or icing advisories covering my route or destination?</li>
               <li><strong>METAR (departure)</strong> — What are conditions right now? Is this consistent with the forecast?</li>
               <li><strong>TAF (departure &amp; destination)</strong> — What will conditions be during my flight window? Check every group, not just the opening line.</li>
               <li><strong>PIREPs</strong> — What are pilots reporting en route? Any confirmation or contradiction of the icing/turbulence forecasts?</li>
@@ -470,6 +470,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=2026-12-28b"></script>
+  <script src="../../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>

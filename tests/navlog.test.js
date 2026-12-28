@@ -435,15 +435,19 @@ test('route winds: an impossible direction is unreadable, and a short row is not
 
 /* ── Page text ── */
 
-test('typing by hand and ForeFlight come first, and FB tables are labeled as training and old bulletins', () => {
+test('typing by hand and ForeFlight come first, and FB tables are labeled with where and when they ended', () => {
   const page = read('pages/navlog.html');
   const at = (text) => { const i = page.indexOf(text); assert.ok(i > 0, text); return i; };
   assert.ok(at('Type them in.') < at('Paste from ForeFlight.'));
-  assert.ok(at('Paste from ForeFlight.') < at('FB tables: training and old bulletins only'));
+  assert.ok(at('Paste from ForeFlight.') < at('FB tables: ended for the contiguous U.S., Alaska, and Hawaii'));
   assert.match(page, /has not been tested with text copied from the real app/);
   const r = windFor(FB, 'ATL', 6000);
   assert.match(r.shown, /old FB table/i);
   assert.match(r.shown, /do not use it for a flight/i);
+  // Tables for other places, such as the West Pacific, did not end with the NAM model.
+  assert.match(r.shown, /If it is for the contiguous U\.S\., Alaska, or Hawaii, it is an old FB table/);
+  assert.match(r.shown, /anywhere else, check that its valid time covers your flight/);
+  assert.doesNotMatch(page, /There is no current FB table to paste|<strong>⚠ This is an old FB table/);
   assert.doesNotMatch(windFor('KDAB 276° 18kts', 'KDAB', 3000).shown, /FB table/i);
 });
 

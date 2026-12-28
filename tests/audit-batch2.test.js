@@ -31,8 +31,8 @@ test('winds aloft scenario: westbound KMCI to KDEN with an even-thousand IFR alt
   const w = text('learn/winds-aloft-jet-stream.html');
   assert.match(w, /westbound IFR flight from Kansas City \(KMCI\) to Denver \(KDEN, elevation 5,433 ft\)/);
   assert.match(w, /Option A: File for 10,000 ft/);
-  assert.match(w, /540 nm \/ 132 kt = 4\.1 hours/);
-  assert.match(w, /about 1\.0 hour more than at 10,000 ft/);
+  assert.match(w, /460 nm \/ 132 kt = 3\.5 hours/);
+  assert.match(w, /about 0\.8 hours \(50 minutes\) more than at 10,000 ft/);
   assert.doesNotMatch(w, /gallons/);
   assert.match(w, /At your 10,000 ft cruise altitude the interpolated temperature is about −7°C, and the cloud base is at 11,000 ft, where it is colder still, so every altitude in the cloud layer is below freezing\./);
   assert.match(w, /assume your Cessna T182T \(turbocharged\) cruises at 155 kt TAS at every altitude below/);
@@ -172,7 +172,7 @@ test('the text added in batch 2 has no em dashes', () => {
     ['learn/turbulence.html', 'ATC can waive that 3-minute interval', '</li>'],
     ['learn/winds-aloft-jet-stream.html', 'Option A: File for 10,000 ft', '</summary>'],
     ['learn/winds-aloft-jet-stream.html', 'The example data has no 10,000 ft value', '</p>'],
-    ['learn/winds-aloft-jet-stream.html', 'That\'s about 1.0 hour more', '. At 18,000'],
+    ['learn/winds-aloft-jet-stream.html', 'That\'s about 0.8 hours (50 minutes) more', '. At 18,000'],
     ['learn/winds-aloft-jet-stream.html', 'Start with the altitude that has the least headwind', '</p>'],
     ['learn/pireps.html', 'The Handbook lists these as urgent', '</ul>'],
     ['learn/pireps.html', 'A BE36 is a piston single', 'This PIREP is 2 hours old'],

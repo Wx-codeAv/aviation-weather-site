@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -101,7 +101,7 @@
       <div class="concept-meta">
         <span class="concept-meta-item"><strong>ACS:</strong> PA.I.C.K2g · IR.I.B.K2g · CA.I.C.K2g</span>
         <span class="concept-meta-item"><strong>Risk:</strong> .R1c</span>
-        <span class="concept-meta-item"><strong>Sources:</strong> FAA-H-8083-28 Ch. 26</span>
+        <span class="concept-meta-item"><strong>Sources:</strong> AIM 7-1-6 · FAA-H-8083-28 Ch. 26 · NWS SCN 24-92 · NWSI 10-811</span>
         <span class="concept-meta-item"><strong>Read time:</strong> ~8 min</span>
       </div>
     </div>
@@ -118,6 +118,7 @@
           <li><a href="#what">What they are</a></li>
           <li><a href="#why">Why pilots care</a></li>
           <li><a href="#airmet-types">The three AIRMETs</a></li>
+            <li><a href="#g-airmet">Reading a G-AIRMET</a></li>
           <li><a href="#vs-sigmet">AIRMET vs SIGMET</a></li>
           <li><a href="#convective">Convective SIGMETs</a></li>
           <li><a href="#redflags">Red flags</a></li>
@@ -134,10 +135,13 @@
         <section id="what">
           <h2>What they are</h2>
           <p>
-            An <strong>AIRMET</strong> (AIRmen's METeorological Information) and a <strong>SIGMET</strong> (SIGnificant METeorological Information) are both <em>in-flight weather advisories</em>. The Aviation Weather Center issues them to warn pilots about conditions that could affect flight safety — turbulence, icing, low ceilings, mountain obscuration, thunderstorms, volcanic ash, dust storms.
+            An <strong>AIRMET</strong> (AIRmen's METeorological Information) and a <strong>SIGMET</strong> (SIGnificant METeorological Information) are both <em>in-flight weather advisories</em>. The National Weather Service issues them to warn pilots about conditions that could affect flight safety — turbulence, icing, low ceilings, mountain obscuration, thunderstorms, volcanic ash, dust storms.
           </p>
           <p>
             The fastest way to keep them straight: <strong>AIRMET = "hazardous to small/light aircraft." SIGMET = "hazardous to all aircraft."</strong> Same idea, two severity levels.
+          </p>
+          <p class="callout">
+            <strong>In the contiguous U.S., the AIRMET is now a map.</strong> The text AIRMET ended there on January 27, 2025, and the <strong>G-AIRMET</strong> (Graphical AIRMET) replaced it: "The NWS will continue to provide the Graphical AIRMET (G-AIRMET) over the CONUS" (<a href="https://weather.gov/media/notification/pdf_2023_24/scn24-92tac_airmet_retirement.pdf" target="_blank" rel="noopener">NWS SCN 24-92</a>). Alaska and Hawaii still get text AIRMETs. The hazards and the names Sierra, Tango, and Zulu are the same in both.
           </p>
         </section>
 
@@ -145,7 +149,7 @@
         <section id="why">
           <h2>Why pilots care</h2>
           <p>
-            These are the FAA's official "we're telling you, in writing, that this hazard exists." If you take off into known icing without checking AIRMET Zulu, and something goes wrong, you'll have a hard time arguing you didn't have the information. Both products are part of a complete weather briefing under <strong>FAR 91.103</strong> — preflight action.
+            These are official written notice that a hazard is expected. If you fly into ice without having looked at the G-AIRMETs, you'll have a hard time arguing you didn't have the information. Both products are part of a complete weather briefing under <strong>FAR 91.103</strong> — preflight action.
           </p>
           <p>
             Practically: AIRMETs and SIGMETs are how you find out about hazards that don't show up cleanly on a METAR or TAF. A surface report at your departure airport tells you it's clear and a million. It doesn't tell you there's moderate rime icing forecast along your route at 8,000 ft.
@@ -159,7 +163,7 @@
         <section id="airmet-types">
           <h2>The three AIRMETs</h2>
           <p>
-            AIRMETs come in three flavors. Each one covers a specific type of hazard. The names are phonetic alphabet letters, which is mostly memorable once you know the trick:
+            AIRMETs come in three flavors, for both the G-AIRMET and the text version: "The AWC issues three XML G-AIRMETs (i.e., SIERRA, TANGO, and ZULU)" (<a href="https://www.weather.gov/media/directives/010_pdfs/pd01008011curr.pdf" target="_blank" rel="noopener">NWSI 10-811</a>, B1.2). Each one covers a specific type of hazard. The names are phonetic alphabet letters, which is mostly memorable once you know the trick:
           </p>
 
           <div class="card-grid card-grid-3">
@@ -181,8 +185,8 @@
               <p class="hazard-mnemonic">"<strong>T</strong>urbulence" — the easy one to remember.</p>
               <ul class="hazard-list">
                 <li>Moderate turbulence</li>
-                <li>Sustained surface winds 30 kt or greater</li>
-                <li>Non-convective low-level wind shear</li>
+                <li>Sustained surface winds greater than 30 kt</li>
+                <li>Non-convective low-level wind shear below 2,000 ft AGL</li>
               </ul>
             </article>
 
@@ -203,6 +207,42 @@
           </p>
         </section>
 
+        <!-- Section: Reading a G-AIRMET -->
+        <section id="g-airmet">
+          <h2>Reading a G-AIRMET</h2>
+          <p>
+            Find it at aviationweather.gov, on 1800wxbrief.com, or on FIS-B in the cockpit. A G-AIRMET is a set of <strong>snapshots</strong>. Each one shows where the hazard is expected at a single time.
+          </p>
+          <ul>
+            <li><strong>Issued every 6 hours</strong>, "around 0245, 0845, 1445, and 2045 UTC" (<a href="https://www.weather.gov/media/directives/010_pdfs/pd01008011curr.pdf" target="_blank" rel="noopener">NWSI 10-811</a> §7.2), with updates as needed</li>
+            <li><strong>Snapshots every 3 hours, out to 12 hours:</strong> "0-, 3-, 6-, 9- and 12-hour forecasts" (<a href="https://www.weather.gov/media/directives/010_pdfs/pd01008011curr.pdf" target="_blank" rel="noopener">NWSI 10-811</a> §7). For the 1445 UTC issuance, those are 1500, 1800, 2100, 0000, and 0300 UTC. The AIM says extra snapshots may be added in the first 6 hours</li>
+            <li><strong>Each issuance is valid for no more than 6 hours</strong> (<a href="https://www.weather.gov/media/directives/010_pdfs/pd01008011curr.pdf" target="_blank" rel="noopener">NWSI 10-811</a> §7.2). The 9- and 12-hour snapshots are an outlook, so check again before you go</li>
+          </ul>
+          <p class="callout">
+            <strong>Between snapshots, assume the hazard is there.</strong> "For example, if a 00-hour forecast shows no hazard, a 03-hour forecast shows the presence of hazardous weather, and a 06-hour forecast shows no hazard, the user should assume the hazard exists from the 0001 hour to the 0559 hour time period" (AIM 7-1-6). One clear snapshot does not mean a clear 3 hours.
+          </p>
+
+          <h3>G-AIRMET and text AIRMET compared</h3>
+          <div class="table-scroll" role="region" aria-label="G-AIRMET and text AIRMET compared" tabindex="0" style="overflow-x: auto; margin: 1rem 0 1.4rem;">
+            <table class="atmo-table" style="max-width: 100%; width: 100%;">
+              <thead>
+                <tr><th scope="col">Question</th><th scope="col">G-AIRMET</th><th scope="col">Text AIRMET</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Where</td><td>Contiguous U.S. and coastal waters</td><td>Alaska and Hawaii only, since January 27, 2025</td></tr>
+                <tr><td>Form</td><td>Areas on a map, at set times</td><td>Text that names the area, for one valid period</td></tr>
+                <tr><td>Issued</td><td>Every 6 hours</td><td>Alaska every 8 hours, Hawaii every 6 hours</td></tr>
+                <tr><td>Valid</td><td>Up to 6 hours, with snapshots to 12 hours</td><td>Alaska up to 8 hours, Hawaii up to 6 hours</td></tr>
+                <tr><td>On ATC frequencies</td><td>No (AIM 7-1-8)</td><td>Yes: "In Alaska and Hawaii, AIRMETs are broadcast on air traffic frequencies" (AIM 7-1-6)</td></tr>
+                <tr><td>Names</td><td>Sierra, Tango, Zulu</td><td>Sierra, Tango, Zulu</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            If you find a text AIRMET for the lower 48, it is old. Study guides may still show one.
+          </p>
+        </section>
+
         <!-- Section: AIRMET vs SIGMET -->
         <section id="vs-sigmet">
           <h2>AIRMET vs SIGMET — the key distinction</h2>
@@ -219,9 +259,9 @@
                 <dt>Affects</dt>
                 <dd>Light aircraft, often pilots without certain ratings or equipment</dd>
                 <dt>Issued every</dt>
-                <dd>6 hours, with amendments as needed</dd>
+                <dd>6 hours, with updates as needed (Alaska: 8 hours)</dd>
                 <dt>Valid for</dt>
-                <dd>6 hours</dd>
+                <dd>Up to 6 hours, with G-AIRMET snapshots to 12 hours (Alaska: up to 8 hours)</dd>
                 <dt>Examples</dt>
                 <dd>Moderate icing, ceiling 800 ft, moderate turbulence</dd>
               </dl>
@@ -303,15 +343,16 @@
               </ul>
             </article>
             <article class="hazard-card hazard-tango">
-              <h3>AIRMET Zulu covering your altitude and route</h3>
+              <h3>G-AIRMET Zulu covering your altitude and route</h3>
               <ul class="hazard-list">
-                <li>Moderate icing forecast for non-FIKI aircraft — an active Zulu creates "known icing conditions" legally</li>
+                <li>Moderate icing is forecast. A non-FIKI aircraft should stay out of cloud and precipitation in that area</li>
+                <li>A Zulu alone does not legally create "known icing conditions." The FAA looks at whether "a reasonable pilot would expect a substantial likelihood of ice formation on the aircraft based upon all information available to that pilot" (<a href="https://www.faa.gov/media/14431" target="_blank" rel="noopener">FAA Chief Counsel, January 16, 2009</a>). A Zulu with cloud and freezing temperatures at your altitude points that way</li>
                 <li>Non-FIKI aircraft should not enter known icing conditions. This is not just advice: where your POH lists it as a limitation, 14 CFR 91.9(a) makes it a legal prohibition (AC 91-74B ¶5-2). Check your POH's limitations.</li>
-                <li>Zulu always includes the freezing level — that altitude tells you where the icing threat begins, not where it's worst</li>
+                <li>Zulu includes freezing levels. That altitude tells you where the icing threat begins, not where it's worst</li>
               </ul>
             </article>
             <article class="hazard-card hazard-tango">
-              <h3>AIRMET Sierra at destination</h3>
+              <h3>G-AIRMET Sierra at destination</h3>
               <ul class="hazard-list">
                 <li>IFR conditions (ceiling &lt;1,000 ft / visibility less than 3 SM) or mountain obscuration forecast in your destination area</li>
                 <li>Cross-check the TAF: if the TAF already shows IFR and the Sierra confirms it, the picture is consistent — conditions are bad and likely to persist</li>
@@ -319,19 +360,19 @@
               </ul>
             </article>
             <article class="hazard-card hazard-sierra">
-              <h3>AIRMET Tango near mountainous terrain</h3>
+              <h3>G-AIRMET Tango near mountainous terrain</h3>
               <ul class="hazard-list">
                 <li>Tango in a mountain wave environment means moderate turbulence with a potential for severe in the rotor zone — the moderate label understates the risk in complex terrain</li>
-                <li>Sustained surface winds ≥30 kt over terrain (also part of Tango criteria) signal strong wave activity even without an explicit wave call</li>
-                <li>Slow to Va before entering any mountain wave area covered by AIRMET Tango (FAA-H-8083-28 §26.3.1.3)</li>
+                <li>Sustained surface winds greater than 30 kt over terrain (also part of Tango criteria) signal strong wave activity even without an explicit wave call</li>
+                <li>Slow to Va before entering any mountain wave area covered by G-AIRMET Tango (FAA-H-8083-28 §26.3.1.3)</li>
               </ul>
             </article>
             <article class="hazard-card hazard-sierra">
-              <h3>G-AIRMET not matching text AIRMET</h3>
+              <h3>Hazard on one snapshot, gone on the next</h3>
               <ul class="hazard-list">
-                <li>The Graphical AIRMET (G-AIRMET) on aviationweather.gov may show a different hazard boundary than the text AIRMET — the G-AIRMET carries finer forecast time resolution and is generally the more current picture</li>
-                <li>When in doubt, use the boundary that shows the greater hazard area — and check issuance times on both</li>
-                <li>The G-AIRMET is issued on the same 6-hour schedule as the text AIRMET, but each bulletin includes forecast snapshots at valid times as close as 3 hours apart (hourly during the first 6 hours) — finer time resolution within one issuance, not a separate 3-hour issuance cycle (FAA-H-8083-28 §26.3.1.1)</li>
+                <li>Read every snapshot from before your departure to after your arrival, not only the one closest to now</li>
+                <li>If either snapshot around your time shows the hazard, plan as if it is there (AIM 7-1-6)</li>
+                <li>Check the issue time. A new set comes out about every 6 hours, and updates can come between</li>
               </ul>
             </article>
           </div>
@@ -356,7 +397,12 @@
 
           <details class="qa">
             <summary>Q: How long is an AIRMET valid for? A SIGMET?</summary>
-            <p>AIRMETs are issued every 6 hours and valid for 6 hours (Alaska: every 8 hours, valid 8 hours). SIGMETs are issued as needed and valid for up to 4 hours. Volcanic ash and tropical cyclones get their own separate products (Volcanic Ash Advisory, reissued at least every 6 hours; Tropical Cyclone Advisory, issued every 6 hours) rather than an extended-validity SIGMET.</p>
+            <p>In the contiguous U.S., G-AIRMETs are issued every 6 hours and are valid for up to 6 hours, with snapshots every 3 hours out to 12 hours. Text AIRMETs are valid for up to 8 hours in Alaska and up to 6 hours in Hawaii. SIGMETs are issued as needed and valid for up to 4 hours. Volcanic ash and tropical cyclones get their own separate products (Volcanic Ash Advisory, reissued at least every 6 hours; Tropical Cyclone Advisory, issued every 6 hours) rather than an extended-validity SIGMET.</p>
+          </details>
+
+          <details class="qa">
+            <summary>Q: Is there still a text AIRMET?</summary>
+            <p>Only for Alaska and Hawaii. The NWS retired the text AIRMET for the contiguous U.S. on January 27, 2025, and the G-AIRMET took its place. Both use the names Sierra, Tango, and Zulu. (<a href="https://weather.gov/media/notification/pdf_2023_24/scn24-92tac_airmet_retirement.pdf" target="_blank" rel="noopener">NWS SCN 24-92</a>)</p>
           </details>
 
           <details class="qa">
@@ -370,7 +416,7 @@
           </details>
 
           <details class="qa">
-            <summary>Q: You're VFR-only and there's an AIRMET Sierra along your route. Can you legally fly?</summary>
+            <summary>Q: You're VFR-only and there's a G-AIRMET Sierra along your route. Can you legally fly?</summary>
             <p>"Legally" — yes, AIRMETs are advisory, not prohibitive. But the AIRMET tells you to expect ceilings below 1,000 ft or visibility below 3 SM somewhere in the affected area, which would put you in IFR conditions you're not rated for. The right answer is to identify where the IFR conditions are forecast, decide whether your route avoids them, and have an alternate plan. The AIRMET doesn't make the decision — it gives you information to make one.</p>
           </details>
         </section>
@@ -387,7 +433,7 @@
               <strong>The setup:</strong> January morning. You're a Private Pilot, no instrument rating, planning a VFR cross-country in a Cessna 172 from a low-elevation airport over moderate mountain terrain to a destination on the other side. Cruise altitude 9,500 ft. Surface conditions at both airports look fine — clear skies, light winds, 10 SM visibility.
             </p>
             <p class="scenario-setup">
-              The briefing shows an <strong>AIRMET Zulu</strong> in effect along your route: <em>"Moderate icing between freezing level and FL180. Freezing level surface to 4,000 ft."</em>
+              The briefing shows a <strong>G-AIRMET Zulu</strong> along your route on every snapshot from your departure to your arrival: moderate icing from the freezing level to FL180, with the freezing level between the surface and 4,000 ft.
             </p>
 
             <p class="scenario-question"><strong>What questions should you be asking?</strong></p>
@@ -395,7 +441,7 @@
             <ol class="scenario-questions">
               <li><strong>Where exactly is the freezing level relative to my route?</strong> If it's at the surface to 4,000 ft, my 9,500 ft cruise puts me well into icing territory.</li>
               <li><strong>Is there visible moisture at my altitude?</strong> No moisture, no icing — but the AIRMET wouldn't be issued if forecasters didn't expect moisture somewhere along the route.</li>
-              <li><strong>What's my aircraft equipped for?</strong> A 172 is not certified for flight into known icing. "Known icing" includes a forecast you've read.</li>
+              <li><strong>What's my aircraft equipped for?</strong> A standard 172 is not approved for flight into known icing. A forecast you've read counts as part of what you knew, so plan as if the ice is there.</li>
               <li><strong>What's my exit strategy if I encounter ice?</strong> Descending below freezing level might not be possible over mountains. Climbing above might not be possible in a 172.</li>
               <li><strong>What does the rest of my briefing show?</strong> PIREPs of actual icing? Cloud tops? Temperature aloft data?</li>
             </ol>
@@ -411,11 +457,11 @@
           <h2>Pilot takeaway</h2>
           <div class="takeaway-box">
             <ul class="takeaway-list">
-              <li><strong>AIRMET = moderate, light-aircraft hazard.</strong> Sierra (visibility), Tango (turbulence), Zulu (icing).</li>
+              <li><strong>AIRMET = moderate, light-aircraft hazard.</strong> It is a G-AIRMET in the lower 48 and text in Alaska and Hawaii. Sierra (visibility), Tango (turbulence), Zulu (icing).</li>
               <li><strong>SIGMET = severe, all-aircraft hazard.</strong> Same families as AIRMETs, but the severe versions.</li>
               <li><strong>Convective SIGMET = thunderstorm-specific.</strong> Issued hourly, valid for up to 1 hour (AIM 7-1-6). Covers TS-related hazards in one bundle.</li>
               <li><strong>They're advisories, not commands.</strong> Your job is to read them, understand what they say about your specific route and altitude, and use them as one input into a PIC decision.</li>
-              <li><strong>Read freshly every time.</strong> AIRMETs are valid 6 hours, SIGMETs up to 4. By the time you're rolling onto the runway, the briefing you got 90 minutes ago might already be stale.</li>
+              <li><strong>Read freshly every time.</strong> G-AIRMETs come out every 6 hours, and SIGMETs last up to 4. By the time you're rolling onto the runway, the briefing you got 90 minutes ago might already be stale.</li>
             </ul>
           </div>
         </section>
@@ -440,6 +486,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=2026-12-28b"></script>
+  <script src="../../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>

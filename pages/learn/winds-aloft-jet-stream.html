@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -146,7 +146,7 @@
 
           <h3>Why this lesson still covers the FB code</h3>
           <p>
-            The FAA's Aviation Weather Handbook (FAA-H-8083-28B, 2026) still teaches the FB in §27.2.1, so you may still see it in study material. If you find a U.S. FB table, check its valid time. It is old, and it is not a forecast for your flight.
+            The FAA's Aviation Weather Handbook (FAA-H-8083-28B, 2026) still teaches the FB in §27.2.1, so you may still see it in study material. If you find an FB table for the contiguous U.S., Alaska, or Hawaii, check its valid time. It is old, and it is not a forecast for your flight.
           </p>
 
           <h3>Which levels the table covered</h3>
@@ -166,7 +166,7 @@
             Winds aloft drive three critical preflight decisions: <strong>altitude selection</strong> (which flight level gives the best groundspeed for the fuel burn), <strong>fuel planning</strong> (a 50-kt headwind at 8,000 ft vs. a 20-kt headwind at 12,000 ft can mean the difference between landing with reserves and declaring a fuel emergency), and <strong>freezing level analysis</strong> (the altitude above which icing becomes possible in cloud).
           </p>
           <p>
-            For IFR pilots, temperatures aloft also help identify a potential freezing rain signature: a warm layer aloft over a cold surface layer shows up in the temperatures as a positive-negative-positive pattern with altitude. That temperature inversion is a very dangerous icing setup.
+            For IFR pilots, temperatures aloft also help identify a potential freezing rain signature: going up from the surface, the temperature is negative, then positive, then negative again. That means a subfreezing layer at the surface, a warm layer aloft, and subfreezing air above it. It is a very dangerous icing setup.
           </p>
         </section>
 
@@ -507,7 +507,7 @@
 
           <h3>Seasonal position and speed</h3>
           <ul>
-            <li><strong>Winter:</strong> The polar jet dips into the lower 48 states and can reach speeds of 150–200+ kt over the central U.S. Trans-Pacific winds can exceed 200 kt. Westbound trans-continental flights can add 3–5 hours of flight time. Turbulence (CAT) associated with the winter jet is at its most intense.</li>
+            <li><strong>Winter:</strong> The polar jet dips into the lower 48 states and can reach speeds of 150–200+ kt over the central U.S. Trans-Pacific winds can exceed 200 kt. For a sense of scale, a 2,150 nm westbound trip at 450 kt TAS takes about 4.8 hours with no wind and 6.1 hours with an average 100-kt headwind. Turbulence (CAT) associated with the winter jet is at its most intense.</li>
             <li><strong>Summer:</strong> The polar jet retreats to Canada and weakens substantially (often 50–80 kt). Surface cyclone development slows accordingly. CAT hazard at domestic cruise altitudes decreases significantly but does not disappear — the subtropical jet can still produce moderate CAT even in summer over the southern U.S.</li>
             <li><strong>Identifying the jet on the winds aloft:</strong> When winds increase dramatically between two altitudes over the same place, and shift to a strong westerly component, the jet stream is near. Cross-reference with the 300 mb or 250 mb constant pressure chart on aviationweather.gov — tight isotachs on that chart mark the jet axis precisely.</li>
           </ul>
@@ -560,14 +560,14 @@
 
           <h3>Finding the freezing level</h3>
           <p>
-            The freezing level — the altitude at which OAT crosses 0°C — can be found from forecast temperatures at several altitudes. Look for where the sign changes from positive to negative. In the example table above (9,000 ft: −1°C, 6,000 ft: +3°C), the freezing level is between 6,000 and 9,000 ft MSL — interpolate to about 8,500 ft for a preliminary estimate.
+            The freezing level — the altitude at which OAT crosses 0°C — can be found from forecast temperatures at several altitudes. Look for where the sign changes from positive to negative. In the example table above (9,000 ft: −1°C, 6,000 ft: +3°C), the freezing level is between 6,000 and 9,000 ft MSL — the temperature drops 4°C in 3,000 ft, so it falls the first 3°C in 2,250 ft: about 8,250 ft for a preliminary estimate.
           </p>
           <p>
             This matters for:
           </p>
           <ul>
-            <li><strong>Icing risk in IMC:</strong> Flying in clouds at or below the freezing level where liquid water droplets exist is the condition for structural icing. Temperature alone doesn't cause icing — you need visible moisture too — but knowing where 0°C is tells you the lowest altitude at which you're guaranteed to be above the freezing level in any cloud layer.</li>
-            <li><strong>Multiple freezing levels:</strong> In warm-front situations, a warm layer aloft may exist above a cold surface layer, creating two altitude bands with temperatures above 0°C separated by a band below 0°C. This shows as a temperature profile that goes positive-negative-positive with altitude — the signature of a temperature inversion with freezing rain potential.</li>
+            <li><strong>Icing risk in IMC:</strong> Structural icing needs liquid water and a temperature at or below 0°C, so the usual risk is in cloud at or above the freezing level. Temperature alone doesn't cause icing, because you need visible moisture too. When only one altitude crosses 0°C, staying below it keeps you in air above freezing.</li>
+            <li><strong>Multiple freezing levels:</strong> In warm-front situations, a warm layer can sit above a subfreezing surface layer. Going up, the temperature starts below 0°C, rises above 0°C in the warm layer, then falls below 0°C again. The pattern is negative, positive, negative, and it means freezing rain is possible in the cold layer below the warm layer.</li>
             <li><strong>Density altitude calculation:</strong> The temperature at your planned cruise altitude directly feeds into density altitude. If the forecast shows +15°C at 8,000 ft (well above standard), your density altitude will be significantly higher than pressure altitude — affecting engine and aircraft performance.</li>
           </ul>
 
@@ -601,7 +601,7 @@
               <h3>FB coded table (retired)</h3>
               <p class="hazard-mnemonic">Ended for the contiguous U.S., Alaska, and Hawaii on November 3, 2026 (NWS SCN 26-47).</p>
               <ul class="hazard-list">
-                <li>There is no current U.S. table to pull. Any copy you find is old</li>
+                <li>There is no current table to pull for those areas. Any copy you find is old</li>
                 <li>It covered 3,000 to 53,000 ft at set levels, with no wind within 1,500 ft of the station's elevation and no temperature within 2,500 ft</li>
                 <li>You may still meet the code in study material. See <a href="#format">reading the retired code</a></li>
               </ul>
@@ -640,9 +640,9 @@
               </ul>
             </article>
             <article class="hazard-card hazard-zulu">
-              <h3>Positive-negative-positive temperature profile (warm layer aloft)</h3>
+              <h3>Negative, positive, negative going up (warm layer aloft)</h3>
               <ul class="hazard-list">
-                <li>Temperature goes above 0°C at some altitude, then back below at a higher altitude — rain forms above the warm layer and becomes supercooled in the cold surface air below</li>
+                <li>Below 0°C at the surface, above 0°C in a layer aloft, and below 0°C again higher up. Precipitation usually starts as ice above the warm layer, melts in it, and becomes supercooled in the cold layer below (<a href="https://www.weather.gov/lmk/winter-precip" target="_blank" rel="noopener">NWS Louisville</a>)</li>
                 <li>This is the freezing rain signature — the most dangerous icing scenario in aviation; rapid clear ice accumulation in the cold surface layer</li>
                 <li>Maximum risk just ahead of a surface warm front in the 1,000–5,000 ft layer (AC 91-74B §3)</li>
               </ul>
@@ -650,7 +650,7 @@
             <article class="hazard-card hazard-tango">
               <h3>Strong headwinds consuming fuel reserve</h3>
               <ul class="hazard-list">
-                <li>A 50-kt headwind at your planned altitude can add 30–50% to en-route time and fuel burn — verify reserves against worst-case winds, not forecast winds</li>
+                <li>A 50-kt headwind adds about 71% to en-route time at 120 kt TAS (70 kt groundspeed), and about 48% at 155 kt TAS (105 kt groundspeed). Fuel burn grows with it. Verify reserves against worst-case winds, not forecast winds</li>
                 <li>Step the GFA through the hours of your flight to see if winds are strengthening, and plan against the worst case in that window</li>
                 <li>If headwinds remove your legal fuel reserve, a different altitude or a fuel stop is required — not a hope that the forecast is accurate</li>
               </ul>
@@ -726,7 +726,7 @@
 
           <details class="qa">
             <summary>Q: How do you find the freezing level from forecast temperatures aloft?</summary>
-            <p>Compare forecast temperatures at several altitudes and find where the sign changes from positive to negative. If the temperature goes from, for example, +3°C at 6,000 ft to −1°C at 9,000 ft, the freezing level is between those two altitudes (approximately 8,500 ft by interpolation). This is the altitude above which structural icing becomes possible in any cloud or visible moisture. Also check for a temperature inversion signature (positive-negative-positive with altitude), which indicates warm layer aloft with freezing rain potential below it. (FAA-H-8083-28 §27.2.1.1.1; AC 91-74B §3)</p>
+            <p>Compare forecast temperatures at several altitudes and find where the sign changes from positive to negative. If the temperature goes from, for example, +3°C at 6,000 ft to −1°C at 9,000 ft, the freezing level is between those two altitudes (about 8,250 ft by interpolation). This is the altitude above which structural icing becomes possible in any cloud or visible moisture. Also check for the freezing rain pattern: negative, positive, negative going up from the surface. The hazard is in the cold layer below the warm layer. (FAA-H-8083-28 §27.2.1.1.1; AC 91-74B §3)</p>
           </details>
 
           <details class="qa">
@@ -742,7 +742,7 @@
             <strong>Educational example only.</strong> This scenario is designed to teach the questions a pilot should ask — not to make a decision for any actual flight. Always consult official FAA/NWS sources.
           </p>
           <p>
-            You're planning a westbound IFR flight from Kansas City (KMCI) to Denver (KDEN, elevation 5,433 ft), 540 nm. For this scenario, assume your Cessna T182T (turbocharged) cruises at 155 kt TAS at every altitude below. The winds and temperatures below are <strong>example data</strong>, not a real forecast. On a real flight, read them from the GFA wind and temperature forecast for the time you will be there. The retired FB code for each one is shown in parentheses for practice:
+            You're planning a westbound IFR flight from Kansas City (KMCI) to Denver (KDEN, elevation 5,433 ft), about 460 nm. For this scenario, assume your Cessna T182T (turbocharged) cruises at 155 kt TAS at every altitude below. The winds and temperatures below are <strong>example data</strong>, not a real forecast. On a real flight, read them from the GFA wind and temperature forecast for the time you will be there. The retired FB code for each one is shown in parentheses for practice:
           </p>
           <ul>
             <li>6,000 ft: no wind given, because the level is within 1,500 ft of Denver's elevation (blank in the FB code)</li>
@@ -754,15 +754,15 @@
 
           <details class="qa">
             <summary>Option A: File for 10,000 ft, an even thousand for a westbound IFR flight with the smallest headwind of the usable altitudes.</summary>
-            <p><strong>Reasonable, but check the math.</strong> The example data has no 10,000 ft value, so interpolate between 9,000 ft (270°/18 kt, −5°C) and 12,000 ft (280°/32 kt, −12°C), the way a briefer does for winds: "The briefer will interpolate wind directions and speeds between levels and stations as necessary to provide expected conditions at planned altitudes" (AIM 7-1-5). Temperature works the same way. That gives about 270°/23 kt and −7°C at 10,000 ft. On a westbound track of roughly 270°, that wind is almost a direct headwind of about 23 kt. 155 − 23 = 132 kt groundspeed. 540 nm / 132 kt = 4.1 hours. Fuel: check. 10,000 ft is an even thousand, which 14 CFR 91.179 requires for a magnetic course of 180 through 359 degrees on an IFR flight in level cruise in uncontrolled airspace, so 9,000 ft is not an option here even though its headwind is smaller. Clouds start at 11,000 ft, so 10,000 ft is below the cloud layer. This might be the better choice if you can stay below the clouds. Key question: what are the cloud bases? (FAA-H-8083-28 §27.2.1.1.1)</p>
+            <p><strong>Reasonable, but check the math.</strong> The example data has no 10,000 ft value, so interpolate between 9,000 ft (270°/18 kt, −5°C) and 12,000 ft (280°/32 kt, −12°C), the way a briefer does for winds: "The briefer will interpolate wind directions and speeds between levels and stations as necessary to provide expected conditions at planned altitudes" (AIM 7-1-5). Temperature works the same way. That gives about 270°/23 kt and −7°C at 10,000 ft. On a westbound track of roughly 270°, that wind is almost a direct headwind of about 23 kt. 155 − 23 = 132 kt groundspeed. 460 nm / 132 kt = 3.5 hours. Fuel: check. 10,000 ft is an even thousand, which 14 CFR 91.179 requires for a magnetic course of 180 through 359 degrees on an IFR flight in level cruise in uncontrolled airspace, so 9,000 ft is not an option here even though its headwind is smaller. Clouds start at 11,000 ft, so 10,000 ft is below the cloud layer. This might be the better choice if you can stay below the clouds. Key question: what are the cloud bases? (FAA-H-8083-28 §27.2.1.1.1)</p>
           </details>
           <details class="qa">
             <summary>Option B: File for 12,000 ft — in the cloud layer with a 32-kt headwind.</summary>
-            <p><strong>Check the icing risk.</strong> 12,000 ft is inside the GFA cloud layer (11,000–16,000 ft) at −12°C. The temperature is in the rime ice range (−15°C to −20°C is typical rime; −12°C is mixed to clear territory). No icing advisory is active, but the conditions (cloud, below 0°C) make icing possible without an advisory. For a turbocharged T182T with no FIKI, flying in cloud at −12°C for potentially hours is a risk that should be explicitly weighed. PIREPs from aircraft in that layer are your best current data. (FAA-H-8083-28 §20.3; AC 91-74B)</p>
+            <p><strong>Check the icing risk.</strong> 12,000 ft is inside the GFA cloud layer (11,000–16,000 ft) at −12°C. At −12°C, expect mixed ice. The Handbook's general ranges are rime colder than −15°C, mixed from −10°C to −15°C, and clear warmer than −10°C (FAA-H-8083-28 §20.3.4). No icing advisory is active, but the conditions (cloud, below 0°C) make icing possible without an advisory. For a turbocharged T182T with no FIKI, flying in cloud at −12°C for potentially hours is a risk that should be explicitly weighed. PIREPs from aircraft in that layer are your best current data. (FAA-H-8083-28 §20.3; AC 91-74B)</p>
           </details>
           <details class="qa">
             <summary>Option C: File for 18,000 ft — above the clouds, smooth air, but 48 kt headwind.</summary>
-            <p><strong>The headwind math kills this option.</strong> 155 − 48 = 107 kt groundspeed. 540 nm / 107 kt = 5.0 hours. That's about 1.0 hour more than at 10,000 ft. At 18,000 ft you're also well inside the oxygen-required zone. For an unpressurized airplane, 14 CFR 91.211(a) requires the required minimum flight crew to use supplemental oxygen for the part of the flight of more than 30 minutes at cabin pressure altitudes above 12,500 ft MSL up to and including 14,000 ft MSL (a)(1), and during the entire flight time at cabin pressure altitudes above 14,000 ft MSL (a)(2). It also requires each occupant to be provided with supplemental oxygen above 15,000 ft MSL (a)(3). Unless you have supplemental O₂ and the fuel, this isn't the answer. (14 CFR 91.211(a)(1), (a)(2), and (a)(3))</p>
+            <p><strong>The headwind math kills this option.</strong> 155 − 48 = 107 kt groundspeed. 460 nm / 107 kt = 4.3 hours. That's about 0.8 hours (50 minutes) more than at 10,000 ft. At 18,000 ft you're also well inside the oxygen-required zone. For an unpressurized airplane, 14 CFR 91.211(a) requires the required minimum flight crew to use supplemental oxygen for the part of the flight of more than 30 minutes at cabin pressure altitudes above 12,500 ft MSL up to and including 14,000 ft MSL (a)(1), and during the entire flight time at cabin pressure altitudes above 14,000 ft MSL (a)(2). It also requires each occupant to be provided with supplemental oxygen above 15,000 ft MSL (a)(3). Unless you have supplemental O₂ and the fuel, this isn't the answer. (14 CFR 91.211(a)(1), (a)(2), and (a)(3))</p>
           </details>
           <details class="qa">
             <summary>Option D: File for 10,000 ft, check PIREPs for cloud bases, and plan an altitude amendment if the bases are at or below 10,000 ft.</summary>
@@ -775,13 +775,13 @@
           <h2>Pilot takeaway</h2>
           <div class="takeaway-box">
             <ul class="takeaway-list">
-              <li><strong>The coded FB table ended for the U.S. on November 3, 2026.</strong> Use the GFA wind and temperature forecast at aviationweather.gov. Any U.S. FB table you find is old.</li>
+              <li><strong>The coded FB table ended for the contiguous U.S., Alaska, and Hawaii on November 3, 2026.</strong> Use the GFA wind and temperature forecast at aviationweather.gov. Any FB table you find for those areas is old.</li>
               <li><strong>The retired code: DDSS±TT.</strong> Two-digit direction in tens of degrees, two-digit speed in knots, signed temperature in °C. A blank entry meant the level was within 1,500 ft of the station's elevation, not calm winds. A missing temperature meant within 2,500 ft.</li>
               <li><strong>In the retired code, "9900" is light and variable (less than 5 kt).</strong> The 99 is a flag, not a direction.</li>
               <li><strong>In the retired code, first two digits 51 to 86 mean 100 kt or more.</strong> Subtract 50 from the direction group and add 100 to the speed. "7535" is 250° at 135 kt.</li>
               <li><strong>"TEMPS NEG ABV 24000" means the minus sign was dropped above 24,000 ft.</strong> A temperature of "52" at 30,000 ft is −52°C.</li>
               <li><strong>CAT is most intense on the poleward flank and in the exit region of the jet stream.</strong> The core is often smoother than the flanks. CAT risk extends 100–200 nm from the jet axis. In winter, the polar jet can sit over the contiguous U.S. at FL300–FL380 with 150–200 kt winds and severe CAT zones on both flanks.</li>
-              <li><strong>The freezing level comes from temperatures aloft.</strong> Find where the sign changes from positive to negative. A positive-negative-positive temperature profile with altitude means a warm layer aloft — freezing rain risk below the upper cold layer. This is a very dangerous icing setup.</li>
+              <li><strong>The freezing level comes from temperatures aloft.</strong> Find where the sign changes from positive to negative. If the temperature going up is negative, then positive, then negative, there is a warm layer aloft, and freezing rain is possible in the cold layer below it. This is a very dangerous icing setup.</li>
               <li><strong>Use winds aloft to select altitude, not just check winds.</strong> Compare headwind/tailwind component and ETE at each candidate altitude. The "best winds" altitude is not always right — for a naturally aspirated piston, power loss above 8,000–10,000 ft may erase any tailwind gain. Work the numbers.</li>
             </ul>
           </div>
@@ -807,6 +807,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=2026-12-28b"></script>
+  <script src="../../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>

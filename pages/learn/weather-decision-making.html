@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -202,7 +202,7 @@
               <rect x="10" y="162" width="330" height="30" fill="#8f3218"/>
               <text x="26" y="182" font-family="Anton,sans-serif" font-size="13" fill="#f4ecd6" letter-spacing="0.08em">V — ENVIRONMENT</text>
               <text x="26" y="210" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">What is the current and forecast weather?</text>
-              <text x="26" y="228" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">Are there AIRMETs, SIGMETs, or PIREPs?</text>
+              <text x="26" y="228" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">Are there G-AIRMETs, SIGMETs, or PIREPs?</text>
               <text x="26" y="246" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">What terrain and obstacles are on the route?</text>
               <text x="26" y="264" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">Are NOTAMs or TFRs relevant?</text>
               <text x="26" y="282" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">What are viable alternates if conditions change?</text>
@@ -331,7 +331,7 @@
           <ul>
             <li><strong>Level 1 (Synoptic):</strong> Is there a frontal system, deepening low, or upper trough that will affect my route or destination in my flight window? If yes — what is the timing confidence? Is the TAF already accounting for it?</li>
             <li><strong>Level 2 (Regional):</strong> What does the GFA show at my altitude along my route? Is the AFD expressing confidence or uncertainty? What is the freezing level versus my planned altitude?</li>
-            <li><strong>Level 3 (Hazards):</strong> Is there a SIGMET on my route? Does an AIRMET Sierra or Zulu cover my destination or planned altitude? A SIGMET is not a factor to weigh — it is a stop.</li>
+            <li><strong>Level 3 (Hazards):</strong> Is there a SIGMET on my route? Does a G-AIRMET Sierra or Zulu cover my destination or planned altitude? A SIGMET is not a factor to weigh — it is a stop.</li>
             <li><strong>Level 4 (Terminal):</strong> Does the TAF show conditions above my personal minimums for my arrival window, including all FM/TEMPO/BECMG groups? Does the departure METAR agree with the TAF forecast for this hour?</li>
             <li><strong>Level 5 (Real-time):</strong> Do any PIREPs along the route confirm or contradict the forecast? Have I checked NOTAMs for departure and destination?</li>
           </ul>
@@ -342,7 +342,7 @@
 
           <h3>Building a go/no-go statement</h3>
           <p>
-            At the end of the brief, construct an explicit go/no-go statement — not a feeling, a statement. For example: <em>"Conditions at departure are VFR and above my minimums. The TAF at KORD shows conditions above my minimums through my arrival window. No SIGMETs or AIRMETs cover my route. Two recent PIREPs report smooth air at 8,000 ft. No significant weather is forecast to reach my route before my ETA plus 1 hour reserve. I am go."</em>
+            At the end of the brief, construct an explicit go/no-go statement — not a feeling, a statement. For example: <em>"Conditions at departure are VFR and above my minimums. The TAF at KORD shows conditions above my minimums through my arrival window. No SIGMETs or G-AIRMETs cover my route. Two recent PIREPs report smooth air at 8,000 ft. No significant weather is forecast to reach my route before my ETA plus 1 hour reserve. I am go."</em>
           </p>
           <p>
             If you cannot construct that statement without significant hedging or uncertainty, the answer is not go.
@@ -493,7 +493,7 @@
             </p>
             <ul>
               <li>Departure airport: MVFR — 5 SM in light rain, ceiling 2,000 ft broken. Surface analysis shows a warm front 80 nm south, moving north-northeast at 15 kt.</li>
-              <li>En route (middle third): IFR conditions forecast. GFA showing ceilings 600–900 ft, visibility 1–2 SM in mist. AIRMET Sierra active for the middle 90 nm of the route.</li>
+              <li>En route (middle third): IFR conditions forecast. GFA showing ceilings 600–900 ft, visibility 1–2 SM in mist. G-AIRMET Sierra active for the middle 90 nm of the route.</li>
               <li>Destination: VFR — 10 SM clear. "Good weather at the destination" will be the most tempting part of this briefing.</li>
               <li>TAF at destination: VFR through tonight, then OVC010 possible after midnight as the front arrives.</li>
               <li>Your personal minimums (set 3 months ago, written on your kneeboard card): 5 SM vis, 3,000 ft ceiling, day VFR only when below 1,500 AGL ceilings.</li>
@@ -504,12 +504,12 @@
             <ol class="scenario-questions">
               <li><strong>Pilot:</strong> Six weeks without flying is meaningful currency erosion for a 130-hour PPL. This is a flight to a wedding, with months of emotional investment. You are already experiencing external pressure before the checklist even gets there. IMSAFE passes on the surface, but stress and emotional investment are elevated. Personal minimums say 3,000 ft ceiling — departure is at 2,000 ft broken. Departure alone fails the personal minimums test.</li>
               <li><strong>Aircraft:</strong> Assume the aircraft is airworthy. No squawks. Performance is adequate. Not an issue on this flight.</li>
-              <li><strong>enVironment:</strong> AIRMET Sierra covering the middle 90 nm of a 210 nm route. That is not a marginal condition on part of the route — it is IFR conditions for nearly half the flight, with ceilings 600–900 ft and visibility 1–2 SM. A VFR pilot in those conditions is inside a cloud. A moving warm front adds timing uncertainty — forecasts for frontal timing routinely vary by 1–3 hours. The front could be earlier.</li>
+              <li><strong>enVironment:</strong> G-AIRMET Sierra covering the middle 90 nm of a 210 nm route. That is not a marginal condition on part of the route — it is IFR conditions for nearly half the flight, with ceilings 600–900 ft and visibility 1–2 SM. A VFR pilot in those conditions is inside a cloud. A moving warm front adds timing uncertainty — forecasts for frontal timing routinely vary by 1–3 hours. The front could be earlier.</li>
               <li><strong>External pressures:</strong> Wedding rehearsal dinner. Months of anticipation. Friend is expecting you to fly in. These are real, but they describe a social commitment, not a safety margin. A rental car from the departure airport can reach a destination 210 nm away in under 4 hours. The wedding is tomorrow — there is time.</li>
             </ol>
 
             <p class="scenario-takeaway">
-              <strong>No-go — and it's not close.</strong> This briefing shows VFR departure into deteriorating MVFR, transitioning to IFR for nearly half the route. A VFR-only pilot with 130 hours and six weeks off currency has no instrument skills to draw on. The "good weather at destination" data point is a trap — it makes the deteriorating middle third look like a temporary obstacle rather than an absolute barrier. Personal minimums already say no at departure. AIRMET Sierra says no en route. The external pressure quadrant is maximally loaded. The correct answer is a 7-hour drive or a commercial flight — and that decision should be made before the briefing, not after rationalizing through it.
+              <strong>No-go — and it's not close.</strong> This briefing shows VFR departure into deteriorating MVFR, transitioning to IFR for nearly half the route. A VFR-only pilot with 130 hours and six weeks off currency has no instrument skills to draw on. The "good weather at destination" data point is a trap — it makes the deteriorating middle third look like a temporary obstacle rather than an absolute barrier. Personal minimums already say no at departure. G-AIRMET Sierra says no en route. The external pressure quadrant is maximally loaded. The correct answer is a 7-hour drive or a commercial flight — and that decision should be made before the briefing, not after rationalizing through it.
             </p>
           </div>
         </section>
@@ -534,6 +534,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=2026-12-28b"></script>
+  <script src="../../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>

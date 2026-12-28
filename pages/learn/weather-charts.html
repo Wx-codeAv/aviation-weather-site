@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
+  <link rel="stylesheet" href="../../css/main.css?v=2026-12-28c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -131,7 +131,7 @@
         <section id="what">
           <h2>What weather charts are</h2>
           <p>
-            Weather charts are graphical depictions of atmospheric conditions — either current or forecast — over a broad geographic area. Unlike point observations (METAR, ASOS) or line products (PIREPs, AIRMETs), charts show the <em>synoptic picture</em>: the large-scale pressure patterns, frontal boundaries, and circulation that determine what weather will develop and where it will move.
+            Weather charts are graphical depictions of atmospheric conditions — either current or forecast — over a broad geographic area. Unlike point observations (METAR, ASOS) or single reports (PIREPs), charts show the <em>synoptic picture</em>: the large-scale pressure patterns, frontal boundaries, and circulation that determine what weather will develop and where it will move.
           </p>
           <p>
             Three chart families matter most for preflight planning:
@@ -161,10 +161,10 @@
             <li>Whether the isobars along your route are widely spaced (light winds) or packed tightly (significant wind and possible turbulence)</li>
           </ul>
           <p>
-            Prog charts add the dimension of time. A current METAR showing VFR at your destination means nothing if a 24-hr prog chart shows a warm front arriving two hours after your planned arrival. The wise approach: start with the charts to build a mental model of the synoptic situation, then use METARs, TAFs, AIRMETs, and PIREPs to fill in the details.
+            Prog charts add the dimension of time. A current METAR showing VFR at your destination means nothing if a 24-hr prog chart shows a warm front arriving two hours after your planned arrival. The wise approach: start with the charts to build a mental model of the synoptic situation, then use METARs, TAFs, G-AIRMETs, and PIREPs to fill in the details.
           </p>
           <p class="callout">
-            <strong>The chart-first workflow:</strong> Surface analysis → Prog charts (to understand movement) → Upper-level charts (for altitude selection and en route hazards) → METAR/TAF (to verify the model against current observations) → AIRMETs/SIGMETs (for specific hazards). Working this sequence from large-scale to small-scale prevents the point-observation trap.
+            <strong>The chart-first workflow:</strong> Surface analysis → Prog charts (to understand movement) → Upper-level charts (for altitude selection and en route hazards) → METAR/TAF (to verify the model against current observations) → G-AIRMETs/SIGMETs (for specific hazards). Working this sequence from large-scale to small-scale prevents the point-observation trap.
           </p>
         </section>
 
@@ -367,7 +367,7 @@
 
           <h3>Using prog charts operationally</h3>
           <p>
-            The workflow that catches the most problems: compare the current surface analysis chart against the 12-hr and 24-hr prog. Note what moves, what deepens (or fills), and what fronts cross your route. If a cold front that's currently 300 nm west of your destination will reach it by your arrival time, you're not planning a clear-weather flight — you're planning a pre-frontal or frontal flight. Pull the AIRMET Tango (turbulence), Sierra (IFR/mountain obscuration), and Zulu (icing) for that area, and verify whether the TAFs at departure and destination already reflect the frontal timing.
+            The workflow that catches the most problems: compare the current surface analysis chart against the 12-hr and 24-hr prog. Note what moves, what deepens (or fills), and what fronts cross your route. If a cold front that's currently 300 nm west of your destination will reach it by your arrival time, you're not planning a clear-weather flight — you're planning a pre-frontal or frontal flight. Pull the G-AIRMET Tango (turbulence), Sierra (IFR/mountain obscuration), and Zulu (icing) for that area, and verify whether the TAFs at departure and destination already reflect the frontal timing.
           </p>
         </section>
 
@@ -545,7 +545,7 @@
 
           <details class="qa">
             <summary>Q: How do you use weather charts in a preflight weather brief?</summary>
-            <p>Start large and work down to the details. (1) Surface analysis chart — identify the current synoptic situation: where are the Highs, Lows, and fronts relative to your route? (2) Prog charts — project forward to your flight time: will a front cross your route or destination before you arrive? Will conditions deteriorate? (3) Upper-level charts — check 300 mb for jet stream position and turbulence risk, 850/700 mb for icing and low-level wind shear. (4) METARs and TAFs — verify point observations against the synoptic picture. (5) AIRMETs and SIGMETs — confirm whether the NWS has already identified the hazards the charts suggested. Charts give you the framework; observations and advisories fill in the detail. (FAA-H-8083-28 §14)</p>
+            <p>Start large and work down to the details. (1) Surface analysis chart — identify the current synoptic situation: where are the Highs, Lows, and fronts relative to your route? (2) Prog charts — project forward to your flight time: will a front cross your route or destination before you arrive? Will conditions deteriorate? (3) Upper-level charts — check 300 mb for jet stream position and turbulence risk, 850/700 mb for icing and low-level wind shear. (4) METARs and TAFs — verify point observations against the synoptic picture. (5) G-AIRMETs and SIGMETs — confirm whether the NWS has already identified the hazards the charts suggested. Charts give you the framework; observations and advisories fill in the detail. (FAA-H-8083-28 §14)</p>
           </details>
 
           <details class="qa">
@@ -568,7 +568,7 @@
 
             <ol class="scenario-questions">
               <li><strong>Will the front reach my destination during my flight?</strong> The front is 320 nm away at 1800Z. At 28 kt, it travels 28 nm/hr. Your arrival is ~7 hours after the analysis time (2000Z + 2 hr flight = 2200Z, roughly 4 hours after the chart). In 4 hours at 28 kt = 112 nm. Front would be ~208 nm from destination at your arrival time — still well clear. But the 12-hr prog (valid 0600Z) places it ~80 nm away, and the 24-hr prog places it past the destination. This confirms the front arrives sometime between 0600Z and 1800Z tomorrow — after your flight.</li>
-              <li><strong>But what about the pre-frontal environment?</strong> Thunderstorms are plotted along the cold front on the 12-hr prog. Ahead of an active cold front with embedded thunderstorms, VFR conditions can become untenable 100–200 nm in advance due to squall lines, virga, and deteriorating ceilings from advected moisture. Check: is there a Convective SIGMET or AIRMET Tango valid for your route and time?</li>
+              <li><strong>But what about the pre-frontal environment?</strong> Thunderstorms are plotted along the cold front on the 12-hr prog. Ahead of an active cold front with embedded thunderstorms, VFR conditions can become untenable 100–200 nm in advance due to squall lines, virga, and deteriorating ceilings from advected moisture. Check: is there a Convective SIGMET or G-AIRMET Tango valid for your route and time?</li>
               <li><strong>Does the TAF agree with the prog?</strong> Pull the TAF for the destination. If it shows no frontal effects during your arrival window, either the forecaster believes the front timing is later than the prog suggests, or the front will be weaker than expected. A TAF showing TEMPO TSRA at your planned arrival time is a hard signal to delay.</li>
               <li><strong>What's the contingency?</strong> If the front accelerates, you lose VFR to convection en route with limited alternate options. For a VFR-only pilot, a 2-hour buffer between "front arrives" and "I land" may not be enough if the convective line is 100+ nm wide. The safe plan is to fly this morning (front still 400+ nm away) or delay until the day after frontal passage when skies clear. Flying in the afternoon "just ahead" of an approaching convective line is the scenario that traps pilots.</li>
             </ol>
@@ -599,6 +599,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=2026-12-28b"></script>
+  <script src="../../js/main.js?v=2026-12-28c"></script>
 </body>
 </html>
