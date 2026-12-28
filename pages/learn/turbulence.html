@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -92,7 +95,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -408,37 +411,36 @@
                     <rect x="358.5" y="416" width="3" height="16"/>
                     <rect x="358.5" y="442" width="3" height="16"/>
                     <rect x="358.5" y="468" width="3" height="16"/>
-                    <rect x="358.5" y="494" width="3" height="14"/>
                   </g>
                   <text x="360" y="500" font-family="Anton, sans-serif" font-size="12" fill="#f4ecd6" text-anchor="middle" letter-spacing="0.1em">RUNWAY</text>
                   <text x="120" y="430" font-family="JetBrains Mono, monospace" font-size="8" fill="#46552d" text-anchor="middle">grass</text>
 
                   <line x1="28" y1="66" x2="120" y2="66" stroke="#5d6f3c" stroke-width="2.4" marker-end="url(#wk-grn)"/>
-                  <text x="28" y="54" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.1em" fill="#5d6f3c" font-weight="700">CROSSWIND</text>
-                  <text x="28" y="82" font-family="JetBrains Mono, monospace" font-size="8" fill="#5d6f3c">from the left</text>
+                  <text x="28" y="54" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.1em" fill="#4d5d31" font-weight="700">CROSSWIND</text>
+                  <text x="28" y="82" font-family="JetBrains Mono, monospace" font-size="8" fill="#4d5d31">from the left</text>
 
                   <use href="#heavy" transform="translate(360,120)"/>
 
                   <line x1="318" y1="178" x2="318" y2="206" stroke="#0c2541" stroke-width="1.2" opacity="0.5" marker-end="url(#wk-ink)"/>
                   <line x1="402" y1="178" x2="402" y2="206" stroke="#0c2541" stroke-width="1.2" opacity="0.5" marker-end="url(#wk-ink)"/>
-                  <text x="360" y="174" font-family="Manrope, sans-serif" font-size="8" fill="#0c2541" text-anchor="middle" opacity="0.72">both vortices sink below the flight path at several hundred fpm</text>
+                  <text x="360" y="174" font-family="Manrope, sans-serif" font-size="8" fill="#0c2541" text-anchor="middle" opacity="0.8">both vortices sink below the flight path at several hundred fpm</text>
 
                   <path d="M212,150 C252,248 300,330 360,404" fill="none" stroke="#b53d1f" stroke-width="2.2" stroke-dasharray="6,4"/>
                   <path d="M 266.93,260.61 L 267.82,260.44 L 268.76,260.44 L 269.73,260.62 L 270.69,260.98 L 271.60,261.53 L 272.43,262.26 L 273.14,263.16 L 273.70,264.20 L 274.08,265.36 L 274.25,266.61 L 274.20,267.91 L 273.92,269.23 L 273.39,270.51 L 272.63,271.71 L 271.64,272.79 L 270.45,273.70 L 269.08,274.41 L 267.56,274.89 L 265.95,275.10 L 264.29,275.03 L 262.63,274.66 L 261.01,273.99 L 259.51,273.03 L 258.16,271.80 L 257.02,270.32 L 256.13,268.63 L 255.53,266.78 L 255.26,264.81 L 255.33,262.78 L 255.76,260.76 L 256.55,258.80 L 257.68,256.97 L 259.14,255.33 L 260.89,253.95 L 262.89,252.86 L 265.08,252.12 L 267.40,251.77 L 269.80,251.81 L 272.19,252.28 L 274.50,253.16 L 276.66,254.45 L 278.60,256.11 L 280.25,258.12 L 281.56,260.41 L 282.46,262.93 L 282.93,265.61" fill="none" stroke="#b53d1f" stroke-width="2" marker-end="url(#wk-red)"/>
                   <line x1="150" y1="252" x2="246.93" y2="259" stroke="#b53d1f" stroke-width="0.8" stroke-dasharray="2,2"/>
-                  <text x="146" y="250" font-family="Manrope, sans-serif" font-size="9.5" fill="#b53d1f" text-anchor="end" font-weight="600">Upwind vortex</text>
-                  <text x="146" y="262" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#b53d1f" text-anchor="end">drifts onto the runway</text>
+                  <text x="146" y="250" font-family="Manrope, sans-serif" font-size="9.5" fill="#a03318" text-anchor="end" font-weight="600">Upwind vortex</text>
+                  <text x="146" y="262" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#a03318" text-anchor="end">drifts onto the runway</text>
 
                   <path d="M508,150 C548,248 582,330 612,404" fill="none" stroke="#4a7ba6" stroke-width="2.2" stroke-dasharray="6,4"/>
                   <path d="M 555.37,260.61 L 554.48,260.44 L 553.54,260.44 L 552.57,260.62 L 551.61,260.98 L 550.70,261.53 L 549.87,262.26 L 549.16,263.16 L 548.60,264.20 L 548.22,265.36 L 548.05,266.61 L 548.10,267.91 L 548.39,269.23 L 548.91,270.51 L 549.68,271.71 L 550.66,272.79 L 551.86,273.70 L 553.23,274.41 L 554.74,274.89 L 556.35,275.10 L 558.01,275.03 L 559.68,274.66 L 561.29,273.99 L 562.80,273.03 L 564.15,271.80 L 565.29,270.32 L 566.17,268.63 L 566.77,266.78 L 567.04,264.81 L 566.97,262.78 L 566.54,260.76 L 565.75,258.80 L 564.62,256.97 L 563.16,255.33 L 561.41,253.95 L 559.42,252.86 L 557.23,252.12 L 554.90,251.77 L 552.51,251.81 L 550.12,252.28 L 547.81,253.16 L 545.64,254.45 L 543.70,256.11 L 542.05,258.12 L 540.75,260.41 L 539.84,262.93 L 539.37,265.61" fill="none" stroke="#4a7ba6" stroke-width="2" marker-end="url(#wk-blu)"/>
                   <line x1="572" y1="252" x2="575.37" y2="259" stroke="#4a7ba6" stroke-width="0.8" stroke-dasharray="2,2"/>
-                  <text x="576" y="250" font-family="Manrope, sans-serif" font-size="9.5" fill="#4a7ba6" text-anchor="start" font-weight="600">Downwind vortex</text>
-                  <text x="576" y="262" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#4a7ba6" text-anchor="start">blows onto the grass</text>
+                  <text x="576" y="250" font-family="Manrope, sans-serif" font-size="9.5" fill="#2f5d85" text-anchor="start" font-weight="600">Downwind vortex</text>
+                  <text x="576" y="262" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2f5d85" text-anchor="start">blows onto the grass</text>
 
                   <use href="#ga" transform="translate(360,430) scale(0.92)"/>
                   <line x1="360" y1="405" x2="360" y2="416" stroke="#b53d1f" stroke-width="2" marker-end="url(#wk-red)"/>
-                  <text x="474" y="452" font-family="Manrope, sans-serif" font-size="8.5" fill="#b53d1f" font-weight="600" stroke="#f4ecd6" stroke-width="2.6" paint-order="stroke">departing traffic</text>
-                  <text x="474" y="463" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#b53d1f" stroke="#f4ecd6" stroke-width="2.6" paint-order="stroke">flies into the upwind vortex</text>
+                  <text x="474" y="452" font-family="Manrope, sans-serif" font-size="8.5" fill="#a03318" font-weight="600" stroke="#f4ecd6" stroke-width="2.6" paint-order="stroke">departing traffic</text>
+                  <text x="474" y="463" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#a03318" stroke="#f4ecd6" stroke-width="2.6" paint-order="stroke">flies into the upwind vortex</text>
 
                   <use href="#ga" transform="translate(612,430) scale(0.78)" opacity="0.5"/>
                   <text x="612" y="452" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#46552d" text-anchor="middle" stroke="#f4ecd6" stroke-width="2.4" paint-order="stroke">off to the side — clear</text>
@@ -508,7 +510,7 @@
             The FAA uses a <strong>four-level turbulence intensity scale</strong> — light, moderate, severe, extreme — for PIREPs, official forecasts, and weather products. Every pilot should be able to decode the intensity code in a PIREP, understand what the intensity means for the occupants, and know the SIGMET threshold.
           </p>
 
-          <div style="overflow-x: auto; margin: 1.5rem 0 2rem;">
+          <div class="table-scroll" role="region" aria-label="Turbulence intensity table" tabindex="0" style="overflow-x: auto; margin: 1.5rem 0 2rem;">
             <table class="atmo-table" style="max-width: 100%; width: 100%;">
               <thead>
                 <tr>
@@ -779,13 +781,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="icing.html" class="concept-nav-link">← Aircraft Icing</a>
           <a href="fronts-pressure-systems.html" class="concept-nav-link">Fronts &amp; Pressure Systems →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

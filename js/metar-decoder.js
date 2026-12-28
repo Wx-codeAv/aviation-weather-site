@@ -1061,6 +1061,8 @@ function buildWindSVG(wind, windVar, gridWind) {
   let color = '#5d6f3c';                 // sage — light
   if (speed >= 25) color = '#b53d1f';     // rust — strong
   else if (speed >= 15) color = '#d9a521'; // sun — moderate
+  // The same three colors, dark enough to read as text
+  const textColor = speed >= 25 ? '#a03318' : speed >= 15 ? '#7d5b06' : '#4d5d31';
 
   const calm = wind.dir === 0 && speed === 0;
 
@@ -1079,7 +1081,7 @@ function buildWindSVG(wind, windVar, gridWind) {
   let center = '';
   if (wind.dir === 'VRB') {
     center = `<circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="4,3"/>
-    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="${color}">VRB</text>`;
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="${textColor}">VRB</text>`;
   } else if (calm) {
     center = `<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="${color}" stroke-width="2"/>
     <circle cx="${cx}" cy="${cy}" r="2.5" fill="${color}"/>`;
@@ -1108,7 +1110,7 @@ function buildWindSVG(wind, windVar, gridWind) {
   </g>
   ${center}
   <text x="${cx}" y="210" text-anchor="middle" font-family="Anton,sans-serif" font-size="15" fill="#0c2541">${dirLabel}</text>
-  <text x="${cx}" y="227" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="${color}">${speedLabel}</text>
+  <text x="${cx}" y="227" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="${textColor}">${speedLabel}</text>
   ${varLabel ? `<text x="${cx}" y="239" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#2d4360">${varLabel}</text>` : ''}
 </svg>`;
 }
@@ -1138,7 +1140,7 @@ function buildCloudSVG(sky, ceiling) {
     OVC: 'rgba(12,37,65,0.85)',
     VV:  'rgba(181,61,31,0.5)'
   };
-  const TEXT_ON = { FEW: '#2d4360', SCT: '#fff', BKN: '#fff', OVC: '#fff', VV: '#fff' };
+  const TEXT_ON = { FEW: '#2d4360', SCT: '#0c2541', BKN: '#fff', OVC: '#fff', VV: '#fff' };
 
   const sorted = [...sky].filter(l => l.height !== null).sort((a, b) => a.height - b.height);
 
@@ -1147,7 +1149,7 @@ function buildCloudSVG(sky, ceiling) {
   for (let i = 1; i <= 4; i++) {
     const alt = (maxAlt / 4) * i, y = altToY(alt);
     grid += `<line x1="${barX}" y1="${y.toFixed(1)}" x2="${barX + barW}" y2="${y.toFixed(1)}" stroke="#b9a87a" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.7"/>
-    <text x="${barX - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#b9a87a">${alt / 1000}k</text>`;
+    <text x="${barX - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#6b5d33">${alt / 1000}k</text>`;
   }
 
   // Coverage bands. Cover code sits inside the band; height (+CB, +ceiling tag)
@@ -1164,7 +1166,7 @@ function buildCloudSVG(sky, ceiling) {
     let right = layer.height.toLocaleString() + ' ft';
     if (layer.cb)  right += ' ' + layer.cb;
     if (isCeil)    right += ' · CEIL';
-    const rcolor  = isCeil ? '#b53d1f' : '#2d4360';
+    const rcolor  = isCeil ? '#a03318' : '#2d4360';
     const rweight = isCeil ? ' font-weight="700"' : '';
     bands += `<rect x="${barX}" y="${(y - bh/2).toFixed(1)}" width="${barW}" height="${bh}" fill="${fill}" rx="2"${outline}/>
     <text x="${barX + barW/2}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="${TEXT_ON[layer.cover] || '#fff'}">${layer.cover}</text>
@@ -1176,8 +1178,8 @@ function buildCloudSVG(sky, ceiling) {
   let clearLabel = '';
   if (sorted.length === 0 && clearCover) {
     const my = (yTop + yBot) / 2;
-    clearLabel = `<text x="${barX + barW/2}" y="${my - 3}" text-anchor="middle" font-family="Anton,sans-serif" font-size="15" fill="#5d6f3c">${clearCover.cover}</text>
-    <text x="${barX + barW/2}" y="${my + 14}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#5d6f3c">Sky clear</text>`;
+    clearLabel = `<text x="${barX + barW/2}" y="${my - 3}" text-anchor="middle" font-family="Anton,sans-serif" font-size="15" fill="#4d5d31">${clearCover.cover}</text>
+    <text x="${barX + barW/2}" y="${my + 14}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#4d5d31">Sky clear</text>`;
   }
 
   return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:230px;display:block;margin:0 auto;">
@@ -1185,7 +1187,7 @@ function buildCloudSVG(sky, ceiling) {
   <rect x="${barX}" y="${yTop}" width="${barW}" height="${chartH}" fill="rgba(74,123,166,0.06)" stroke="#b9a87a" stroke-width="0.8"/>
   ${grid}
   <rect x="${barX}" y="${yBot}" width="${barW}" height="7" fill="rgba(93,111,60,0.45)"/>
-  <text x="${barX + barW/2}" y="${yBot + 18}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#5d6f3c">GROUND</text>
+  <text x="${barX + barW/2}" y="${yBot + 18}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#4d5d31">GROUND</text>
   ${bands}
   ${clearLabel}
 </svg>`;

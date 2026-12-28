@@ -433,6 +433,6 @@ test('the decoder loads the check and has a place for it', () => {
 test('the builder keeps its storage key and its gust spread starts off', () => {
   const page = readRepoFile('pages/minimums.html');
   assert.match(page, /crosswindwx_minimums_v2/);
-  assert.match(page, /<input type="checkbox" id="gust-spread-on">/);
+  assert.match(page, /<input type="checkbox" id="gust-spread-on" aria-labelledby="gust-spread-on-label">/);
   assert.match(page, /<input type="range" id="gust-spread"/);
 });

@@ -23,12 +23,13 @@
   <link rel="stylesheet" href="../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container">
       <a href="../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="learn.html">Learn</a></li>
             <li><a href="acs.html">ACS</a></li>
@@ -62,6 +63,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <section class="concept-hero">
     <div class="container">
       <p class="hero-eyebrow">Section 01 / Learn</p>
@@ -72,7 +75,7 @@
     </div>
   </section>
 
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container">
       <h2 class="sr-only">Weather concepts</h2>
 
@@ -228,6 +231,8 @@
       <p style="margin-top: 3rem;"><a href="../index.html">← Back to home</a></p>
 
     </div>
+  </div>
+
   </main>
 
   <footer>

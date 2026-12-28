@@ -76,7 +76,7 @@
       color: var(--sage);
       margin-bottom: 0.4rem;
     }
-    .cw-unit { color: var(--rule); font-size: 0.68rem; }
+    .cw-unit { color: var(--ink-soft); font-size: 0.68rem; }
 
     .cw-inputs-panel input[type="number"],
     .cw-inputs-panel input[type="text"] {
@@ -192,7 +192,7 @@
       color: #f4ecd6;
       line-height: 1;
     }
-    .cw-stat-value.zero { color: rgba(244,236,214,0.3); font-size: 1.6rem; }
+    .cw-stat-value.zero { color: rgba(244,236,214,0.75); font-size: 1.6rem; }
     .cw-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
     .cw-recip-label {
       display: inline-block;
@@ -201,19 +201,19 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       background: rgba(255,255,255,0.12);
-      color: rgba(244,236,214,0.55);
+      color: rgba(244,236,214,0.8);
       padding: 1px 5px;
       margin-left: 0.4rem;
       vertical-align: middle;
     }
     .cw-stat-sub { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; margin-top: 0.2rem; }
-    .side-left  { color: var(--sky); }
+    .side-left  { color: #6ea8d4; }
     .side-right { color: var(--sun); }
     .cw-tail-tag {
       display: inline-block;
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      background: var(--rust);
+      background: #a03318;
       color: #f4ecd6;
       padding: 1px 7px;
       letter-spacing: 0.1em;
@@ -233,7 +233,7 @@
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: rgba(244,236,214,0.45);
+      color: rgba(244,236,214,0.7);
       margin-bottom: 0.15rem;
     }
     .cw-gust-value { font-family: var(--font-mono); font-size: 0.95rem; color: rgba(244,236,214,0.8); }
@@ -353,13 +353,14 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="learn.html">Learn</a></li>
             <li><a href="acs.html">ACS</a></li>
@@ -392,6 +393,8 @@
       </div>
     </div>
   </header>
+
+  <main id="main" tabindex="-1">
 
   <!-- ============== Hero ============== -->
   <section class="cw-hero">
@@ -503,7 +506,7 @@
 
           <div id="cw-compare" class="cw-compare-section" style="display:none">
             <h3 class="cw-compare-heading">Runway comparison</h3>
-            <div id="cw-compare-inner"></div>
+            <div id="cw-compare-inner" role="region" aria-label="Runway comparison table" tabindex="0"></div>
             <p class="cw-compare-note">Both ends of each runway use the same wind. Only the angle between wind and heading changes.</p>
           </div>
         </div>
@@ -593,6 +596,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ============== Footer ============== -->
   <footer>
     <div class="container">
@@ -608,7 +613,8 @@ const C = [180, 170];        // diagram center (compass + runway pivot)
 const MIN_DRAW = 0.3;        // minimum kt to bother drawing an arrow
 
 // ── Colors ──
-const RUST = '#b53d1f', SAGE = '#5d6f3c', SKY = '#4a7ba6', SUN = '#d9a521', INK = '#0c2541';
+const RUST = '#a03318', SAGE = '#4d5d31', SKY = '#2f5d85', SUN = '#d9a521', INK = '#0c2541';
+const SKY_TEXT = '#264d70', SUN_TEXT = '#5f4504';   // labels that can sit on the runway
 
 // ── Main compute ──
 function compute() {
@@ -905,7 +911,7 @@ function bvec(deg) { const r = deg * Math.PI / 180; return [Math.sin(r), -Math.c
 function compass() {
   return `
     <circle cx="${C[0]}" cy="${C[1]}" r="148" fill="none" stroke="${INK}" stroke-width="0.6" opacity="0.1"/>
-    <g font-family="JetBrains Mono,monospace" font-size="11" fill="${INK}" opacity="0.45" text-anchor="middle">
+    <g font-family="JetBrains Mono,monospace" font-size="11" fill="${INK}" opacity="0.8" text-anchor="middle">
       <text x="${C[0]}" y="16">N</text>
       <text x="${C[0]}" y="${C[1]+156}">S</text>
       <text x="${C[0]+152}" y="${C[1]+4}">E</text>
@@ -919,7 +925,7 @@ function compass() {
 function runwayShape(rwyNum, hdgOverride, label, recipLabel) {
   if (!rwyNum) {
     return `<text x="${C[0]}" y="${C[1]}" text-anchor="middle" dominant-baseline="middle"
-      font-family="JetBrains Mono,monospace" font-size="11" fill="${INK}" opacity="0.4">enter a runway number</text>`;
+      font-family="JetBrains Mono,monospace" font-size="11" fill="${INK}" opacity="0.8">enter a runway number</text>`;
   }
   const H = hdgOverride !== undefined ? hdgOverride : (rwyNum === 36 ? 360 : rwyNum * 10);
   const a = bvec(H), p = bvec(H + 90);
@@ -945,7 +951,7 @@ function runwayShape(rwyNum, hdgOverride, label, recipLabel) {
     <text x="${nb[0].toFixed(1)}" y="${nb[1].toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
       font-family="Anton,Impact,sans-serif" font-size="18" fill="${INK}">${label || pad(rwyNum)}</text>
     <text x="${ne[0].toFixed(1)}" y="${ne[1].toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
-      font-family="Anton,Impact,sans-serif" font-size="13" fill="${INK}" opacity="0.45">${recipLabel || pad(recip(rwyNum))}</text>`;
+      font-family="Anton,Impact,sans-serif" font-size="13" fill="${INK}" opacity="0.8">${recipLabel || pad(recip(rwyNum))}</text>`;
 }
 
 function drawRunway(rwyNum, svgId) {
@@ -1015,7 +1021,7 @@ function drawSVG(r, speed, gusts, svgId) {
       <text x="${mx.toFixed(1)}" y="${(my-3).toFixed(1)}" text-anchor="start" dominant-baseline="middle"
         font-family="JetBrains Mono,monospace" font-size="11" fill="${RUST}">${wlbl}</text>
       <text x="${mx.toFixed(1)}" y="${(my+10).toFixed(1)}" text-anchor="start" dominant-baseline="middle"
-        font-family="JetBrains Mono,monospace" font-size="9" fill="${RUST}" opacity="0.8">from ${Math.round(windDir)}°</text>`;
+        font-family="JetBrains Mono,monospace" font-size="9" fill="${RUST}">from ${Math.round(windDir)}°</text>`;
   }
 
   // Headwind / tailwind leg (along the runway axis); label beyond the arrowhead.
@@ -1030,7 +1036,7 @@ function drawSVG(r, speed, gusts, svgId) {
     hwSVG = `<line x1="${C[0]}" y1="${C[1]}" x2="${foot[0].toFixed(1)}" y2="${foot[1].toFixed(1)}"
       stroke="${col}" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#${mk})"/>
       <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
-        font-family="JetBrains Mono,monospace" font-size="11" fill="${col}">${hlbl}</text>`;
+        font-family="JetBrains Mono,monospace" font-size="11" fill="${isTail ? SUN_TEXT : SKY_TEXT}">${hlbl}</text>`;
   }
 
   // Crosswind leg (perpendicular to the runway); label beyond the arrowhead.
@@ -1094,12 +1100,12 @@ function rwyCard(r, isRecip) {
     <div class="cw-stats">
       <div>
         <div class="cw-stat-label">${hwType}</div>
-        <div class="cw-stat-value${hwClass}">${Math.round(r.hwAbs)} <small style="font-size:0.9rem;opacity:0.6">kt</small></div>
+        <div class="cw-stat-value${hwClass}">${Math.round(r.hwAbs)} <small style="font-size:0.9rem;opacity:0.8">kt</small></div>
         ${tailTag}
       </div>
       <div>
         <div class="cw-stat-label">Crosswind</div>
-        <div class="cw-stat-value${cwClass}">${Math.round(r.cwAbs)} <small style="font-size:0.9rem;opacity:0.6">kt</small></div>
+        <div class="cw-stat-value${cwClass}">${Math.round(r.cwAbs)} <small style="font-size:0.9rem;opacity:0.8">kt</small></div>
         ${sideTxt}
       </div>
     </div>
@@ -1129,7 +1135,7 @@ function renderCompareAll(runways, hasGusts) {
   const cwRow   = runways.map(r => `<td>${cell(r.cwAbs, r.side)}</td>`).join('');
   const hwRow   = runways.map(r => `<td>${cell(r.hwAbs, r.tail ? 'TAIL' : '', r.tail)}</td>`).join('');
   const tailRow = runways.map(r => {
-    const style = r.tail ? ` style="color:${RUST}"` : '';
+    const style = r.tail ? ` style="color:var(--rust)"` : '';
     return `<td${style}>${r.tail ? '⚠ Yes' : 'No'}</td>`;
   }).join('');
 

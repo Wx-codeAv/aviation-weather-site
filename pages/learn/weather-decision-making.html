@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -91,7 +94,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -164,7 +167,7 @@
 
               <!-- ── Pilot (top-left) ── -->
               <rect x="10" y="10" width="330" height="138" fill="white" stroke="#b9a87a" stroke-width="1"/>
-              <rect x="10" y="10" width="330" height="30" fill="#4a7ba6"/>
+              <rect x="10" y="10" width="330" height="30" fill="#33618a"/>
               <text x="26" y="30" font-family="Anton,sans-serif" font-size="13" fill="#f4ecd6" letter-spacing="0.08em">P — PILOT</text>
               <text x="26" y="58"  font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">Am I legal and current for this flight?</text>
               <text x="26" y="76"  font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">Am I rested and fit? (IMSAFE)</text>
@@ -194,7 +197,7 @@
 
               <!-- ── External pressures (bottom-right) ── -->
               <rect x="360" y="162" width="330" height="138" fill="white" stroke="#b9a87a" stroke-width="1"/>
-              <rect x="360" y="162" width="330" height="30" fill="#a07810"/>
+              <rect x="360" y="162" width="330" height="30" fill="#7d5b06"/>
               <text x="376" y="182" font-family="Anton,sans-serif" font-size="13" fill="#f4ecd6" letter-spacing="0.08em">E — EXTERNAL PRESSURES</text>
               <text x="376" y="210" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">Am I facing schedule or passenger pressure?</text>
               <text x="376" y="228" font-family="Manrope,sans-serif" font-size="11" fill="#2d4360">Would I make this call with my CFI watching?</text>
@@ -204,7 +207,7 @@
 
               <!-- Center label -->
               <rect x="305" y="138" width="90" height="30" fill="#f4ecd6"/>
-              <text x="350" y="157" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="#b9a87a" letter-spacing="0.1em">PAVE</text>
+              <text x="350" y="157" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="#6b5d33" letter-spacing="0.1em">PAVE</text>
 
               <!-- Outer border -->
               <rect x="1" y="1" width="698" height="308" fill="none" stroke="#b9a87a" stroke-width="0.5"/>
@@ -500,13 +503,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="wind-shear-mountain-wave.html" class="concept-nav-link">← Wind Shear &amp; Mountain Wave</a>
           <a href="../acs.html" class="concept-nav-link">ACS Checkride Mapping →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

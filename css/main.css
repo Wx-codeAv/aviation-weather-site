@@ -13,9 +13,11 @@
   --buff-dark: #e8dcb8;     /* slightly darker for depth */
   --ink: #0c2541;           /* navy "ink" for text */
   --ink-soft: #2d4360;      /* softer navy for body text */
-  --sage: #5d6f3c;          /* aviation green */
-  --rust: #b53d1f;          /* aviation red / caution */
-  --sky: #4a7ba6;           /* navigation chart blue */
+  /* These four are used as text, so each one reaches 4.5:1 on --surface, --buff, and --buff-dark. */
+  --sage: #4d5d31;          /* aviation green */
+  --rust: #a03318;          /* aviation red / caution */
+  --sky: #2f5d85;           /* navigation chart blue */
+  --sun-text: #7d5b06;      /* --sun, dark enough for text on a light background */
   --sun: #d9a521;           /* METAR yellow / runway markings */
   --rule: #b9a87a;          /* hairline color, like chart contour lines */
 
@@ -58,9 +60,10 @@ html[data-theme="dark"] {
   --ink: #e9e4d6;           /* primary text: warm instrument off-white */
   --ink-soft: #9fb1c0;      /* secondary text: muted slate */
   --sage: #82c882;          /* mint green (matches Minimums card readouts); reads clean on the dark field */
-  --rust: #e0613f;
+  --rust: #ec7a59;
   --sky: #6ea8d4;
   --sun: #e3ad2e;
+  --sun-text: #e3ad2e;
   --rule: #314656;          /* hairlines, visible on dark */
   --surface: #18242f;       /* elevated panels */
   color-scheme: dark;
@@ -118,7 +121,7 @@ html[data-theme="dark"] .atmo-table thead th {
   html[data-theme="dark"] {
     --buff: #f4ecd6; --buff-dark: #e8dcb8;
     --ink: #0c2541;  --ink-soft: #2d4360;
-    --sage: #5d6f3c; --rust: #b53d1f; --sky: #4a7ba6; --sun: #d9a521;
+    --sage: #4d5d31; --rust: #a03318; --sky: #2f5d85; --sun: #d9a521; --sun-text: #7d5b06;
     --rule: #b9a87a; --surface: #fffaf0;
     color-scheme: light;
   }
@@ -149,7 +152,7 @@ html[data-theme="dark"] .taf-type-prob40 { color: var(--sun); }
     --buff: #f4ecd6; --buff-dark: #e8dcb8;
     --ink: #0c2541;  --ink-soft: #2d4360;
     --rule: #b9a87a; --surface: #fffaf0;
-    --sage: #5d6f3c; --rust: #b53d1f; --sky: #4a7ba6; --sun: #d9a521;
+    --sage: #4d5d31; --rust: #a03318; --sky: #2f5d85; --sun: #d9a521; --sun-text: #7d5b06;
     color-scheme: light;
     background: #fffaf0;
   }
@@ -157,6 +160,21 @@ html[data-theme="dark"] .taf-type-prob40 { color: var(--sun); }
 
 /* ---------- Reset & base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+
+/* Skip link: off screen until it has keyboard focus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--buff);
+  border: 2px solid var(--sun);
+}
+.skip-link:focus { top: 0.6rem; color: var(--buff); }
+main:focus { outline: none; }
+@media print { .skip-link { display: none; } }
 html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
@@ -454,10 +472,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
   letter-spacing: 0.18em;
   color: var(--sage);
   margin-bottom: 1.1rem;
-  text-align: center;          /* the tick is inline (see ::before), so it flows
+  text-align: left;            /* the tick is inline (see ::before), so it flows
                                   with the label and stays attached whether the
                                   text sits on one line or wraps to two */
 }
+.hero .hero-eyebrow { text-align: center; }   /* the homepage hero is centered */
 .hero-eyebrow::before {
   content: "";
   display: inline-block;
@@ -1012,7 +1031,7 @@ footer .container {
   border: none;
 }
 .breadcrumb a:hover { color: var(--rust); }
-.breadcrumb-sep { color: var(--rule); margin: 0 0.5rem; }
+.breadcrumb-sep { color: var(--ink-soft); margin: 0 0.5rem; }
 
 /* ---------- Concept hero ---------- */
 .concept-hero {
@@ -1350,6 +1369,7 @@ footer .container {
   left: 0;
   color: var(--sun);
 }
+.takeaway-box a, .scenario-takeaway a { color: #6ea8d4; }   /* these panels are navy in both themes */
 .takeaway-list strong { color: var(--sun); font-weight: 700; }
 
 /* ---------- Bottom nav between concepts ---------- */
@@ -1598,7 +1618,9 @@ footer .container {
               transform var(--dur-2) var(--ease-out);
   white-space: nowrap;
 }
-.decoder-btn:hover { background: #933018; transform: translate(-1px,-1px); }
+html[data-theme="dark"] .decoder-btn:not(.decoder-btn--secondary) { color: #0f1923; }
+.decoder-btn:hover { background: #7f2611; transform: translate(-1px,-1px); }
+html[data-theme="dark"] .decoder-btn:not(.decoder-btn--secondary):hover { background: #f29a7f; }
 .decoder-btn:active { transform: translate(0,0); }
 .decoder-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .decoder-btn--secondary {
@@ -1769,7 +1791,6 @@ html[data-theme="dark"] .tl-ov-unknown { color: var(--buff); }
   font-style: normal;
   font-size: 0.6rem;
   color: var(--ink-soft);
-  opacity: 0.75;
   margin-top: 1px;
 }
 .cat-seg.active { border-color: transparent; }
@@ -1817,7 +1838,7 @@ html[data-theme="dark"] .tl-ov-unknown { color: var(--buff); }
 .decoder-raw-label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: rgba(244,236,214,0.62);   /* was 0.4; lifted for AA on navy */
+  color: rgba(244,236,214,0.7);   /* clears 4.5:1 on navy */
   text-transform: uppercase;
   letter-spacing: 0.18em;
   margin: 0 0 0.6rem;
@@ -1993,7 +2014,7 @@ html[data-theme="dark"] .tl-ov-unknown { color: var(--buff); }
   background: none;
   border: none;
   border-bottom: 3px solid transparent;
-  color: rgba(244,236,214,0.45);
+  color: rgba(244,236,214,0.7);
   font-family: var(--font-display);
   font-size: 1.15rem;
   letter-spacing: 0.06em;
@@ -2191,10 +2212,10 @@ html[data-theme="dark"] .tl-ov-unknown { color: var(--buff); }
 /* Type label colors */
 .taf-type-base   { background: rgba(12,37,65,0.12);   color: var(--ink); }
 .taf-type-fm     { background: rgba(74,123,166,0.18); color: #1a5ba6; }
-.taf-type-tempo  { background: rgba(181,61,31,0.12);  color: var(--rust); }
+.taf-type-tempo  { background: rgba(181,61,31,0.08);  color: var(--rust); }
 .taf-type-becmg  { background: rgba(93,111,60,0.15);  color: var(--sage); }
-.taf-type-prob30 { background: rgba(217,165,33,0.15); color: #8a6200; }
-.taf-type-prob40 { background: rgba(217,165,33,0.2);  color: #8a6200; }
+.taf-type-prob30 { background: rgba(217,165,33,0.15); color: #6f4f00; }
+.taf-type-prob40 { background: rgba(217,165,33,0.2);  color: #6f4f00; }
 .taf-type-inter  { background: rgba(74,123,166,0.12); color: #1a5ba6; }
 
 .taf-group-header .cat-badge { font-size: 0.82rem; padding: 1px 7px; }
@@ -2352,9 +2373,9 @@ html[data-theme="dark"] .tl-ov-unknown { color: var(--buff); }
    fields surface their cream text washes out. Flip to --ink (dark in light mode,
    light in dark mode) so they stay legible in both themes. The navy example panel
    above keeps the cream tokens and is unaffected. */
-.pirep-field-code.ptok-type,
-.pirep-field-code.ptok-loc,
-.pirep-field-code.ptok-temp { color: var(--ink); }
+.pirep-field-code[class*="ptok-"] { color: var(--ink); }
+.pirep-field-code.ptok-sky,
+.pirep-field-code.ptok-ic { background: rgba(12,37,65,0.2); }
 
 /* ============================================
    Polish & accessibility

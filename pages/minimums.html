@@ -231,7 +231,7 @@
     }
     .card-subtitle {
       font-size: 0.68rem;
-      color: rgba(244,236,214,0.4);
+      color: rgba(244,236,214,0.7);
       margin-top: 0.2rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -240,7 +240,7 @@
       font-size: 0.63rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
-      color: rgba(244,236,214,0.4);
+      color: rgba(244,236,214,0.7);
       margin-top: 0.75rem;
       margin-bottom: 0.2rem;
     }
@@ -253,7 +253,7 @@
       font-size: 0.82rem;
       gap: 0.5rem;
     }
-    .card-key { color: rgba(244,236,214,0.55); flex-shrink: 0; }
+    .card-key { color: rgba(244,236,214,0.75); flex-shrink: 0; }
     .card-val { font-weight: 500; text-align: right; }
     .card-val.green  { color: #82c882; }
     .card-val.yellow { color: var(--sun); }
@@ -356,7 +356,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       line-height: 1.6;
-      color: rgba(244,236,214,0.45);
+      color: rgba(244,236,214,0.7);
       text-align: center;
     }
     /* Cut/fold instruction & fold guide — only shown on the printed sheet */
@@ -497,12 +497,13 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container">
       <a href="../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="learn.html">Learn</a></li>
             <li><a href="acs.html">ACS</a></li>
@@ -535,6 +536,8 @@
       </div>
     </div>
   </header>
+
+  <main id="main" tabindex="-1">
 
   <!-- Hero -->
   <section class="minimums-hero">
@@ -585,11 +588,11 @@
 
           <div class="min-toggle-row">
             <div>
-              <div class="min-label">Night VFR authorized</div>
+              <div class="min-label" id="night-vfr-label">Night VFR authorized</div>
               <div class="min-sublabel">Within my personal limits</div>
             </div>
             <label class="toggle-switch">
-              <input type="checkbox" id="night-vfr">
+              <input type="checkbox" id="night-vfr" aria-labelledby="night-vfr-label">
               <span class="toggle-slider"></span>
             </label>
           </div>
@@ -620,11 +623,11 @@
 
           <div class="min-toggle-row">
             <div>
-              <div class="min-label">IFR / IMC operations</div>
+              <div class="min-label" id="imc-label">IFR / IMC operations</div>
               <div class="min-sublabel">Only if instrument-rated · 14 CFR 61.3(e)</div>
             </div>
             <label class="toggle-switch">
-              <input type="checkbox" id="imc">
+              <input type="checkbox" id="imc" aria-labelledby="imc-label">
               <span class="toggle-slider"></span>
             </label>
           </div>
@@ -663,11 +666,11 @@
 
           <div class="min-toggle-row">
             <div>
-              <div class="min-label">Limit gust spread</div>
+              <div class="min-label" id="gust-spread-on-label">Limit gust spread</div>
               <div class="min-sublabel">Optional. Off unless you turn it on.<br>Gust speed minus steady wind speed</div>
             </div>
             <label class="toggle-switch">
-              <input type="checkbox" id="gust-spread-on">
+              <input type="checkbox" id="gust-spread-on" aria-labelledby="gust-spread-on-label">
               <span class="toggle-slider"></span>
             </label>
           </div>
@@ -850,6 +853,8 @@
       <p class="storage-note">Currency dates save in this browser and update automatically each day. Always verify against your own logbook.</p>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <div class="container">

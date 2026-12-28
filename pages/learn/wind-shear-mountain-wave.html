@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -91,7 +94,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -219,25 +222,25 @@
 
                   <!-- ===== intended glidepath ===== -->
                   <line x1="726" y1="212" x2="214" y2="356" stroke="#8a7a52" stroke-width="1.4" stroke-dasharray="7,5"/>
-                  <text x="470" y="322" font-family="JetBrains Mono, monospace" font-size="8" fill="#8a7a52">intended glidepath</text>
+                  <text x="470" y="322" font-family="JetBrains Mono, monospace" font-size="8" fill="#6b5d33">intended glidepath</text>
 
                   <!-- ===== actual flight path (red): balloon then sink ===== -->
                   <path d="M726,206 C670,182 612,176 560,192 C500,210 452,250 408,286 C360,324 300,344 214,352" fill="none" stroke="#b53d1f" stroke-width="2.6"/>
-                  <text x="556" y="168" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f" letter-spacing="0.04em" text-anchor="middle">actual path</text>
+                  <text x="556" y="168" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318" letter-spacing="0.04em" text-anchor="middle">actual path</text>
 
                   <!-- ===== aircraft at the 3 phases ===== -->
                   <!-- Phase 1: headwind, ballooning, airspeed up -->
                   <use href="#ac" transform="translate(602,186) rotate(-8)"/>
                   <circle cx="628" cy="205" r="10" fill="#fffefa" stroke="#b53d1f" stroke-width="1.6"/>
-                  <text x="628" y="209" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b53d1f" text-anchor="middle">1</text>
-                  <text x="648" y="120" font-family="Manrope, sans-serif" font-size="9.5" fill="#b53d1f" font-weight="600" text-anchor="middle">Headwind</text>
+                  <text x="628" y="209" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#a03318" text-anchor="middle">1</text>
+                  <text x="648" y="120" font-family="Manrope, sans-serif" font-size="9.5" fill="#a03318" font-weight="600" text-anchor="middle">Headwind</text>
                   <text x="648" y="132" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2d4360" text-anchor="middle">airspeed ↑ — instinct:</text>
                   <text x="648" y="142" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2d4360" text-anchor="middle">reduce power (the trap)</text>
 
                   <!-- Phase 2: downdraft core, sinking -->
                   <use href="#ac" transform="translate(408,290) rotate(6)"/>
                   <circle cx="408" cy="272" r="10" fill="#fffefa" stroke="#b53d1f" stroke-width="1.6"/>
-                  <text x="408" y="276" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b53d1f" text-anchor="middle">2</text>
+                  <text x="408" y="276" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#a03318" text-anchor="middle">2</text>
                   <text x="470" y="238" font-family="Manrope, sans-serif" font-size="9.5" fill="#2a5ba0" font-weight="600" text-anchor="start">Downdraft core</text>
                   <text x="470" y="250" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2d4360" text-anchor="start">rapid sink — power</text>
                   <text x="470" y="260" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2d4360" text-anchor="start">already reduced</text>
@@ -245,8 +248,8 @@
                   <!-- Phase 3: tailwind, airspeed collapse, low & slow -->
                   <use href="#ac" transform="translate(250,340) rotate(2)"/>
                   <circle cx="258" cy="316" r="10" fill="#fffefa" stroke="#b53d1f" stroke-width="1.6"/>
-                  <text x="258" y="320" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b53d1f" text-anchor="middle">3</text>
-                  <text x="196" y="404" font-family="Manrope, sans-serif" font-size="9.5" fill="#b53d1f" font-weight="600" text-anchor="middle">Tailwind — airspeed collapses</text>
+                  <text x="258" y="320" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#a03318" text-anchor="middle">3</text>
+                  <text x="196" y="404" font-family="Manrope, sans-serif" font-size="9.5" fill="#a03318" font-weight="600" text-anchor="middle">Tailwind — airspeed collapses</text>
                   <text x="196" y="416" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2d4360" text-anchor="middle">low, slow, near idle — cannot recover</text>
 
                   <rect x="1" y="1" width="798" height="478" fill="none" stroke="#b9a87a" stroke-width="0.6"/>
@@ -320,7 +323,7 @@
                 <line x1="16" y1="110" x2="54" y2="110" marker-end="url(#mw-sky)"/>
                 <line x1="16" y1="150" x2="48" y2="150" marker-end="url(#mw-sky)"/>
               </g>
-              <text x="16" y="58" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.08em" fill="#5d6f3c" font-weight="700">WIND</text>
+              <text x="16" y="58" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.08em" fill="#4d5d31" font-weight="700">WIND</text>
               <text x="18" y="250" font-family="JetBrains Mono, monospace" font-size="8" fill="#3e4a2a" font-weight="600" stroke="#fffaf0" stroke-width="2.6" paint-order="stroke">strong</text>
               <text x="18" y="261" font-family="JetBrains Mono, monospace" font-size="8" fill="#3e4a2a" font-weight="600" stroke="#fffaf0" stroke-width="2.6" paint-order="stroke">cross-ridge</text>
               <text x="18" y="272" font-family="JetBrains Mono, monospace" font-size="8" fill="#3e4a2a" font-weight="600" stroke="#fffaf0" stroke-width="2.6" paint-order="stroke">wind</text>
@@ -365,9 +368,9 @@
               <!-- aircraft tossed in the rotor -->
               <use href="#mwac" transform="translate(300,320) rotate(-16) scale(0.72)"/>
               <!-- label with leader, clear of the loop -->
-              <text x="300" y="280" font-family="Anton, sans-serif" font-size="12" fill="#b53d1f" text-anchor="middle" letter-spacing="0.07em">ROTOR</text>
+              <text x="300" y="280" font-family="Anton, sans-serif" font-size="12" fill="#a03318" text-anchor="middle" letter-spacing="0.07em">ROTOR</text>
               <line x1="300" y1="284" x2="300" y2="298" stroke="#b53d1f" stroke-width="0.8"/>
-              <text x="392" y="330" font-family="Manrope, sans-serif" font-size="8" fill="#b53d1f" font-weight="600" stroke="#fffaf0" stroke-width="2.6" paint-order="stroke">violent low-level turbulence</text>
+              <text x="392" y="330" font-family="Manrope, sans-serif" font-size="8" fill="#a03318" font-weight="600" stroke="#fffaf0" stroke-width="2.6" paint-order="stroke">violent low-level turbulence</text>
               <line x1="344" y1="322" x2="388" y2="328" stroke="#b53d1f" stroke-width="0.8" stroke-dasharray="2,2"/>
 
               <!-- aircraft in the smooth wave aloft -->
@@ -572,13 +575,15 @@
         </div>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="pireps.html" class="concept-nav-link">← PIREPs</a>
           <a href="weather-decision-making.html" class="concept-nav-link">Weather Decision-Making →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->
