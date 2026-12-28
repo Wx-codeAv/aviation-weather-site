@@ -57,6 +57,7 @@ function openNavlog({ saved = null } = {}) {
     FileReader: class { readAsText(file) { this.onload({ target: { result: file.text } }); } },
     alert: (m) => alerts.push(String(m)), confirm: () => true,
   };
+  context.addEventListener = () => {};
   context.window = context;
   vm.createContext(context);
   for (const file of ['js/poh-c172s.js', 'js/poh-interp.js', 'js/navlog-math.js']) vm.runInContext(read(file), context, { filename: file });

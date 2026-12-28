@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png">
-  <link rel="stylesheet" href="../css/main.css?v=2026-12-28">
+  <link rel="stylesheet" href="../css/main.css?v=2026-12-28b">
   <style>
     /* ─── Hero ─── */
     .nl-hero { padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--rule); }
@@ -409,7 +409,23 @@
       .nl-profile-grid { border: none; padding: 0; display: block; }
       .nl-table-section { padding: 0; }
       .nl-table-wrap { border: none; overflow: visible; }
-      .nl-table { font-size: 7.5pt; min-width: 0; }
+      /* Every column has to fit across landscape letter paper. */
+      .nl-table-section { break-before: page; }
+      .nl-table-wrap { width: 10in; margin-left: calc(50% - 5in); }
+      .nl-table { font-size: 8pt; min-width: 0; white-space: normal; }
+      .nl-table:not(.nl-actuals-hidden) { font-size: 7.5pt; }
+      .nl-table .gh { font-size: 8pt; padding: 0.2rem; letter-spacing: 0.02em; }
+      .nl-table .ch { font-size: 6.5pt; padding: 0.2rem 0.1rem; letter-spacing: 0; color: #f4ecd6 !important; }
+      .nl-table .ch-fix, .nl-table .nl-fix-cell { min-width: 0; }
+      .nl-table td, .nl-table .nl-td-cmp, .nl-table .nl-td-cmp.nl-dash { font-size: inherit; padding: 0.22rem 0.15rem; }
+      .nl-table .nl-td-cmp { white-space: nowrap; }
+      .nl-table tr { break-inside: avoid; }
+      .nl-table tfoot { display: table-row-group; }   /* totals once, at the end, not on every page */
+      .nl-table tr > :last-child { display: none; }   /* row buttons */
+      /* Boxes print as plain text, so a long waypoint name wraps instead of being cut off. Numbers never wrap. */
+      td[data-print] .nl-inp { display: none; }
+      td[data-print]::after { content: attr(data-print); display: block; text-align: center; white-space: nowrap; }
+      .nl-fix-cell[data-print]::after { text-align: left; white-space: normal; overflow-wrap: anywhere; min-width: 5.5rem; }
       .nl-fix-cell { position: static; }
       .nl-inp { font-size: 7.5pt; }
       /* Example values must not print as if the pilot had entered them. */
@@ -505,7 +521,7 @@
         <span class="nl-conv-sep">·</span>
         <span><code>WCA</code> + = crab right, − = crab left</span>
         <span class="nl-conv-sep">·</span>
-        <span>FB winds are always <strong>true</strong> direction</span>
+        <span>Winds aloft are <strong>true</strong> direction</span>
         <span class="nl-conv-sep">·</span>
         <a href="#" id="nl-gloss-open" style="border-bottom:1px solid currentColor;white-space:nowrap;">Full glossary</a>
       </span>
@@ -780,7 +796,7 @@
               <div class="nl-pf-hint">Auto-computed; editable. Data covers 2000–6000 ft</div>
             </div>
             <div class="nl-pf">
-              <label for="poh-cruise-oat" title="Temperature aloft at cruise — read from the winds aloft (FB) table for your altitude.">Temp Aloft (°C)</label>
+              <label for="poh-cruise-oat" title="Temperature aloft at cruise — from the GFA temperature forecast or your flight planning app, at your altitude.">Temp Aloft (°C)</label>
               <input type="number" id="poh-cruise-oat" min="-40" max="60" step="1" placeholder="16">
               <div class="nl-pf-hint">OAT at cruise</div>
             </div>
@@ -879,15 +895,14 @@
           <div class="nl-poh-panel-title">Winds Aloft <span style="font-weight:400;font-size:0.85rem;">— paste winds data to fill WD &amp; WS per leg</span></div>
 
           <div class="nl-poh-callout" style="margin-bottom:0.8rem;">
-            <strong>Paste winds for your route:</strong><br>
+            <strong>Get winds for each leg from a current source, such as the GFA wind and temperature forecast at aviationweather.gov.</strong><br>
             <span style="font-size:0.85rem;">
-              • <strong>ForeFlight:</strong> open the Winds Aloft table for your route, select all, and copy the text. The parser reads the waypoint and altitude grid.<br>
-              • <strong>FB text:</strong> paste one full table, including the <code>FT  3000  6000…</code> header line and the original spacing. The NWS stopped issuing these tables for the U.S. on November 3, 2026 (NWS SCN 26-47), so check the VALID line on any you find.<br>
-              Waypoint names in the data must match your Fix column entries (such as <code>KDAB</code> or <code>DAB</code>, not city names). You can also type WD and WS into each row by hand.
+              1. <strong>Type them in.</strong> Enter WD and WS in each row of the table in step 4. Use true direction.<br>
+              2. <strong>Paste from ForeFlight.</strong> Copy the winds aloft table for your route and paste it below. Waypoint names must match your Fix column (such as <code>KDAB</code>, not a city name). This has not been tested with text copied from the real app, so check every WD and WS it fills in.
             </span>
           </div>
 
-          <textarea id="nl-wa-paste-text" style="width:100%;height:110px;font-family:var(--font-mono);font-size:0.72rem;background:var(--buff);border:1px solid var(--rule);padding:0.5rem;color:var(--ink);resize:vertical;box-sizing:border-box;" aria-label="Winds aloft text" placeholder="Paste ForeFlight winds or FB text here…"></textarea>
+          <textarea id="nl-wa-paste-text" style="width:100%;height:110px;font-family:var(--font-mono);font-size:0.72rem;background:var(--buff);border:1px solid var(--rule);padding:0.5rem;color:var(--ink);resize:vertical;box-sizing:border-box;" aria-label="Winds aloft text" placeholder="Paste ForeFlight winds here…"></textarea>
 
           <div style="margin-top:0.6rem;display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
             <button class="nl-toolbar-btn" id="nl-wa-parse-paste">Parse &amp; Preview</button>
@@ -900,16 +915,24 @@
           <div id="nl-wa-preview" style="margin-top:0.7rem;display:none;"></div>
 
           <details class="nl-poh-details" style="margin-top:0.4rem;">
+            <summary>FB tables: training and old bulletins only</summary>
+            <div class="nl-poh-details-body">
+              <p style="color:var(--rust);"><strong>There is no current FB table to paste.</strong> The NWS stopped issuing FB winds tables for the contiguous U.S., Alaska, and Hawaii on November 3, 2026 (NWS SCN 26-47). Any table you find for those areas is old. Do not use it for a flight.</p>
+              <p>To practice with an old bulletin, paste one full table in the box above, including the <code>FT  3000  6000…</code> header line and the original spacing.</p>
+            </div>
+          </details>
+
+          <details class="nl-poh-details" style="margin-top:0.4rem;">
             <summary>How parsing &amp; station matching works</summary>
             <div class="nl-poh-details-body">
               <p>Two formats are supported:</p>
               <ul>
-                <li><strong>FB text:</strong> the NWS Winds and Temperatures Aloft Forecast, found by a header line starting with <code>FT  3000  6000…</code>. Stations are 3-letter IDs, and a leading K is ignored (<code>KDAB</code> matches <code>DAB</code>). U.S. tables ended on November 3, 2026 (NWS SCN 26-47).</li>
                 <li><strong>ForeFlight route winds</strong> — the winds aloft table ForeFlight generates for your planned route. Identified by wind cells in the format <code>268° 17kts</code>. Waypoint names come directly from your ForeFlight route, so they match your Fix entries naturally (e.g. <code>KDAB</code>).</li>
+                <li><strong>FB text (retired):</strong> found by a header line starting with <code>FT  3000  6000…</code>. Stations are 3-letter IDs, and a leading K is ignored (<code>KDAB</code> matches <code>DAB</code>).</li>
               </ul>
               <ul>
                 <li><strong>Altitude interpolation:</strong> For altitudes between published levels, direction and speed are interpolated using vector (u/v component) math to correctly handle the 360°/0° wrap. Altitudes outside the published range use the nearest level.</li>
-                <li><strong>Unreadable groups:</strong> Direction codes 01 to 36, 51 to 86, and 9900 are read. Any other group, a group above 3,000 ft with no temperature, or a short row whose columns don't line up with the header is marked unreadable and is not applied.</li>
+                <li><strong>Unreadable groups:</strong> Direction codes 01 to 36, 51 to 86, and 9900 are read. Any other group, or a short row whose columns don't line up with the header, is marked unreadable and is not applied. Above 3,000 ft, a group with no temperature is read only when it is the lowest group in its row and sits clearly under its level, because "Temperature forecasts are not issued for altitudes within 2,500 ft of a location's elevation" (FAA-H-8083-28B §27.2.1.1).</li>
                 <li><strong>True directions:</strong> Winds aloft are always <strong>true north</strong>. The WD column in this nav log also uses true direction — no conversion needed.</li>
               </ul>
               <p><strong>Data currency:</strong> Winds aloft are a forecast, not observed data. Not a substitute for an official preflight weather briefing.</p>
@@ -977,8 +1000,8 @@
             <tr>
               <!-- Already took fix col via rowspan -->
               <th class="ch" title="True Course — from plotter on sectional chart, degrees TRUE">TC °</th>
-              <th class="ch" title="Wind direction, degrees TRUE (FB winds aloft forecasts are always true north)">WD °</th>
-              <th class="ch" title="Wind speed in knots from your winds aloft (FA/FB) forecast">WS kt</th>
+              <th class="ch" title="Wind direction, degrees TRUE">WD °</th>
+              <th class="ch" title="Wind speed in knots from your winds aloft forecast">WS kt</th>
               <th class="ch" title="True Airspeed for this leg from your POH cruise table">TAS kt</th>
               <th class="ch ch-comp" title="Wind Correction Angle (crab). WCA = asin(WS/TAS × sin(WD−TC)). + = crab right, − = crab left">WCA °</th>
               <th class="ch ch-comp" title="True Heading = TC + WCA">TH °</th>
@@ -1241,7 +1264,7 @@
           <h3>Where things go wrong</h3>
           <table class="mistakes-table">
             <tr><td>Sign flip</td><td>Adding east variation instead of subtracting — check "East is least."</td></tr>
-            <tr><td>True wind</td><td>FB winds aloft are TRUE. Don't convert before entering WD here.</td></tr>
+            <tr><td>True wind</td><td>Forecast winds aloft are TRUE. Don't convert before entering WD here.</td></tr>
             <tr><td>Course vs heading</td><td>TC is what you measure from the chart. TH is what you fly into the wind.</td></tr>
             <tr><td>Climb fuel</td><td>Climb burns more fuel — your first leg GPH should reflect the higher climb burn or add a margin. C172S POH §5 includes a 1.4 gal start/taxi/T.O. allowance in the climb tables (Figure 5-7). Also increase time/fuel/distance by 10% per 10°C above standard temperature.</td></tr>
             <tr><td>Reserve math</td><td>The 30/45 min reserve is computed at cruise GPH, not at endurance speed.</td></tr>
@@ -1295,8 +1318,8 @@
       <h2 class="nl-gloss-title">Nav Log Glossary</h2>
       <table class="nl-gloss-table">
         <tr><td>TC</td><td><strong>True Course</strong> — Direction of travel measured from chart vs. true north. Read with your plotter from the sectional.</td></tr>
-        <tr><td>WD</td><td><strong>Wind Direction</strong> — Direction the wind blows FROM, in degrees true (as reported in FB forecasts).</td></tr>
-        <tr><td>WS</td><td><strong>Wind Speed</strong> — Forecast wind velocity from winds-aloft report (FA/FB), in knots.</td></tr>
+        <tr><td>WD</td><td><strong>Wind Direction</strong> — Direction the wind blows FROM, in degrees true.</td></tr>
+        <tr><td>WS</td><td><strong>Wind Speed</strong> — Forecast wind speed at your altitude, in knots.</td></tr>
         <tr><td>TAS</td><td><strong>True Airspeed</strong> — Your calibrated airspeed corrected for altitude and temperature. Look up in POH Section 5 cruise table.</td></tr>
         <tr><td>WCA</td><td><strong>Wind Correction Angle</strong> — The crab angle you apply to stay on course despite crosswind. Positive = crab right, negative = crab left.</td></tr>
         <tr><td>TH</td><td><strong>True Heading</strong> — TC ± WCA. Your aircraft's nose direction relative to true north.</td></tr>
@@ -1309,7 +1332,7 @@
         <tr><td>ETA</td><td><strong>Estimated Time of Arrival</strong> — Your ETD plus the running total of ETE legs, in UTC.</td></tr>
         <tr><td>GPH</td><td><strong>Gallons Per Hour</strong> — Fuel burn rate at cruise from POH Section 5.</td></tr>
         <tr><td>ETD</td><td><strong>Estimated Time of Departure</strong> — Your planned takeoff time, in UTC.</td></tr>
-        <tr><td>FB</td><td><strong>Winds Aloft Forecast</strong> — The FAA product (formerly "FD winds") giving wind direction/speed and temperature at standard altitudes.</td></tr>
+        <tr><td>FB</td><td><strong>Winds and Temperatures Aloft Forecast</strong> (once called "FD winds"). A retired NWS table of coded winds. It ended for the contiguous U.S., Alaska, and Hawaii on November 3, 2026.</td></tr>
         <tr><td>ATE</td><td><strong>Actual Time En Route</strong> — The real elapsed time for a leg, read from your timer in flight (minutes). Compare against ETE to refine your remaining estimates.</td></tr>
         <tr><td>ATA</td><td><strong>Actual Time of Arrival</strong> — The clock time (UTC) you actually crossed a checkpoint.</td></tr>
         <tr><td>NAVAID</td><td><strong>Navigational Aid</strong> — A VOR/VORTAC/NDB you can tune for the leg. Enter its frequency and identifier as a backup to pilotage/GPS.</td></tr>
@@ -1319,9 +1342,9 @@
     </div>
   </div>
 
-<script src="../js/poh-c172s.js?v=2026-12-28"></script>
-<script src="../js/poh-interp.js?v=2026-12-28"></script>
-<script src="../js/navlog-math.js?v=2026-12-28"></script>
+<script src="../js/poh-c172s.js?v=2026-12-28b"></script>
+<script src="../js/poh-interp.js?v=2026-12-28b"></script>
+<script src="../js/navlog-math.js?v=2026-12-28b"></script>
 <script>
 /* ══════════════════════════════════════════════════════
    NAV LOG CALCULATOR — CrosswindWx
@@ -1849,7 +1872,7 @@ function renderWorkContent(id, leg, r) {
 
   let html = `<div class="nl-work-title">Calculation Work — ${fixName}</div><div class="nl-work-grid">`;
 
-  // Winds-aloft interpolation block — only when WD/WS came from applied FB data.
+  // Winds-aloft interpolation block — only when WD/WS came from pasted winds.
   // Cleared the moment the pilot edits WD/WS/alt by hand (see updateLeg).
   const wi = leg._windInterp;
   if (wi) {
@@ -2212,6 +2235,15 @@ document.getElementById('nl-toggle-actuals').addEventListener('click', function(
   this.textContent = showing ? '✈ Hide in-flight columns' : '✈ Show in-flight columns';
 });
 
+/* ── PRINT ── */
+
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('#nl-tbody .nl-inp').forEach(input => { input.closest('td').dataset.print = input.value; });
+});
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll('#nl-tbody td[data-print]').forEach(td => { delete td.dataset.print; });
+});
+
 /* ── INIT ── */
 
 (function init() {
@@ -2565,6 +2597,8 @@ function waInit() {
   if (pasteBtn) pasteBtn.addEventListener('click', waParsePaste);
 }
 
+const OLD_FB_NOTE = '<strong>⚠ This is an old FB table. Do not use it for a flight.</strong> The NWS stopped issuing them for the contiguous U.S., Alaska, and Hawaii on November 3, 2026.';
+
 function waParsePaste() {
   const ta       = document.getElementById('nl-wa-paste-text');
   const pStatus  = document.getElementById('nl-wa-paste-status');
@@ -2626,7 +2660,7 @@ function _waParsePasteInner(ta, pStatus, applyBtn, callout, preview) {
     refuse('Unrecognized format', `<strong>Could not detect the winds format.</strong>` + small(
       `Two formats are supported:<br>` +
       `• <strong>ForeFlight</strong>: the winds aloft table for your route, with values like <code>268° 17kts</code><br>` +
-      `• <strong>FB text</strong>: a full table with a line starting with <code>FT  3000  6000…</code><br>${start}`));
+      `• <strong>FB text</strong> (training and old bulletins only): a full table with a line starting with <code>FT  3000  6000…</code><br>${start}`));
     return;
   }
 
@@ -2652,14 +2686,15 @@ function _waParsePasteInner(ta, pStatus, applyBtn, callout, preview) {
   }
 
   _windAloftData = parsed;
+  _windAloftData.isFB = isFB;
   const n = ids.length;
   const unitLabel = isFB ? 'stations' : 'waypoints';
   pStatus.textContent = `Parsed: ${n} ${unitLabel}` + (unreadable ? `, ${unreadable} unreadable group${unreadable === 1 ? '' : 's'}` : '');
   pStatus.style.color = unreadable ? 'var(--rust)' : 'var(--sage)';
 
-  callout.className = 'nl-poh-callout ' + (unreadable ? 'warn' : 'ok');
+  callout.className = 'nl-poh-callout ' + (unreadable || isFB ? 'warn' : 'ok');
   callout.style.display = 'block';
-  callout.innerHTML =
+  callout.innerHTML = (isFB ? OLD_FB_NOTE + '<br>' : '') +
     `<strong>${n} ${unitLabel} parsed</strong> from ${formatName}` +
     (parsed.validStr ? ` · <span style="font-family:var(--font-mono);font-size:0.9em;">${escHtml(parsed.validStr)}</span>` : '') +
     (unreadable ? `<br><strong>${unreadable} of ${groups.length} wind groups can't be read (unreadable) and won't be applied.</strong> The table below says which of your legs they affect.` : '') +
@@ -2794,8 +2829,8 @@ function waApply() {
     callout.innerHTML  = '⚠ No winds were applied.' + skippedNote;
   } else if (count > 0) {
     status.textContent = `Applied to ${count} leg${count === 1 ? '' : 's'}.`;
-    callout.className  = 'nl-poh-callout ' + (skipped.length ? 'warn' : 'ok');
-    callout.innerHTML  =
+    callout.className  = 'nl-poh-callout ' + (skipped.length || _windAloftData.isFB ? 'warn' : 'ok');
+    callout.innerHTML  = (_windAloftData.isFB ? OLD_FB_NOTE + '<br>' : '') +
       `<strong>${count} leg${count === 1 ? '' : 's'} updated</strong> from the pasted winds${_windAloftData.validStr ? ` (${escHtml(_windAloftData.validStr)})` : ''}.${skippedNote}<br>` +
       `<span style="font-size:0.75rem;color:var(--ink-soft);">WD/WS cells are now editable — manual overrides work normally. ` +
       `Winds aloft are true directions, so no magnetic conversion is needed here.</span>`;
@@ -2808,6 +2843,6 @@ function waApply() {
   }
 }
 </script>
-  <script src="../js/main.js?v=2026-12-28"></script>
+  <script src="../js/main.js?v=2026-12-28b"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-28",
+  "version": "2026-12-28b",
   "files": {
     "css/main.css": "0b61774d0b89e844896e0131e27f1eec1dd4cf049f7c11bc3fa8fdb0516a96a8",
     "js/main.js": "4d5fc2595fbf3671ebd0bdf897cf0714f6062df65c67f368d361f9e5f790e53b",
     "js/metar-decoder.js": "02a27f38d2913d8ae1e0d21ab938ad714bf5af372e3e4196c549b9485777f34b",
-    "js/minimums-check.js": "a3b9afe90f00a97a14c8c8afa104a1f62f4a5776bb5e75554364c3c20cbd4fe3",
-    "js/navlog-math.js": "331ce62401ed9aa41b4855ee69a4303da7aa65aaf307504ef2d3df223c9d1e4b",
+    "js/minimums-check.js": "9ad87f5afbec440a51429b5baa5227aad13cc39602dc367ece648a3023b5f0bb",
+    "js/navlog-math.js": "1e191cfd600081eba68f5274ba77c9c2b1d8f979ec4638d9da081a238d078e28",
     "js/poh-c172s.js": "615f64ca9dec58341cdd52148afafff911fa2e38b34bc1038cfde1c145725fb6",
     "js/poh-interp.js": "251d9ae50c732a65ecba2ec62d95bce46b3532e16ff3606bdbafac94e8c53855",
     "js/taf-decoder.js": "e8c2f94b2ccbd3b090f985ae827c90ca734af7995288ce9f2f0c3095f26b3b07",
