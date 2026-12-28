@@ -133,7 +133,7 @@ test('thunderstorm page: VFR into IMC statement, convective SIGMET criteria and 
   const t = text('learn/thunderstorm-life-cycle.html');
   assert.match(t, /AOPA, citing the Nall Report, reports VFR into IMC as the most fatal weather-related accident category, with more than 75 percent resulting in a fatality/);
   assert.match(t, /heavy-precipitation thunderstorms affecting 40 percent or more of an area of at least 3,000 square miles \(AIM 7-1-6\)/);
-  assert.match(t, /Valid for 2 hours until about December 1, 2026; the NWS is changing the valid time to 1 hour on or about that date \(NWS SCN 26-85; AIM 7-1-6\)/);
+  assert.match(t, /Valid for up to 1 hour \(AIM 7-1-6\)/);
   assert.doesNotMatch(t, /≥40% coverage with hail or tornadoes/);
 });
 
@@ -150,16 +150,18 @@ test('weather charts: data time column, forecast sentence, isobar and bombogenes
   assert.doesNotMatch(c, /1 mb\/hr/);
 });
 
-test('airmets-sigmets: Convective SIGMET valid time has both dates and the sources', () => {
+test('Convective SIGMETs are valid for up to 1 hour on every page that gives a time', () => {
   const a = text('learn/airmets-sigmets.html');
-  assert.match(a, /valid for 2 hours until about December 1, 2026 \(FAA-H-8083-28 §26\.2\.4\.2\.3\)\. The NWS is changing the valid time to 1 hour on or about that date \(NWS SCN 26-85; AIM 7-1-6\)/);
-  assert.match(a, /Valid for 2 hours until about December 1, 2026, then 1 hour \(NWS SCN 26-85; AIM 7-1-6\)/);
-  assert.match(a, /valid 2 hours until about December 1, 2026, then 1 hour \(NWS SCN 26-85; AIM 7-1-6\)/);
-  assert.doesNotMatch(a, /valid for up to 2 hours|Valid only 2 hours/);
+  assert.equal((a.match(/valid for up to 1 hour \(AIM 7-1-6\)/gi) || []).length, 3);
+  const ladder = text('learn/weather-product-ladder.html');
+  const criteria = /<li>Issued for severe thunderstorms \(surface winds.*?\(AIM 7-1-6\)<\/li>/;
+  assert.match(ladder, /Valid for up to 1 hour \(AIM 7-1-6\); issued at :55/);
+  assert.equal(ladder.match(criteria)[0], text('learn/thunderstorm-life-cycle.html').match(criteria)[0]);
+  for (const t of [a, ladder, text('learn/thunderstorm-life-cycle.html')]) assert.doesNotMatch(t, /valid[^.<]{0,20} 2 hours|SCN 26-85/i);
 });
 
 test('navlog: hemispheric rule messages say MSL and name the 3,000 ft above the surface condition', () => {
-  const n = text('navlog.html');
+  const n = text('navlog.html') + readRepoFile('js/navlog-math.js');
   assert.match(n, /more than 3,000 ft above the surface; altitude is MSL \(14 CFR §91\.159\)/);
   assert.match(n, /IFR uses odd or even thousands with no 500 ft \(14 CFR 91\.179\)/);
 });
@@ -180,16 +182,16 @@ test('the text added in batch 2 has no em dashes', () => {
     ['learn/icing.html', 'providing downward lift (AC 91-74B', 'and to do so'],
     ['learn/thunderstorm-life-cycle.html', 'Weather also matters most when a VFR pilot', '</p>'],
     ['learn/thunderstorm-life-cycle.html', 'Issued for severe thunderstorms (surface winds', '</li>'],
-    ['learn/thunderstorm-life-cycle.html', 'Valid for 2 hours until about December 1, 2026', '</li>'],
+    ['learn/thunderstorm-life-cycle.html', 'Valid for up to 1 hour', '</li>'],
     ['learn/weather-charts.html', 'Radiosondes are assigned observation times', '</p>'],
     ['learn/weather-charts.html', 'Closely spaced isobars mean', '</li>'],
     ['learn/weather-charts.html', 'Models also forecast these levels', '</p>'],
-    ['learn/airmets-sigmets.html', 'Valid for 2 hours until about December 1, 2026, then', '</li>'],
-    ['learn/airmets-sigmets.html', 'valid 2 hours until about December 1, 2026, then', '</li>'],
+    ['learn/airmets-sigmets.html', 'Valid for up to 1 hour', '</li>'],
+    ['learn/airmets-sigmets.html', 'valid for up to 1 hour (AIM 7-1-6). Covers', '</li>'],
     ['learn/icing.html', 'AC 91-74B does not list a tailplane stall recovery', 'in the order to use them'],
     ['learn/winds-aloft-jet-stream.html', 'At your 10,000 ft cruise altitude', '</p>'],
     ['learn/winds-aloft-jet-stream.html', 'At 18,000 ft you\'re also well inside', 'this isn\'t the answer'],
-    ['navlog.html', 'The hemispheric check applies to VFR cruise', '"'],
+    ['navlog.html', 'The hemispheric check uses magnetic course', '"'],
   ];
   for (const [file, start, end] of added) {
     const t = text(file);

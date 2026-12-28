@@ -19,7 +19,7 @@ CrosswindWx does that translation, and tries to make the underlying meteorology 
 
 ## Who's building this
 
-Built by Samuel McDowell — private pilot with an instrument rating, currently working toward commercial, with a minor in meteorology and experience tutoring weather lab at university. End goal: fly for NOAA.
+Built by Samuel McDowell, a commercial pilot with an instrument rating, with a minor in meteorology and experience tutoring weather lab at university. End goal: fly for NOAA.
 
 ## Disclaimer
 
@@ -29,7 +29,7 @@ Educational use only · Not for navigation or flight planning · Always consult 
 
 1. **Learn** — Weather concepts mapped to ACS task elements. Pressure systems, fronts, stability, turbulence sources, icing, fog formation, thunderstorm life cycle. Each concept gets a short explanation, a visual, and "what the examiner wants to hear."
 2. **Decoder** — Paste a METAR or TAF, get a plain-English breakdown plus a visual representation (cloud layers at altitude, wind arrows over a runway, visibility cone, etc.).
-3. **Nav Log Helper** — Walk students through filling out a VFR/IFR navigation log. Pulls winds aloft, computes ground speed, fuel burn, and ETE per leg. Aimed at the early-XC-planning phase where students drown in the math.
+3. **Nav Log Helper** — Walk students through filling out a VFR/IFR navigation log. Reads winds aloft that you paste in, then computes ground speed, fuel burn, and ETE per leg. Aimed at the early-XC-planning phase where students drown in the math.
 4. **ACS Reference** — Quick lookup of the weather-related ACS tasks for Private, Instrument, and Commercial. What the standard says, what knowledge it requires, and links to the relevant sections of Learn.
 
 ## Project structure
@@ -53,6 +53,7 @@ aviation-weather-site/
 │   ├── main.js           ← shared interactivity
 │   ├── metar-decoder.js  ← METAR parsing
 │   ├── taf-decoder.js    ← TAF parsing
+│   ├── navlog-math.js    ← nav log math and winds aloft parsers
 │   ├── poh-c172s.js      ← C172S POH performance tables
 │   └── poh-interp.js     ← 3-axis POH interpolation
 ├── assets/
@@ -73,9 +74,9 @@ For a slightly nicer dev experience, install the **Live Server** extension in VS
 ## Tech stack
 
 - **HTML/CSS/JS** — vanilla, no frameworks. You'll learn the actual web platform before any abstractions.
-- **Data sources** — NOAA Aviation Weather Center (aviationweather.gov) provides free APIs for METARs, TAFs, PIREPs, winds aloft, and more. No API keys required for most endpoints.
+- **Data sources** — NOAA Aviation Weather Center (aviationweather.gov) publishes METARs, TAFs, PIREPs, and more. The site does not fetch any of it, because aviationweather.gov does not allow browser requests from other sites. You paste the text in.
 - **Hosting (eventually)** — GitHub Pages or Netlify, both free.
 
 ## License
 
-License TBD — to be decided before the repo goes public. Code will likely be MIT; content license may differ. Do not add a LICENSE file until this is confirmed.
+Copyright © 2026 Samuel McDowell. All rights reserved. You may view and study this repository, but you may not copy, redistribute, or reuse any part of it without written permission. See [LICENSE](LICENSE) for the full terms.

@@ -43,7 +43,7 @@ Goal: get comfortable with HTML/CSS/JS and have a working landing page deployed 
 
 - [x] Personal Minimums Builder
 - [x] Crosswind Calculator
-- [x] Nav Log Helper (with weather integration — live FB winds aloft fetch, FD text parser, vector interpolation, per-leg apply)
+- [x] Nav Log Helper (with weather integration: pasted ForeFlight winds or FB text, vector interpolation, per-leg apply)
 
 ## Content gaps — from the 2026-07 site audit
 
