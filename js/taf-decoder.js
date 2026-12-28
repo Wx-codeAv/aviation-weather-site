@@ -373,6 +373,13 @@ const TAF_REMARK_START = /^(RMK|LAST|NEXT|NXT|AMD|AMDS|AUTOMATED|WSCONDS|WND|COR
 const FUSED_WIND_PREFIX = /^(?:\d{3}|VRB)\d{2,3}(?:G\d{2,3})?(?:KT|MPS|KMH)(?=.)/;
 const TAF_QUIET_GROUP = /^(WS\d|TX|TN|QNH\d{3,4}(INS|NS)?$|[56]\d{5}$)/;
 
+// Wind shear: WS###/dddssKT, height in hundreds of feet
+const TAF_WIND_SHEAR = /^WS(\d{3})\/(\d{3})(\d{2,3})(KT|MPS)$/;
+function readWindShear(tok) {
+  const m = tok.match(TAF_WIND_SHEAR);
+  return { raw: tok, altitude: +m[1] * 100, dir: +m[2], speed: +m[3], unit: m[4] };
+}
+
 function unreadableCovers(tokens, at, atWindPosition = false) {
   // The token is the element it looks like. One that looks like nothing could be any of them.
   const first = tokens[at];
@@ -561,6 +568,12 @@ function parseGroup(tokens, isBase) {
     }
   }
 
+  // ── Wind shear right after the wind, the order Canadian TAFs use (16010KT WS005/19030KT P6SM)
+  while (i < tokens.length && TAF_WIND_SHEAR.test(tokens[i])) {
+    group.windShear = readWindShear(tokens[i]);
+    i++;
+  }
+
   // ── Visibility (P6SM is TAF-only; also standard SM / metric)
   if (i < tokens.length) {
     const tok = tokens[i];
@@ -641,16 +654,7 @@ function parseGroup(tokens, isBase) {
 
   // ── Wind shear: WS###/dddssKT (anywhere in remaining tokens)
   for (let j = i; j < tokens.length; j++) {
-    const wsm = tokens[j].match(/^WS(\d{3})\/(\d{3})(\d{2,3})(KT|MPS)$/);
-    if (wsm) {
-      group.windShear = {
-        raw: tokens[j],
-        altitude: +wsm[1] * 100,
-        dir: +wsm[2],
-        speed: +wsm[3],
-        unit: wsm[4]
-      };
-    }
+    if (TAF_WIND_SHEAR.test(tokens[j])) group.windShear = readWindShear(tokens[j]);
   }
 
   return group;

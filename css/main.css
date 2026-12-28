@@ -1064,7 +1064,8 @@ footer .container {
   font-size: 0.78rem;
   padding: 4px 8px;
   white-space: normal;
-  max-width: min(220px, 60vw);
+  width: max-content;
+  max-width: 220px;
   text-align: center;
   letter-spacing: 0.02em;
   opacity: 0;
@@ -1072,6 +1073,7 @@ footer .container {
   transition: opacity 0.15s;
   z-index: 10;
 }
+@media (max-width: 600px) { .tag::after { max-width: 110px; } }   /* stays on screen beside the first code in a row */
 .tag:hover::after,
 .tag:focus-visible::after,
 .tag.is-revealed::after { opacity: 1; }

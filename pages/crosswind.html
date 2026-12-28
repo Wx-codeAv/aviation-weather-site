@@ -953,8 +953,8 @@ function runwayShape(rwyNum, hdgOverride, label, recipLabel) {
   const tip = [cla[0]+a[0]*8, cla[1]+a[1]*8];        // departure-direction arrowhead
   const bl  = [cla[0]-a[0]*2+p[0]*5, cla[1]-a[1]*2+p[1]*5];
   const br  = [cla[0]-a[0]*2-p[0]*5, cla[1]-a[1]*2-p[1]*5];
-  const nb = [C[0]-(RL+18)*a[0], C[1]-(RL+18)*a[1]]; // rwyNum (the one in use)
-  const ne = [C[0]+(RL+18)*a[0], C[1]+(RL+18)*a[1]]; // reciprocal
+  const nb = [C[0]-(RL+15)*a[0], C[1]-(RL+15)*a[1]]; // rwyNum (the one in use)
+  const ne = [C[0]+(RL+15)*a[0], C[1]+(RL+15)*a[1]]; // reciprocal
   return `
     <polygon points="${poly}" fill="#c7bda1" stroke="${INK}" stroke-width="0.5" opacity="0.85"/>
     <line x1="${clb[0].toFixed(1)}" y1="${clb[1].toFixed(1)}" x2="${cla[0].toFixed(1)}" y2="${cla[1].toFixed(1)}"
@@ -968,6 +968,63 @@ function runwayShape(rwyNum, hdgOverride, label, recipLabel) {
 
 function drawRunway(rwyNum, svgId) {
   document.getElementById(svgId || 'cw-svg').innerHTML = compass() + runwayShape(rwyNum);
+}
+
+// ── Arrow labels: each takes the clear spot nearest to where it belongs ──
+// Boxes are centered on x, y. The first line is 11px and the second is 9px, both monospace.
+function labelSize(lines) {
+  return { w: Math.max(...lines.map((t, i) => t.length * (i ? 5.5 : 6.7))), h: 14 * lines.length };
+}
+
+// The compass letters and the two runway numbers, which a label must not cover.
+function diagramText(rwyHdg) {
+  const a = bvec(rwyHdg), R = 137;
+  return [
+    { x: C[0], y: 12, w: 9, h: 14 }, { x: C[0], y: C[1]+152, w: 9, h: 14 },
+    { x: C[0]+152, y: C[1], w: 9, h: 14 }, { x: C[0]-152, y: C[1], w: 9, h: 14 },
+    { x: C[0]-R*a[0], y: C[1]-R*a[1], w: 28, h: 22 }, { x: C[0]+R*a[0], y: C[1]+R*a[1], w: 22, h: 18 }
+  ];
+}
+
+const boxesTouch = (p, q, gap) => Math.abs(p.x-q.x) < (p.w+q.w)/2 + gap && Math.abs(p.y-q.y) < (p.h+q.h)/2 + gap;
+
+// How many sample points of an arrow fall inside a label box.
+function arrowUnder(box, [from, to]) {
+  let n = 0;
+  for (let i = 0; i <= 20; i++) {
+    const x = from[0] + (to[0]-from[0]) * i/20, y = from[1] + (to[1]-from[1]) * i/20;
+    if (Math.abs(x-box.x) < box.w/2 + 2 && Math.abs(y-box.y) < box.h/2 + 1) n++;
+  }
+  return n;
+}
+
+// The arrowhead is about 17px long and 14px wide, however short its line is.
+function arrowhead([from, to]) {
+  const l = Math.hypot(to[0]-from[0], to[1]-from[1]) || 1;
+  return { x: to[0] - (to[0]-from[0])/l*8, y: to[1] - (to[1]-from[1])/l*8, w: 15, h: 15 };
+}
+
+function placeLabels(labels, taken, arrows) {
+  const heads = arrows.map(arrowhead);
+  const placed = [];
+  for (const label of labels) {
+    const { w, h } = labelSize(label.lines);
+    let best = null;
+    for (let d = 0; d <= 120 && !(best && best.cost <= d); d += 6) {   // stop once nothing farther out can win
+      for (let k = 0; k < (d ? 24 : 1); k++) {
+        const turn = k * Math.PI / 12;
+        const box = {
+          x: Math.min(Math.max(label.x + d*Math.cos(turn), 4 + w/2), 356 - w/2),
+          y: Math.min(Math.max(label.y + d*Math.sin(turn), 4 + h/2), 336 - h/2), w, h
+        };
+        const hits = [...taken, ...placed].filter(q => boxesTouch(box, q, 2)).length;
+        const cost = hits*10000 + heads.filter(q => boxesTouch(box, q, 1)).length*200 + d + arrows.reduce((n, line) => n + arrowUnder(box, line), 0) * 12;
+        if (!best || cost < best.cost) best = { ...label, ...box, cost };
+      }
+    }
+    placed.push(best);
+  }
+  return placed;
 }
 
 function drawSVG(r, speed, gusts, svgId) {
@@ -997,74 +1054,60 @@ function drawSVG(r, speed, gusts, svgId) {
   </defs>`;
 
   // Gust push (faint, behind the steady wind; magnitude is folded into the wind label)
+  const arrows = [];   // every arrow drawn, so labels can keep clear of them
   let gustSVG = '';
   if (gusts > 0 && gHw !== null) {
     const g = pt(-gHw, gCw);
     if (Math.hypot(g[0]-C[0], g[1]-C[1]) > 5) {
+      arrows.push([C, g]);
       gustSVG = `<line x1="${C[0]}" y1="${C[1]}" x2="${g[0].toFixed(1)}" y2="${g[1].toFixed(1)}"
         stroke="${RUST}" stroke-width="1.8" stroke-opacity="0.35" stroke-dasharray="5,4" marker-end="url(#ag)"/>`;
     }
   }
 
   const unit = (vx, vy) => { const l = Math.hypot(vx, vy) || 1; return [vx/l, vy/l]; };
-  // keep a label inside the 360x340 viewBox given its anchor and approx width
-  const pad = 6, VW = 360;
-  const clampX = (x, anchor, text) => {
-    const w = text.length * 6.2;
-    if (anchor === 'end')   return Math.min(Math.max(x, pad + w), VW - pad);
-    if (anchor === 'start') return Math.max(Math.min(x, VW - pad - w), pad);
-    return Math.min(Math.max(x, pad + w/2), VW - pad - w/2);
-  };
-  const clampY = (y) => Math.min(Math.max(y, 14), 300);
-
-  // Wind vector (hypotenuse of the component triangle); label at the midpoint,
-  // offset perpendicular on the side away from the crosswind leg.
-  let windSVG = '';
-  if (Math.hypot(wtip[0]-C[0], wtip[1]-C[1]) > 5) {
-    const u = unit(wtip[0]-C[0], wtip[1]-C[1]);
-    // perpendicular pointing away from the foot (so the label sits opposite the triangle interior)
-    let nx = -u[1], ny = u[0];
-    if ((nx*(foot[0]-C[0]) + ny*(foot[1]-C[1])) > 0) { nx = -nx; ny = -ny; }
-    const wlbl = `${Math.round(speed)} kt${gusts > 0 ? ' G' + Math.round(gusts) : ''}`;
-    const mx = clampX((C[0]+wtip[0])/2 + nx*10, 'start', wlbl);
-    const my = clampY((C[1]+wtip[1])/2 + ny*10);
-    windSVG = `<line x1="${C[0]}" y1="${C[1]}" x2="${wtip[0].toFixed(1)}" y2="${wtip[1].toFixed(1)}"
-      stroke="${RUST}" stroke-width="2.5" marker-end="url(#aw)"/>
-      <text x="${mx.toFixed(1)}" y="${(my-3).toFixed(1)}" text-anchor="start" dominant-baseline="middle"
-        font-family="JetBrains Mono,monospace" font-size="11" fill="${RUST}">${wlbl}</text>
-      <text x="${mx.toFixed(1)}" y="${(my+10).toFixed(1)}" text-anchor="start" dominant-baseline="middle"
-        font-family="JetBrains Mono,monospace" font-size="9" fill="${RUST}">from ${Math.round(windDir)}°</text>`;
-  }
+  const far = q => Math.hypot(q[0]-C[0], q[1]-C[1]) > 5;
+  const arrow = (from, to, color, width, dash, marker) => `<line x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}"
+      stroke="${color}" stroke-width="${width}"${dash} marker-end="url(#${marker})"/>`;
+  const DASH = ' stroke-dasharray="5,3"';
+  const isTail = hw < -0.05;
+  const labels = [];
+  let windSVG = '', hwSVG = '', cwSVG = '';
 
   // Headwind / tailwind leg (along the runway axis); label beyond the arrowhead.
-  let hwSVG = '';
   if (hwAbs > MIN_DRAW) {
-    const isTail = hw < -0.05;
-    const col = isTail ? SUN : SKY, mk = isTail ? 'at' : 'ah';
     const u = unit(foot[0]-C[0], foot[1]-C[1]);
-    const hlbl = `${Math.round(hwAbs)} ${isTail?'kt TW':'kt HW'}`;
-    const lx = clampX(foot[0] + u[0]*20, 'middle', hlbl);
-    const ly = clampY(foot[1] + u[1]*20);
-    hwSVG = `<line x1="${C[0]}" y1="${C[1]}" x2="${foot[0].toFixed(1)}" y2="${foot[1].toFixed(1)}"
-      stroke="${col}" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#${mk})"/>
-      <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
-        font-family="JetBrains Mono,monospace" font-size="11" fill="${isTail ? SUN_TEXT : SKY_TEXT}">${hlbl}</text>`;
+    hwSVG = arrow(C, foot, isTail ? SUN : SKY, 2.4, DASH, isTail ? 'at' : 'ah');
+    arrows.push([C, foot]);
+    labels.push({ x: foot[0] + u[0]*20, y: foot[1] + u[1]*20, color: isTail ? SUN_TEXT : SKY_TEXT,
+      lines: [`${Math.round(hwAbs)} ${isTail ? 'kt TW' : 'kt HW'}`] });
   }
 
   // Crosswind leg (perpendicular to the runway); label beyond the arrowhead.
-  let cwSVG = '';
   if (cwAbs > MIN_DRAW) {
     const u = unit(wtip[0]-foot[0], wtip[1]-foot[1]);
-    const sd = side === 'DIRECT' ? '' : side;
-    const clbl = `${Math.round(cwAbs)} kt ${sd}`;
-    const anch = u[0] <= 0 ? 'end' : 'start';
-    const lx = clampX(wtip[0] + u[0]*8, anch, clbl);
-    const ly = clampY(wtip[1] + u[1]*8 - 4);
-    cwSVG = `<line x1="${foot[0].toFixed(1)}" y1="${foot[1].toFixed(1)}" x2="${wtip[0].toFixed(1)}" y2="${wtip[1].toFixed(1)}"
-      stroke="${SAGE}" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#ac)"/>
-      <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anch}" dominant-baseline="middle"
-        font-family="JetBrains Mono,monospace" font-size="11" fill="${SAGE}">${clbl}</text>`;
+    const text = `${Math.round(cwAbs)} kt${side === 'DIRECT' ? '' : ' ' + side}`;
+    cwSVG = arrow(foot, wtip, SAGE, 2.4, DASH, 'ac');
+    arrows.push([foot, wtip]);
+    labels.push({ x: wtip[0] + u[0]*8 + (u[0] <= 0 ? -1 : 1) * labelSize([text]).w/2, y: wtip[1] + u[1]*8 - 4, color: SAGE, lines: [text] });
   }
+
+  // Wind vector (hypotenuse of the component triangle); label at the midpoint,
+  // offset perpendicular on the side away from the crosswind leg.
+  if (far(wtip)) {
+    const u = unit(wtip[0]-C[0], wtip[1]-C[1]);
+    let nx = -u[1], ny = u[0];
+    if ((nx*(foot[0]-C[0]) + ny*(foot[1]-C[1])) > 0) { nx = -nx; ny = -ny; }
+    const lines = [`${Math.round(speed)} kt${gusts > 0 ? ' G' + Math.round(gusts) : ''}`, `from ${Math.round(windDir)}°`];
+    const size = labelSize(lines);
+    windSVG = arrow(C, wtip, RUST, 2.5, '', 'aw');
+    arrows.push([C, wtip]);
+    labels.push({ x: (C[0]+wtip[0])/2 + nx*(6 + size.w/2), y: (C[1]+wtip[1])/2 + ny*(6 + size.h/2), color: RUST, lines });
+  }
+
+  const labelSVG = placeLabels(labels, diagramText(rwyHdg), arrows).map(l => l.lines.map((t, i) =>
+    `<text x="${l.x.toFixed(1)}" y="${(l.y - l.h/2 + 7 + i*13).toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+        font-family="JetBrains Mono,monospace" font-size="${i ? 9 : 11}" fill="${l.color}">${t}</text>`).join('')).join('');
 
   // Right-angle mark at the foot of the perpendicular
   let raMark = '';
@@ -1080,7 +1123,7 @@ function drawSVG(r, speed, gusts, svgId) {
   }
 
   document.getElementById(svgId || 'cw-svg').innerHTML =
-    defs + compass() + (r.label ? runwayShape(rwyNum, rwyHdg, r.label, r.recipLabel) : runwayShape(rwyNum)) + gustSVG + windSVG + hwSVG + cwSVG + raMark;
+    defs + compass() + (r.label ? runwayShape(rwyNum, rwyHdg, r.label, r.recipLabel) : runwayShape(rwyNum)) + gustSVG + windSVG + hwSVG + cwSVG + raMark + labelSVG;
 }
 
 // ── Result card helpers ──
@@ -1159,7 +1202,7 @@ function renderCompareAll(runways, hasGusts) {
 
   document.getElementById('cw-compare-inner').innerHTML = `
     <table class="cw-compare-table">
-      <thead><tr><th></th>${headers}</tr></thead>
+      <thead><tr><th><span class="sr-only">Component</span></th>${headers}</tr></thead>
       <tbody>
         <tr><td class="cw-row-label">Crosswind</td>${cwRow}</tr>
         <tr><td class="cw-row-label">Headwind</td>${hwRow}</tr>

@@ -410,20 +410,21 @@
     /* ─── Print styles ─── */
     @media print {
       @page { size: landscape; margin: 0.45in 0.5in; }
-      .site-header, .nl-hero, .nl-conventions, .nl-toolbar, .nl-add-wrap,
-      .nl-banners, .nl-edu, footer, .nl-gloss-modal, .nl-fuel-section,
-      .wf-step-head { display: none !important; }
-      .wf-step, .wf-step:first-of-type { padding-top: 0 !important; }
-      .nl-btn { display: none !important; }
-      .nl-work-row { display: none !important; }
-      .nl-print-header { display: block !important; margin-bottom: 0.3in; }
-      .nl-profile-section { padding: 0; }
-      .nl-profile-grid { border: none; padding: 0; display: block; }
-      .nl-table-section { padding: 0; }
+      /* White paper, whichever theme is on. */
+      :root, html[data-theme="dark"] { --buff: #fff; --buff-dark: #fff; --surface: #fff; }
+      html, body { background: #fff !important; }
+      /* Only the summary, the table, and the boxes the pilot filled in. */
+      main > .container > :not(.nl-print-header):not(.nl-table-section):not(.nl-print-extra),
+      .site-header, .nl-hero, .nl-conventions, .nl-toolbar, .nl-add-wrap, .nl-edu, footer,
+      .nl-gloss-modal, .wf-step-head, .nl-btn, .nl-work-row { display: none !important; }
+      .container { max-width: none; padding: 0; margin: 0; }
+      .nl-print-header, .nl-print-extra { display: block; }
+      .nl-table-section { padding: 0 !important; }
       .nl-table-wrap { border: none; overflow: visible; }
       /* Every column has to fit across landscape letter paper. */
-      .nl-table-section { break-before: page; }
-      .nl-table-wrap { width: 10in; margin-left: calc(50% - 5in); }
+      .nl-table-wrap { width: 10in; }
+      .nl-table td { background: #fff !important; }
+      .nl-totals-row td { color: #000 !important; border-top: 1.5pt solid #000; }
       .nl-table { font-size: 8pt; min-width: 0; white-space: normal; }
       .nl-table:not(.nl-actuals-hidden) { font-size: 7.5pt; }
       .nl-table .gh { font-size: 8pt; padding: 0.2rem; letter-spacing: 0.02em; }
@@ -444,10 +445,18 @@
       ::placeholder { color: transparent !important; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
-    .nl-print-header { display: none; font-family: var(--font-mono); font-size: 0.82rem; }
-    .nl-print-header table { width: 100%; border-collapse: collapse; margin-bottom: 0.15in; }
+    @media screen { .nl-print-header, .nl-print-extra { display: none; } }
+    .nl-print-header, .nl-print-extra { font-family: var(--font-mono); font-size: 8.5pt; line-height: 1.35; color: #000; }
+    .nl-print-header table { width: 100%; border-collapse: collapse; margin-bottom: 0.1in; }
     .nl-print-header td { padding: 0.1rem 0.5rem; border: 0.5pt solid #999; }
-    .nl-print-header td:first-child { font-weight: 600; color: #333; width: 130px; }
+    .nl-print-header td:nth-child(odd) { font-weight: 600; color: #333; width: 1.35in; }
+    .nl-print-status { margin: 0 0 0.1in; padding: 0.3rem 0.5rem; border: 2pt solid #a03318; color: #a03318; font-weight: 600; }
+    .nl-print-extra section { break-inside: avoid; margin-top: 0.12in; }
+    .nl-print-extra h2 { font-size: 9pt; margin: 0 0 0.04in; border-bottom: 0.5pt solid #999; color: #000; }
+    .nl-print-extra dl { display: flex; flex-wrap: wrap; gap: 0.03in 0.3in; margin: 0; }
+    .nl-print-extra dt { display: inline; color: #333; }
+    .nl-print-extra dd { display: inline; margin: 0; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .nl-print-extra p { margin: 0.04in 0 0; }
 
     /* ─── Dark mode ─── */
     /* Aircraft strip is navy with cream text in light mode: keep it dark and
@@ -963,6 +972,28 @@
     <div class="nl-banners" id="nl-banners"></div>
 
     <!-- ══ Nav Log Table ══ -->
+    <!-- ══ Print only: flight summary, printed above the table ══ -->
+    <div class="nl-print-header" id="nl-print-header">
+      <table>
+        <tr>
+          <td>N-NUMBER / TYPE</td><td id="pr-ac">—</td>
+          <td>ROUTE</td><td id="pr-route">—</td>
+          <td>ETD (UTC)</td><td id="pr-etd">—</td>
+        </tr>
+        <tr>
+          <td>TOTAL DISTANCE</td><td id="pr-dist">—</td>
+          <td>TOTAL ETE</td><td id="pr-ete">—</td>
+          <td>TRIP FUEL</td><td id="pr-fuel">—</td>
+        </tr>
+        <tr>
+          <td>FUEL ON BOARD</td><td id="pr-fob">— gal</td>
+          <td>FUEL AT DEST</td><td id="pr-dest">—</td>
+          <td>RESERVE NEEDED</td><td id="pr-reserve">—</td>
+        </tr>
+      </table>
+      <p class="nl-print-status" id="pr-status" hidden></p>
+    </div>
+
     <section class="nl-table-section wf-step">
       <div class="wf-step-head">
         <span class="wf-step-num">4</span>
@@ -1071,6 +1102,9 @@
       </div>
 
     </section>
+
+    <!-- ══ Print only: the airport, time limit, diversion, and notes boxes that were filled in ══ -->
+    <div class="nl-print-extra" id="nl-print-extra"></div>
 
     <!-- ══ Fuel Summary ══ -->
     <section class="nl-fuel-section wf-step">
@@ -1193,30 +1227,6 @@
     </section>
 
   </div><!-- /container -->
-
-  <!-- ══ Print-only header ══ -->
-  <div class="nl-print-header" id="nl-print-header">
-    <table>
-      <tr>
-        <td>N-NUMBER / TYPE</td><td id="pr-ac">—</td>
-        <td>ETD (UTC)</td><td id="pr-etd">—</td>
-        <td>FUEL ON BOARD</td><td id="pr-fob">— gal</td>
-      </tr>
-      <tr>
-        <td>TOTAL DISTANCE</td><td id="pr-dist">—</td>
-        <td>TOTAL ETE</td><td id="pr-ete">—</td>
-        <td>TRIP FUEL</td><td id="pr-fuel">—</td>
-      </tr>
-      <tr>
-        <td>VOID TIME</td><td id="pr-void">—</td>
-        <td>SUNSET</td><td id="pr-sunset">—</td>
-        <td>NOTES</td><td id="pr-notes"></td>
-      </tr>
-      <tr id="pr-status-row" style="display:none">
-        <td>STATUS</td><td id="pr-status" colspan="5"></td>
-      </tr>
-    </table>
-  </div>
 
   <!-- ══ Educational Section ══ -->
   <section class="nl-edu">
@@ -1644,21 +1654,55 @@ function updateComputed() {
   document.getElementById('pr-etd').textContent = state.meta.etdUtc || '—';
   const fob = parseFloat(state.meta.fuelOb);
   document.getElementById('pr-fob').textContent = isNaN(fob) ? '—' : fmtFuelLeft(fob) + ' gal';
-  document.getElementById('pr-void').textContent   = state.meta.clncVoid || '—';
-  document.getElementById('pr-sunset').textContent = state.meta.sunset || '—';
-  document.getElementById('pr-notes').textContent  = state.meta.notes || '';
+  const [from, to] = [state.meta.depId, state.meta.arrId].map(x => String(x || '').trim());
+  document.getElementById('pr-route').textContent = from || to ? `${from || '—'} to ${to || '—'}` : '—';
+  document.getElementById('pr-dest').textContent = showLeft ? fmtFuelLeft(c.fuelRemFinal) + ' gal' : '—';
+  document.getElementById('pr-reserve').textContent = !isNaN(c.reserveGal) ? `${fmtFuelNeeded(c.reserveGal)} gal (${reserveMin} min)` : '—';
   const partial = c.incomplete ? ' (INCOMPLETE)' : '';
   document.getElementById('pr-dist').textContent = c.totDist > 0 ? c.totDist.toFixed(1) + ' NM' + partial : '—';
   document.getElementById('pr-ete').textContent = c.totEte > 0 ? fmtETE(c.totEte) + partial : '—';
   document.getElementById('pr-fuel').textContent = c.totFuel > 0 ? fmtFuelNeeded(c.totFuel) + ' gal' + partial : '—';
 
   // Banners and the fuel cards don't print, so the printed header carries any problem.
-  const status = c.incomplete ? 'INCOMPLETE, no reserve verdict. ' + c.problems.map(x => `${x.name}: ${x.text}`).join('. ')
-    : c.noVerdict !== null && c.started > 0 ? c.noVerdict
-    : below ? `FUEL BELOW ${reserveMin}-MIN RESERVE. ${fmtFuelLeft(c.fuelRemFinal)} gal left, ${fmtFuelNeeded(c.reserveGal)} gal reserve.`
-    : '';
+  const status = [
+    c.incomplete ? '⚠ NAV LOG INCOMPLETE. No reserve verdict, and the totals are partial. ' + c.problems.map(x => `${x.name}: ${x.text}`).join(' ')
+      : c.noVerdict !== null && c.started > 0 ? '⚠ ' + c.noVerdict
+      : below ? `⚠ FUEL BELOW ${reserveMin}-MIN RESERVE. ${fmtFuelLeft(c.fuelRemFinal)} gal left, ${fmtFuelNeeded(c.reserveGal)} gal reserve.`
+      : '',
+    c.totFuel > fob ? '⚠ FUEL EXHAUSTED EN ROUTE. The fuel on board is not enough for this route.' : ''
+  ].filter(Boolean).join(' ');
   document.getElementById('pr-status').textContent = status;
-  document.getElementById('pr-status-row').style.display = status ? '' : 'none';
+  document.getElementById('pr-status').hidden = !status;
+  renderPrintExtra();
+}
+
+/* ── PRINT: BOXES THE PILOT FILLED IN ── */
+
+// Reads the airport, time limit, and diversion cards, so a box added to a card prints too.
+function renderPrintExtra() {
+  const sections = [...document.querySelectorAll('.nl-airport-section .nl-airport-card, .nl-info-section .nl-airport-card')].map(card => {
+    const items = [...card.querySelectorAll('.nl-pf')].map(box => {
+      const own = box.querySelector('.nl-oplabel');
+      const input = box.querySelector('[data-meta]:not(.nl-oplabel)');
+      const value = String(state.meta[input.dataset.meta] ?? '').trim();
+      const typedLabel = own ? String(state.meta[own.dataset.meta] ?? '').trim() : '';
+      // Field elevations start at 0, so a 0 is not something the pilot typed.
+      const blank = value === '' || (DEFAULT_META[input.dataset.meta] === 0 && Number(value) === 0);
+      if (blank && !typedLabel) return '';
+      const label = own ? typedLabel || 'Time limit' : box.querySelector('label').textContent.replace('(opt)', '').trim();
+      return `<div><dt>${escHtml(label)}: </dt><dd>${blank ? '________' : escHtml(value)}</dd></div>`;
+    }).join('');
+    if (!items) return '';
+    const answer = card.querySelector('#nl-div-callout[data-result]');
+    let result = '';
+    if (answer) {
+      const copy = answer.cloneNode(true);
+      copy.querySelectorAll('.nl-div-help').forEach(x => x.remove());
+      result = `<p>${copy.innerHTML}</p>`;
+    }
+    return `<section><h2>${escHtml(card.querySelector('.nl-airport-title').firstChild.textContent.trim())}</h2><dl>${items}</dl>${result}</section>`;
+  });
+  document.getElementById('nl-print-extra').innerHTML = sections.join('');
 }
 
 /* ── DIVERSION ── */
@@ -1680,6 +1724,7 @@ function updateDiversion(c) {
 
   if (isNaN(dist) || dist <= 0 || isNaN(usedGs) || usedGs <= 0) {
     el.className = 'nl-poh-callout';
+    delete el.dataset.result;
     el.textContent = 'Enter a diversion distance (and time) to compute ETE, ETA, and fuel on board.';
     return;
   }
@@ -1691,16 +1736,17 @@ function updateDiversion(c) {
   const fobTime = (gphv > 0 && !isNaN(fobGal)) ? (fobGal / gphv) * 60 : NaN;
   const short   = !isNaN(divFuel) && !isNaN(fobGal) && divFuel > fobGal;
 
+  el.dataset.result = 'yes';
   el.className = 'nl-poh-callout' + (short ? ' warn' : isNaN(fobGal) || isNaN(divFuel) ? '' : ' ok');
   el.innerHTML =
-    '<strong>' + (!isNaN(hdg) ? 'HDG ' + fmt3(hdg) + ' · ' : '') + dist.toFixed(1) + ' NM @ ' + Math.round(usedGs) + ' kt' + (gsAuto ? ' (auto)' : '') + '</strong><br>' +
+    '<strong>' + (!isNaN(hdg) ? 'HDG ' + fmt3(hdg) + ' · ' : '') + dist.toFixed(1) + ' NM @ ' + Math.round(usedGs) + ' kt' + (!gsAuto ? '' : !isNaN(avgGs) ? ' (planned average)' : ' (default TAS, no wind)') + '</strong><br>' +
     'ETE <strong>' + fmtETE(eteMin) + '</strong>' +
     (etaStr !== '—' ? '   ETA <strong>' + etaStr + '</strong>' : '') +
     (!isNaN(divFuel) ? '   Burn <strong>' + fmtFuelNeeded(divFuel) + ' gal</strong>' : '') +
     '<br>FOB (from last leg): <strong>' + (!isNaN(fobGal) ? fmtFuelLeft(fobGal) + ' gal' : '—') + '</strong>' +
     (!isNaN(fobTime) ? ' (' + fmtTimeLeft(fobTime) + ')' : '') +
     (short ? ' <span style="color:var(--rust);">⚠ diversion burn exceeds fuel remaining</span>' : '') +
-    '<br><span style="font-size:0.75rem;color:var(--ink-soft)">ETE = Dist ÷ GS · ETA = Time + ETE' + (!gsAuto ? '' : !isNaN(avgGs) ? ' · GS is your planned average. Enter a GS to override' : ' · GS is your default TAS with no wind. Enter a GS to override') + '. In flight, verify FOB against the gauge.</span>';
+    '<br><span class="nl-div-help" style="font-size:0.75rem;color:var(--ink-soft)">ETE = Dist ÷ GS · ETA = Time + ETE' + (!gsAuto ? '' : !isNaN(avgGs) ? ' · GS is your planned average. Enter a GS to override' : ' · GS is your default TAS with no wind. Enter a GS to override') + '. In flight, verify FOB against the gauge.</span>';
 }
 
 /* ── BANNERS ── */
