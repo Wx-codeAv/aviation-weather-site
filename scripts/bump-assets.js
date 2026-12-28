@@ -13,7 +13,7 @@ const MANIFEST = 'tests/asset-manifest.json';
 const ASSET_DIRS = [['css', '.css'], ['js', '.js'], ['assets/data', '.json']];
 
 // The two kinds of link, each with any version it already has.
-const PAGE_LINK = /((?:href|src)=")((?:\.\.\/)*(?:css|js)\/[\w-]+\.(?:css|js))(?:\?v=[^"]*)?(")/g;
+const PAGE_LINK = /((?:href|src)=")(\/?(?:\.\.\/)*(?:css|js)\/[\w-]+\.(?:css|js))(?:\?v=[^"]*)?(")/g;
 const DATA_LINK = /(assets\/data\/[\w-]+\.json)(?:\?v=[^'"`]*)?/g;
 
 const toRepoPath = (file) => path.relative(ROOT, file).split(path.sep).join('/');
@@ -26,7 +26,7 @@ function htmlFiles(dir) {
   });
 }
 
-const sitePages = () => [path.join(ROOT, 'index.html'), ...htmlFiles(path.join(ROOT, 'pages'))];
+const sitePages = () => [path.join(ROOT, 'index.html'), path.join(ROOT, '404.html'), ...htmlFiles(path.join(ROOT, 'pages'))];
 
 function assetFiles() {
   return ASSET_DIRS.flatMap(([dir, ext]) => fs.readdirSync(path.join(ROOT, dir))

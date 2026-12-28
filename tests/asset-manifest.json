@@ -1,7 +1,7 @@
 {
   "version": "2026-12-28b",
   "files": {
-    "css/main.css": "f062bb3bdb44d2586f9d1c579e984deb5fda0ded574755a1865f5933f25d5a94",
+    "css/main.css": "79ad423ab5806da055c68d39ea9aacaea90210ef32b3cc0231ad1b387c254e60",
     "js/main.js": "4d5fc2595fbf3671ebd0bdf897cf0714f6062df65c67f368d361f9e5f790e53b",
     "js/metar-decoder.js": "438edf67a3f40c5747c6aeeda8dbd89cd23a93d8f7a4192d39980f991913686a",
     "js/minimums-check.js": "9ad87f5afbec440a51429b5baa5227aad13cc39602dc367ece648a3023b5f0bb",

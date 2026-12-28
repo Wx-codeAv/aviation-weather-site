@@ -63,7 +63,7 @@ test('the version is a date, with a letter for further changes that day', () => 
 
 test('every versioned link points at a file that exists', () => {
   for (const link of links) {
-    const target = path.resolve(ROOT, link.page, '..', link.file);
+    const target = link.file.startsWith('/') ? path.join(ROOT, link.file) : path.resolve(ROOT, link.page, '..', link.file);
     assert.ok(fs.existsSync(target), `${link.page} links to a missing file: ${link.file}`);
   }
   for (const link of dataLinks) {
