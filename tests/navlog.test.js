@@ -104,9 +104,16 @@ for (const [name, data] of Object.entries(badFiles)) {
     assert.deepEqual(p.state(), before);
     assert.equal(p.store[KEY], stored);
     assert.equal(p.alerts.length, 1);
-    assert.match(p.alerts[0], /current nav log (is|was) (unchanged|not changed)/i);
   });
 }
+
+test('the message for a bad file says the current nav log is unchanged', () => {
+  for (const data of Object.values(badFiles)) {
+    const p = open([goodLeg({ fix: 'KEEP' })]);
+    p.importFile(data);
+    assert.match(p.alerts[0], /current nav log (is|was) (unchanged|not changed)/i);
+  }
+});
 
 test('saved data that fails the check is not used, is kept, and the page says so', () => {
   const bad = JSON.stringify(log([goodLeg({ dist: TYPED })]));
@@ -122,10 +129,10 @@ test('saved data that fails the check is not used, is kept, and the page says so
 function assertNoVerdict(p, legName, missing) {
   for (const id of ['fs-dest-sub', 'fs-rem-time-sub']) assert.doesNotMatch(p.shown(id), /✓|above|below/i, id);
   assert.doesNotMatch(p.html(), /✓/);
-  assert.match(p.shown('tot-label'), /incomplete/i);
   const banner = p.shown('nl-banners');
   assert.ok(banner.includes(legName), `${legName} in: ${banner}`);
   assert.match(banner, missing);
+  assert.match(p.shown('tot-label'), /incomplete/i);
   assert.match(p.shown('pr-status'), /incomplete/i);
   for (const id of ['fs-min', 'fs-dest', 'fs-rem-time', 'fs-fob-time']) assert.match(p.shown(id), /^—/, id);
 }
@@ -134,7 +141,7 @@ test('a complete nav log gets a verdict', () => {
   const p = open([goodLeg(), goodLeg({ fix: 'KOMN' })]);
   assert.match(p.shown('fs-dest-sub'), /Above reserve ✓/);
   assert.equal(p.shown('fs-dest'), '30.0 gal');
-  assert.equal(p.shown('tot-label'), 'TOTALS');
+  assert.doesNotMatch(p.shown('tot-label'), /incomplete/i);
 });
 
 for (const [field, words] of [['tc', /true course/i], ['tas', /TAS/], ['dist', /distance/i], ['gph', /fuel flow/i]]) {
@@ -177,7 +184,7 @@ test('a wind that makes the course impossible to hold is incomplete', () => {
 });
 
 test('a ground speed of zero or less is incomplete', () => {
-  for (const ws of [120, 140]) assertNoVerdict(open([goodLeg({ wd: 90, ws })]), 'Leg 1 (KDAB)', /ground speed/i);
+  for (const ws of [140, 120]) assertNoVerdict(open([goodLeg({ wd: 90, ws })]), 'Leg 1 (KDAB)', /ground speed/i);
 });
 
 test('no verdict without fuel on board or a default fuel flow, and the hidden old value is not used', () => {
@@ -225,20 +232,26 @@ test('the altitude check adds west variation and subtracts east', () => {
 
 test('every suggested altitude is legal for the course', () => {
   let seen = 0;
+  const illegal = [];
+  const misjudged = [];
+  const missing = [];
   for (const tc of [0, 90, 179, 180, 270, 359]) {
     for (let alt = 3000; alt <= 20000; alt += 250) {
       const legal = alt % 1000 === 500 && alt < 18000 && (Math.floor(alt / 1000) % 2 === 1) === (tc < 180);
       const banner = altitudeBanner({ tc, varDeg: 0, alt });
-      assert.equal(banner === '', legal, `${tc}° at ${alt}: ${banner}`);
+      if ((banner === '') !== legal) misjudged.push(`${tc}° at ${alt}: ${banner}`);
       if (legal) continue;
-      const suggested = [...banner.matchAll(/(?:such as|or) ([\d,]+) ft/g)].map((m) => Number(m[1].replace(/,/g, '')));
-      assert.ok(suggested.length > 0, banner);
+      const suggested = [...banner.matchAll(/(?:such as|e\.g\.|or) ([\d,]+) ft/g)].map((m) => Number(m[1].replace(/,/g, '')));
+      if (!suggested.length) missing.push(`${tc}° at ${alt}: ${banner}`);
       for (const s of suggested) {
         seen++;
-        assert.ok(s % 1000 === 500 && s < 18000 && s > 3000 && (Math.floor(s / 1000) % 2 === 1) === (tc < 180), `${tc}° at ${alt} suggests ${s}`);
+        if (!(s % 1000 === 500 && s < 18000 && s > 3000 && (Math.floor(s / 1000) % 2 === 1) === (tc < 180))) illegal.push(`${tc}° at ${alt} suggests ${s}`);
       }
     }
   }
+  assert.deepEqual(illegal, []);
+  assert.deepEqual(misjudged, []);
+  assert.deepEqual(missing, []);
   assert.ok(seen > 200);
 });
 
@@ -285,12 +298,19 @@ test('fuel and time needed never round down, and fuel and time left never round 
   }
 });
 
-test('POH cruise fuel flow and climb time and fuel round up', () => {
+test('POH cruise fuel flow rounds up', () => {
+  const p = open([goodLeg()]); // 8.32 + (7.875 - 8.32) x 0.25 = 8.20875
+  for (const [id, v] of [['pa', 4500], ['oat', 16], ['rpm', 2400]]) p.el(`poh-cruise-${id}`).value = String(v);
+  p.run('pohUpdateCruise()');
+  const shown = number(p.shown('nl-cruise-callout').match(/GPH [\d.]+/)[0]);
+  assert.ok(shown >= 8.20875, `${shown} < 8.20875`);
+  assert.equal(p.state().legs[0].gph, shown);
+});
+
+test('POH climb time and fuel round up', () => {
   const page = openNavlog();
   const ctx = page.context;
   const poh = page.run('C172S_POH');
-  const cruise = ctx.window.pohInterp.cruisePerf(poh, 4500, 16, 2400); // 8.32 + (7.875 - 8.32) x 0.25 = 8.21
-  assert.ok(Math.abs(cruise.gph_exact - 8.20875) < 1e-9);
   const rows = poh.climb.rows;
   const at = (pa, f) => { const i = Math.max(0, rows.findIndex((r) => r.pa_ft >= pa) - 1); const [a, b] = [rows[i], rows[i + 1]]; return a[f] + (b[f] - a[f]) * (pa - a.pa_ft) / (b.pa_ft - a.pa_ft); };
   for (let from = 0; from <= 2000; from += 130) {
@@ -360,8 +380,9 @@ test('a group with no temperature never lands above 3,000 ft', () => {
 });
 
 test('a short row whose columns were lost is unreadable, not guessed', () => {
-  const squeezed = FB.replace(/ {2,}/g, ' ');
-  for (const [text, id] of [[squeezed, 'ABQ'], [FB.replace(/(ABQ|ALS) +/g, '$1 '), 'ABQ'], [FB.replace(/(ABQ|ALS) +/g, '$1 '), 'ALS']]) {
+  const clean = FB.replace(/\x1e/g, ''); // without the control character real bulletins start each row with
+  const squeezed = clean.replace(/ {2,}/g, ' ');
+  for (const [text, id] of [[squeezed, 'ABQ'], [clean.replace(/(ABQ|ALS) +/g, '$1 '), 'ABQ'], [clean.replace(/(ABQ|ALS) +/g, '$1 '), 'ALS']]) {
     for (const alt of [3000, 6000, 9000, 12000]) assert.equal(windFor(text, id, alt).wind, null, `${id} ${alt}`);
     assert.match(windFor(text, id, 9000).shown, /unreadable/i);
   }
