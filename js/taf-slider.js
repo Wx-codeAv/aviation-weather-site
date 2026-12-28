@@ -134,7 +134,7 @@ function stateChips(state) {
     state.weather.length ? chip('wx', state.weather.map(w => w.raw).join(' '))
       : (unread('weather') ? chip('wx', 'Weather couldn\'t be read') : ''),
     state.sky.length ? chip('sky', buildSkyStr(state.sky)) : (cavok || state.skyKnown ? '' : chip('sky', unread('sky') ? 'Sky couldn\'t be read' : 'Sky not stated')),
-    state.windShear ? chip('ws', buildWsStr(state.windShear)) : '',
+    ...state.windShears.map(ws => chip('ws', buildWsStr(ws))),
     ...(state.hazards || []).map(h => chip('ws', h.label)),
   ].join('');
 }
@@ -162,7 +162,7 @@ function buildBaseLayer(view) {
       ${baseRow('After the change', b.state)}`).join('')
     : baseRow('In effect', view.base);
   return `<section class="taf-sl-layer" aria-label="Base forecast">
-    <h3 class="taf-sl-layer-title">Base forecast</h3>${rows}
+    <h2 class="taf-sl-layer-title">Base forecast</h2>${rows}
   </section>`;
 }
 
@@ -181,7 +181,7 @@ function buildPossibleLayer(view) {
       ${p.meaning ? `<p class="taf-sl-note">${escHtml(p.meaning)}</p>` : ''}
     </div>`).join('');
   return `<section class="taf-sl-layer taf-sl-layer--possible" aria-label="Possible conditions">
-    <h3 class="taf-sl-layer-title">Possible, on top of the base forecast${lowest}</h3>
+    <h2 class="taf-sl-layer-title">Possible, on top of the base forecast${lowest}</h2>
     ${items || '<p class="taf-sl-note">No Temporarily or probability group covers this hour.</p>'}
   </section>`;
 }

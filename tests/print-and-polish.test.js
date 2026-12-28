@@ -11,11 +11,11 @@ test('wind shear between the wind and the visibility is read, and the group keep
   const p = site.parseTaf(`${HEAD} 16010KT WS005/19030KT P6SM SCT240 FM281600 18012KT WS010/20045KT 2SM BR OVC008`);
   const [base, fm] = p.groups;
   assert.equal(base.unreadable, null);
-  assert.equal(base.windShear.raw, 'WS005/19030KT');
-  assert.equal(base.windShear.altitude, 500);
+  assert.equal(base.windShears[0].raw, 'WS005/19030KT');
+  assert.equal(base.windShears[0].altitude, 500);
   assert.equal(base.visibility.raw, 'P6SM');
   assert.equal(base.flightCategory, 'VFR');
-  assert.equal(fm.windShear.speed, 45);
+  assert.equal(fm.windShears[0].speed, 45);
   assert.equal(fm.flightCategory, 'IFR');
 });
 
@@ -42,7 +42,7 @@ test('the Nav Log prints the summary, then the table, then the filled-in boxes, 
   assert.match(page, /@media screen \{ \.nl-print-header, \.nl-print-extra \{ display: none; \} \}/);
   assert.match(page, /html, body \{ background: #fff !important; \}/);
   assert.doesNotMatch(page, /break-before: page/);
-  assert.match(page, /⚠ NAV LOG INCOMPLETE\. No reserve verdict/);
+  assert.match(page, /<strong>NAV LOG INCOMPLETE\.<\/strong> No reserve verdict/);
 });
 
 test('the homepage sample says tap as well as hover', () => {
