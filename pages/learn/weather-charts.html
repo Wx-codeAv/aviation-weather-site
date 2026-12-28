@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -91,7 +94,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -205,9 +208,9 @@
             <text x="690" y="250" font-family="JetBrains Mono, monospace" font-size="8" fill="#0c2541" text-anchor="end">1020</text>
 
             <!-- LOW / HIGH centers -->
-            <text x="188" y="161" font-family="Anton, sans-serif" font-size="30" fill="#b53d1f" text-anchor="middle">L</text>
-            <text x="188" y="185" font-family="JetBrains Mono, monospace" font-size="9" fill="#b53d1f" text-anchor="middle" stroke="#fffaf0" stroke-width="2.6" paint-order="stroke">988 mb</text>
-            <text x="188" y="50" font-family="Manrope, sans-serif" font-size="9.5" fill="#b53d1f" text-anchor="middle" font-style="italic" stroke="#fffaf0" stroke-width="2.8" paint-order="stroke">rising air · clouds & precip</text>
+            <text x="188" y="161" font-family="Anton, sans-serif" font-size="30" fill="#a03318" text-anchor="middle">L</text>
+            <text x="188" y="185" font-family="JetBrains Mono, monospace" font-size="9" fill="#a03318" text-anchor="middle" stroke="#fffaf0" stroke-width="2.6" paint-order="stroke">988 mb</text>
+            <text x="188" y="50" font-family="Manrope, sans-serif" font-size="9.5" fill="#a03318" text-anchor="middle" font-style="italic" stroke="#fffaf0" stroke-width="2.8" paint-order="stroke">rising air · clouds & precip</text>
             <text x="560" y="161" font-family="Anton, sans-serif" font-size="30" fill="#2a5ba0" text-anchor="middle">H</text>
             <text x="560" y="185" font-family="JetBrains Mono, monospace" font-size="9" fill="#2a5ba0" text-anchor="middle">1028 mb</text>
             <text x="560" y="50" font-family="Manrope, sans-serif" font-size="9.5" fill="#2a5ba0" text-anchor="middle" font-style="italic" stroke="#fffaf0" stroke-width="2.8" paint-order="stroke">sinking air · fair weather</text>
@@ -226,12 +229,12 @@
             <!-- warm front -->
             <line x1="290" y1="254" x2="404.30" y2="366.39" stroke="#b53d1f" stroke-width="2.5"/>
             <path d="M 327.09,290.47 L 328.16,289.64 L 329.41,289.11 L 330.76,288.92 L 332.10,289.09 L 333.36,289.59 L 334.45,290.41 L 335.28,291.48 L 335.81,292.73 L 336.00,294.08 L 335.83,295.42 L 335.33,296.68 L 334.51,297.77 Z" fill="#b53d1f"/><path d="M 355.89,318.79 L 356.96,317.96 L 358.21,317.43 L 359.56,317.24 L 360.90,317.41 L 362.16,317.91 L 363.25,318.73 L 364.08,319.80 L 364.61,321.05 L 364.80,322.40 L 364.63,323.74 L 364.13,325.00 L 363.31,326.09 Z" fill="#b53d1f"/><path d="M 384.69,347.11 L 385.76,346.28 L 387.01,345.75 L 388.36,345.56 L 389.70,345.73 L 390.96,346.23 L 392.05,347.05 L 392.88,348.12 L 393.41,349.37 L 393.60,350.72 L 393.43,352.06 L 392.93,353.32 L 392.11,354.41 Z" fill="#b53d1f"/>
-            <text x="372" y="332" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" font-style="italic">Warm front</text>
+            <text x="372" y="332" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" font-style="italic">Warm front</text>
 
-            <text x="312" y="326" font-family="Manrope, sans-serif" font-size="8" fill="#9a8f7a" text-anchor="middle" font-style="italic" stroke="#fffaf0" stroke-width="2.4" paint-order="stroke">warm sector</text>
+            <text x="312" y="326" font-family="Manrope, sans-serif" font-size="8" fill="#6b6250" text-anchor="middle" font-style="italic" stroke="#fffaf0" stroke-width="2.4" paint-order="stroke">warm sector</text>
 
             <!-- dry line (label drawn first, so the line sits on top / in front) -->
-            <text x="312" y="382" font-family="Manrope, sans-serif" font-size="8.5" fill="#b06a28" text-anchor="middle" font-style="italic">Dry line</text>
+            <text x="312" y="382" font-family="Manrope, sans-serif" font-size="8.5" fill="#8a4d14" text-anchor="middle" font-style="italic">Dry line</text>
             <path d="M 338,332 C 346,354 346,376 345,398" fill="none" stroke="#b06a28" stroke-width="2"/>
             <g><path d="M 338.92,334.14 L 340.79,333.92 L 342.63,334.29 L 344.27,335.21 L 345.54,336.59 L 346.32,338.30 L 346.54,340.16 L 346.17,342.00 L 345.25,343.64 L 343.87,344.91 L 342.17,345.70 " fill="none" stroke="#b06a28" stroke-width="1.6"/><path d="M 342.75,348.51 L 344.63,348.52 L 346.41,349.11 L 347.93,350.22 L 349.02,351.74 L 349.59,353.53 L 349.58,355.41 L 348.99,357.19 L 347.88,358.70 L 346.36,359.80 L 344.57,360.37 " fill="none" stroke="#b06a28" stroke-width="1.6"/><path d="M 344.81,362.97 L 346.67,363.16 L 348.39,363.92 L 349.79,365.17 L 350.74,366.79 L 351.13,368.62 L 350.94,370.49 L 350.19,372.21 L 348.94,373.61 L 347.31,374.55 L 345.48,374.95 " fill="none" stroke="#b06a28" stroke-width="1.6"/><path d="M 345.50,377.48 L 347.35,377.79 L 349.02,378.66 L 350.33,380.00 L 351.16,381.68 L 351.44,383.54 L 351.13,385.39 L 350.26,387.06 L 348.92,388.37 L 347.24,389.20 L 345.38,389.48 " fill="none" stroke="#b06a28" stroke-width="1.6"/></g>
 
@@ -250,7 +253,7 @@
              <line x1="162.05" y1="326.05" x2="138" y2="302" stroke="#0c2541" stroke-width="1.6"/>
              <line x1="138" y1="302" x2="141.06" y2="288.75" stroke="#0c2541" stroke-width="1.6"/>
              <line x1="144" y1="308" x2="147.06" y2="294.75" stroke="#0c2541" stroke-width="1.6"/>
-             <text x="156" y="328" font-family="JetBrains Mono, monospace" font-size="8" fill="#b53d1f" text-anchor="end" font-weight="700">64</text>
+             <text x="156" y="328" font-family="JetBrains Mono, monospace" font-size="8" fill="#a03318" text-anchor="end" font-weight="700">64</text>
              <text x="150" y="336" font-family="JetBrains Mono, monospace" font-size="7" fill="#2d4360" text-anchor="end">6</text>
              <text x="156" y="344" font-family="JetBrains Mono, monospace" font-size="8" fill="#3a7d44" text-anchor="end" font-weight="700">58</text>
              <text x="180" y="328" font-family="JetBrains Mono, monospace" font-size="8" fill="#0c2541" text-anchor="start" font-weight="700">012</text>
@@ -262,7 +265,7 @@
             <!-- ===== station model callout ===== -->
             <rect x="14" y="424" width="346" height="166" rx="2" fill="#fffefa" stroke="#b9a87a" stroke-width="0.9"/>
             <text x="24" y="442" font-family="Anton, sans-serif" font-size="10" fill="#0c2541" letter-spacing="0.08em">STATION MODEL</text>
-            <text x="24" y="455" font-family="Manrope, sans-serif" font-size="8.5" fill="#9a8f7a" font-style="italic">how each station is plotted</text>
+            <text x="24" y="455" font-family="Manrope, sans-serif" font-size="8.5" fill="#6b6250" font-style="italic">how each station is plotted</text>
             <!-- sample plot: aviation station model (matches AWC) -->
              <circle cx="96" cy="508" r="11" fill="#fffefa" stroke="#0c2541" stroke-width="1.4"/>
              <path d="M 96,508 L 96,497 A 11 11 0 1 1 85,508 Z" fill="#0c2541"/>
@@ -270,18 +273,18 @@
              <line x1="88.22" y1="500.22" x2="62" y2="474" stroke="#0c2541" stroke-width="1.6"/>
              <line x1="62" y1="474" x2="65.06" y2="460.75" stroke="#0c2541" stroke-width="1.6"/>
              <line x1="70" y1="482" x2="73.06" y2="468.75" stroke="#0c2541" stroke-width="1.6"/>
-             <text x="82" y="503" font-family="JetBrains Mono, monospace" font-size="11" fill="#b53d1f" text-anchor="end" font-weight="700">64</text>
+             <text x="82" y="503" font-family="JetBrains Mono, monospace" font-size="11" fill="#a03318" text-anchor="end" font-weight="700">64</text>
              <text x="68" y="513" font-family="JetBrains Mono, monospace" font-size="9" fill="#2d4360" text-anchor="end">6</text>
              <text x="82" y="525" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a7d44" text-anchor="end" font-weight="700">58</text>
              <text x="110" y="501" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#0c2541" text-anchor="start" font-weight="700">012</text>
              <text x="110" y="516" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#0c2541" text-anchor="start">30</text>
-             <text x="110" y="528" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9a8f7a" text-anchor="start">KLYH</text>
-            <rect x="176" y="466" width="17" height="11" rx="1.5" fill="none" stroke="#b53d1f" stroke-width="1"/><text x="184.5" y="474" font-family="JetBrains Mono, monospace" font-size="8" fill="#b53d1f" text-anchor="middle" font-weight="700">64</text><text x="206" y="475" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">temperature (°F) — upper left</text><rect x="176" y="481" width="17" height="11" rx="1.5" fill="none" stroke="#3a7d44" stroke-width="1"/><text x="184.5" y="489" font-family="JetBrains Mono, monospace" font-size="8" fill="#3a7d44" text-anchor="middle" font-weight="700">58</text><text x="206" y="490" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">dew point (°F) — lower left</text><text x="184.5" y="504" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2d4360" text-anchor="middle">6</text><text x="206" y="505" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">visibility (SM) — middle left</text><rect x="176" y="511" width="17" height="11" rx="1.5" fill="none" stroke="#0c2541" stroke-width="1"/><text x="184.5" y="519" font-family="JetBrains Mono, monospace" font-size="8" fill="#0c2541" text-anchor="middle" font-weight="700">012</text><text x="206" y="520" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">altimeter setting — 30.12 in Hg</text><rect x="176" y="526" width="17" height="11" rx="1.5" fill="none" stroke="#0c2541" stroke-width="1"/><text x="184.5" y="534" font-family="JetBrains Mono, monospace" font-size="8" fill="#0c2541" text-anchor="middle" font-weight="700">30</text><text x="206" y="535" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">ceiling — 3,000 ft (hundreds)</text><circle cx="184" cy="546" r="5.5" fill="#fffefa" stroke="#0c2541" stroke-width="1.1"/><path d="M 184,546 L 184,540.5 A 5.5 5.5 0 1 1 178.5,546 Z" fill="#0c2541"/><circle cx="184" cy="546" r="5.5" fill="none" stroke="#0c2541" stroke-width="1.1"/><text x="206" y="550" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">sky cover — broken (¾ filled)</text><line x1="176" y1="561" x2="192" y2="561" stroke="#0c2541" stroke-width="1.4"/><line x1="192" y1="561" x2="195.75" y2="555" stroke="#0c2541" stroke-width="1.4"/><text x="206" y="565" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">wind — barb shows speed &amp; dir</text><text x="184.5" y="579" font-family="JetBrains Mono, monospace" font-size="7" fill="#9a8f7a" text-anchor="middle">KLYH</text><text x="206" y="580" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">station identifier — lower right</text>
+             <text x="110" y="528" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#6b6250" text-anchor="start">KLYH</text>
+            <rect x="176" y="466" width="17" height="11" rx="1.5" fill="none" stroke="#b53d1f" stroke-width="1"/><text x="184.5" y="474" font-family="JetBrains Mono, monospace" font-size="8" fill="#a03318" text-anchor="middle" font-weight="700">64</text><text x="206" y="475" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">temperature (°F) — upper left</text><rect x="176" y="481" width="17" height="11" rx="1.5" fill="none" stroke="#3a7d44" stroke-width="1"/><text x="184.5" y="489" font-family="JetBrains Mono, monospace" font-size="8" fill="#3a7d44" text-anchor="middle" font-weight="700">58</text><text x="206" y="490" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">dew point (°F) — lower left</text><text x="184.5" y="504" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2d4360" text-anchor="middle">6</text><text x="206" y="505" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">visibility (SM) — middle left</text><rect x="176" y="511" width="17" height="11" rx="1.5" fill="none" stroke="#0c2541" stroke-width="1"/><text x="184.5" y="519" font-family="JetBrains Mono, monospace" font-size="8" fill="#0c2541" text-anchor="middle" font-weight="700">012</text><text x="206" y="520" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">altimeter setting — 30.12 in Hg</text><rect x="176" y="526" width="17" height="11" rx="1.5" fill="none" stroke="#0c2541" stroke-width="1"/><text x="184.5" y="534" font-family="JetBrains Mono, monospace" font-size="8" fill="#0c2541" text-anchor="middle" font-weight="700">30</text><text x="206" y="535" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">ceiling — 3,000 ft (hundreds)</text><circle cx="184" cy="546" r="5.5" fill="#fffefa" stroke="#0c2541" stroke-width="1.1"/><path d="M 184,546 L 184,540.5 A 5.5 5.5 0 1 1 178.5,546 Z" fill="#0c2541"/><circle cx="184" cy="546" r="5.5" fill="none" stroke="#0c2541" stroke-width="1.1"/><text x="206" y="550" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">sky cover — broken (¾ filled)</text><line x1="176" y1="561" x2="192" y2="561" stroke="#0c2541" stroke-width="1.4"/><line x1="192" y1="561" x2="195.75" y2="555" stroke="#0c2541" stroke-width="1.4"/><text x="206" y="565" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">wind — barb shows speed &amp; dir</text><text x="184.5" y="579" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b6250" text-anchor="middle">KLYH</text><text x="206" y="580" font-family="Manrope, sans-serif" font-size="8.5" fill="#2d4360">station identifier — lower right</text>
 
             <!-- ===== legend ===== -->
             <rect x="372" y="424" width="338" height="166" rx="2" fill="#fffefa" stroke="#b9a87a" stroke-width="0.9"/>
             <text x="384" y="442" font-family="Anton, sans-serif" font-size="10" fill="#0c2541" letter-spacing="0.08em">LEGEND</text>
-            <line x1="384" y1="462" x2="414" y2="462" stroke="#2a5ba0" stroke-width="2"/><polygon points="395,462 403,462 399,454" fill="#2a5ba0"/><text x="422" y="465" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Cold front</text><line x1="552" y1="462" x2="582" y2="462" stroke="#b53d1f" stroke-width="2"/><path d="M 562,462 A 5 5 0 0 1 572,462" fill="#b53d1f"/><text x="590" y="465" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Warm front</text><line x1="384" y1="488" x2="399" y2="488" stroke="#2a5ba0" stroke-width="1.8"/><line x1="399" y1="488" x2="414" y2="488" stroke="#b53d1f" stroke-width="1.8"/><polygon points="386,488 394,488 390,481" fill="#2a5ba0"/><path d="M 402,488 A 4 4 0 0 0 410,488" fill="#b53d1f"/><text x="422" y="491" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Stationary</text><line x1="552" y1="488" x2="582" y2="488" stroke="#7a4f9e" stroke-width="2"/><polygon points="560,488 568,488 564,480" fill="#7a4f9e"/><path d="M 570,488 A 4 4 0 0 1 578,488" fill="#7a4f9e"/><text x="590" y="491" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Occluded</text><line x1="384" y1="514" x2="414" y2="514" stroke="#b06a28" stroke-width="2"/><path d="M 395,514 A 4 4 0 0 1 403,514" fill="none" stroke="#b06a28" stroke-width="1.4"/><text x="422" y="517" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Dry line</text><line x1="552" y1="514" x2="582" y2="514" stroke="#0c2541" stroke-width="1.2"/><text x="590" y="517" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Isobar (mb)</text><text x="384" y="544" font-family="Anton, sans-serif" font-size="13" fill="#2a5ba0">H</text><text x="398" y="543" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">High · sinking air</text><text x="552" y="544" font-family="Anton, sans-serif" font-size="13" fill="#b53d1f">L</text><text x="566" y="543" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Low · rising air</text>
+            <line x1="384" y1="462" x2="414" y2="462" stroke="#2a5ba0" stroke-width="2"/><polygon points="395,462 403,462 399,454" fill="#2a5ba0"/><text x="422" y="465" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Cold front</text><line x1="552" y1="462" x2="582" y2="462" stroke="#b53d1f" stroke-width="2"/><path d="M 562,462 A 5 5 0 0 1 572,462" fill="#b53d1f"/><text x="590" y="465" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Warm front</text><line x1="384" y1="488" x2="399" y2="488" stroke="#2a5ba0" stroke-width="1.8"/><line x1="399" y1="488" x2="414" y2="488" stroke="#b53d1f" stroke-width="1.8"/><polygon points="386,488 394,488 390,481" fill="#2a5ba0"/><path d="M 402,488 A 4 4 0 0 0 410,488" fill="#b53d1f"/><text x="422" y="491" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Stationary</text><line x1="552" y1="488" x2="582" y2="488" stroke="#7a4f9e" stroke-width="2"/><polygon points="560,488 568,488 564,480" fill="#7a4f9e"/><path d="M 570,488 A 4 4 0 0 1 578,488" fill="#7a4f9e"/><text x="590" y="491" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Occluded</text><line x1="384" y1="514" x2="414" y2="514" stroke="#b06a28" stroke-width="2"/><path d="M 395,514 A 4 4 0 0 1 403,514" fill="none" stroke="#b06a28" stroke-width="1.4"/><text x="422" y="517" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Dry line</text><line x1="552" y1="514" x2="582" y2="514" stroke="#0c2541" stroke-width="1.2"/><text x="590" y="517" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Isobar (mb)</text><text x="384" y="544" font-family="Anton, sans-serif" font-size="13" fill="#2a5ba0">H</text><text x="398" y="543" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">High · sinking air</text><text x="552" y="544" font-family="Anton, sans-serif" font-size="13" fill="#a03318">L</text><text x="566" y="543" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541">Low · rising air</text>
           </svg>
               <figcaption>
                 A simplified <strong>surface analysis chart</strong>. The <strong>Low</strong> (988 mb) has tightly packed isobars; air converges and rises (clouds, precip) and surface winds spiral <strong>counter-clockwise and inward</strong>. An occluded front spirals out to a <strong>triple point</strong>, where a <strong>cold front</strong> (blue triangles) trails southwest and a <strong>warm front</strong> (red semicircles) extends east, enclosing the warm sector. The <strong>High</strong> (1028 mb) has widely spaced isobars with sinking air and winds spiralling <strong>clockwise and outward</strong> (fair weather). A stationary front and dry line lie to the south. Each station is plotted with the <strong>station model</strong> shown at left — temperature and dew point on the left, visibility to the far left, the <strong>altimeter setting</strong> and <strong>ceiling height</strong> (hundreds of ft) on the right, sky cover in the center circle, and a wind barb.
@@ -364,7 +367,7 @@
           </p>
 
           <h3>The five standard levels</h3>
-          <div style="overflow-x: auto; margin: 1rem 0 1.5rem;">
+          <div class="table-scroll" role="region" aria-label="Constant pressure levels table" tabindex="0" style="overflow-x: auto; margin: 1rem 0 1.5rem;">
             <table class="atmo-table" style="width: 100%; max-width: none;">
               <thead>
                 <tr>
@@ -565,13 +568,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="altimetry.html" class="concept-nav-link">← Altimetry</a>
           <a href="weather-product-ladder.html" class="concept-nav-link">Weather Product Ladder →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

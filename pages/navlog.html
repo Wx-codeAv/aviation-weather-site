@@ -36,7 +36,7 @@
     .nl-conventions strong { color: var(--ink); margin-right: 0.6rem; white-space: nowrap; }
     .nl-conventions code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--buff-dark); padding: 0 3px; }
     .nl-conv-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.5rem; }
-    .nl-conv-sep { color: var(--rule); }
+    .nl-conv-sep { color: var(--ink-soft); }
 
     /* ─── Flight profile panel ─── */
     .nl-profile-section { padding: 0; }
@@ -89,7 +89,7 @@
     }
     .nl-airport-role {
       font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #fff; background: var(--sage); padding: 0.12rem 0.45rem;
+      color: var(--surface); background: var(--sage); padding: 0.12rem 0.45rem;
     }
     .nl-airport-card.is-arrival .nl-airport-role { background: var(--sky); }
     .nl-airport-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.7rem 1rem; }
@@ -189,7 +189,7 @@
       background: #ece5cc; color: var(--ink); text-align: center;
       padding: 0.2rem 0.4rem; font-family: var(--font-mono);
     }
-    .nl-table .nl-td-cmp.nl-dash { color: var(--rule); font-size: 0.75rem; }
+    .nl-table .nl-td-cmp.nl-dash { color: var(--ink-soft); font-size: 0.75rem; }
     .nl-table .nl-td-cmp.nl-warn { color: var(--rust); font-weight: 600; }
     .nl-table .nl-td-cmp.nl-low-fuel { color: var(--rust); font-weight: 600; background: rgba(181,61,31,0.08); }
 
@@ -239,7 +239,7 @@
     .nl-work-steps .step-indent { display: block; padding-left: 1.4rem; color: var(--ink-soft); }
     .nl-work-steps .result { color: var(--sky); font-weight: 600; }
     .nl-work-mnemonic { color: var(--rust); font-size: 0.75rem; font-style: italic; }
-    .nl-work-na { color: var(--rule); font-style: italic; }
+    .nl-work-na { color: var(--ink-soft); font-style: italic; }
 
     /* Totals row */
     .nl-totals-row td {
@@ -266,7 +266,7 @@
     .nl-fuel-card:has(.nl-fuel-val.danger) { border-top-color: var(--rust); }
     .nl-fuel-label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sage); margin-bottom: 0.3rem; }
     .nl-fuel-val { font-family: var(--font-display); font-size: 1.9rem; color: var(--ink); letter-spacing: 0.02em; line-height: 1; }
-    .nl-fuel-val span { font-size: 0.85rem; opacity: 0.6; font-family: var(--font-mono); }
+    .nl-fuel-val span { font-size: 0.85rem; color: var(--ink-soft); font-family: var(--font-mono); }
     .nl-fuel-val.danger { color: var(--rust); }
     .nl-fuel-sub { font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.3rem; }
     .nl-fuel-reserve-note { font-size: 0.82rem; color: var(--ink-soft); font-style: italic; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
@@ -312,7 +312,7 @@
       font-size: 0.78rem; letter-spacing: 0.06em; min-width: 80px; text-align: center;
     }
     .tvmdc-op { color: var(--rust); font-size: 0.85rem; padding-left: 0.3rem; }
-    .tvmdc-arrow { color: var(--rule); font-size: 1rem; padding: 0 0.5rem; }
+    .tvmdc-arrow { color: var(--ink-soft); font-size: 1rem; padding: 0 0.5rem; }
     .tvmdc-connector { display: flex; align-items: center; padding: 0 0 0 1.4rem; color: var(--ink-soft); font-size: 0.78rem; }
     .tvmdc-line { border-left: 1px dashed var(--rule); margin-left: 39px; height: 0.5rem; }
 
@@ -332,7 +332,7 @@
     .nl-toolbar-btn:hover { border-color: var(--sky); color: var(--sky); }
     .nl-toolbar-btn-danger { border-color: rgba(181,61,31,0.35); color: var(--ink-soft); }
     .nl-toolbar-btn-danger:hover { border-color: var(--rust) !important; color: var(--rust) !important; }
-    .nl-toolbar-sep { color: var(--rule); }
+    .nl-toolbar-sep { color: var(--ink-soft); }
     .nl-storage-note { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-soft); margin-left: auto; }
 
     /* ─── POH Performance panels ─── */
@@ -344,7 +344,7 @@
       margin-bottom: 1rem;
     }
     .nl-ac-badge {
-      background: var(--rust); color: #fff;
+      background: var(--rust); color: var(--surface);
       font-size: 0.64rem; letter-spacing: 0.12em; font-weight: 700; padding: 0.15rem 0.45rem;
     }
     .nl-ac-name { font-weight: 600; font-size: 0.88rem; letter-spacing: 0.02em; }
@@ -460,13 +460,14 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ══ Header ══ -->
   <header class="site-header">
     <div class="container">
       <a href="../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="learn.html">Learn</a></li>
             <li><a href="acs.html">ACS</a></li>
@@ -499,6 +500,8 @@
       </div>
     </div>
   </header>
+
+  <main id="main" tabindex="-1">
 
   <!-- ══ Hero ══ -->
   <section class="nl-hero">
@@ -984,7 +987,7 @@
         </span>
       </div>
 
-      <div class="nl-table-wrap">
+      <div class="nl-table-wrap" role="region" aria-label="Nav log table" tabindex="0">
         <table class="nl-table nl-actuals-hidden" id="nl-table">
           <thead>
             <tr>
@@ -995,7 +998,7 @@
               <th class="gh gh-comp" colspan="3">Speed &amp; Time (computed)</th>
               <th class="gh gh-comp nl-col-actual" colspan="3">In-Flight (actual)</th>
               <th class="gh" colspan="4">Fuel</th>
-              <th class="gh" style="background:transparent;border:none;"></th>
+              <td class="gh" style="background:transparent;border:none;"></td>
             </tr>
             <tr>
               <!-- Already took fix col via rowspan -->
@@ -1024,7 +1027,7 @@
               <th class="ch ch-comp" title="Fuel used this leg = ETE(hrs) × GPH">Leg gal</th>
               <th class="ch ch-comp" title="Fuel remaining after this leg. Red = below your reserve requirement.">Rem gal</th>
               <th class="ch ch-comp" title="Fuel on board remaining after this leg, expressed as time: Rem gal ÷ GPH.">Rem hh:mm</th>
-              <th class="ch" style="background:var(--ink);border:none;"></th>
+              <td class="ch" style="background:var(--ink);border:none;"></td>
             </tr>
           </thead>
           <tbody id="nl-tbody"></tbody>
@@ -1302,6 +1305,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ══ Footer ══ -->
   <footer>

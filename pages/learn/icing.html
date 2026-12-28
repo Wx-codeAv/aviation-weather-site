@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -92,7 +95,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -266,7 +269,7 @@
               </div>
               <div style="text-align: center; padding: 0.8rem; background: rgba(217,165,33,0.08); border: 1px solid var(--rule); border-radius: 3px;">
                 <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); margin: 0 0 0.4rem;">MIXED</p>
-                <p style="font-family: var(--font-display); font-size: 1.4rem; color: var(--sun); margin: 0;">−10°C to −15°C</p>
+                <p style="font-family: var(--font-display); font-size: 1.4rem; color: var(--sun-text); margin: 0;">−10°C to −15°C</p>
                 <p style="font-size: 0.8rem; color: var(--ink-soft); margin: 0.3rem 0 0;">+14°F to +5°F</p>
               </div>
               <div style="text-align: center; padding: 0.8rem; background: rgba(93,111,60,0.08); border: 1px solid var(--rule); border-radius: 3px;">
@@ -308,8 +311,8 @@
 
                   <!-- headers -->
                   <text x="119" y="34" font-family="Anton, sans-serif" font-size="14" fill="#1a5ba6" text-anchor="middle" letter-spacing="0.06em">RIME ICE</text>
-                  <text x="360" y="34" font-family="Anton, sans-serif" font-size="14" fill="#b53d1f" text-anchor="middle" letter-spacing="0.06em">CLEAR ICE</text>
-                  <text x="601" y="34" font-family="Anton, sans-serif" font-size="14" fill="#c8901a" text-anchor="middle" letter-spacing="0.06em">MIXED ICE</text>
+                  <text x="360" y="34" font-family="Anton, sans-serif" font-size="14" fill="#a03318" text-anchor="middle" letter-spacing="0.06em">CLEAR ICE</text>
+                  <text x="601" y="34" font-family="Anton, sans-serif" font-size="14" fill="#7d5b06" text-anchor="middle" letter-spacing="0.06em">MIXED ICE</text>
 
                   <!-- ============ PANEL 1 · RIME ============ -->
                   <g transform="translate(58,150)">
@@ -351,14 +354,14 @@
                     <circle cx="0" cy="0" r="2.6" fill="none" stroke="#b53d1f" stroke-width="1" stroke-dasharray="2,2"/>
                     <!-- horn callouts -->
                     <line x1="-17" y1="-21" x2="-30" y2="-34" stroke="#b53d1f" stroke-width="0.9" stroke-dasharray="2,2"/>
-                    <text x="-30" y="-39" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle">upper horn</text>
+                    <text x="-30" y="-39" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle">upper horn</text>
                     <line x1="-18" y1="20" x2="-30" y2="33" stroke="#b53d1f" stroke-width="0.9" stroke-dasharray="2,2"/>
-                    <text x="-30" y="46" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle">lower horn</text>
+                    <text x="-30" y="46" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle">lower horn</text>
                   </g>
-                  <text x="360" y="232" font-family="Manrope, sans-serif" font-size="11" fill="#b53d1f" text-anchor="middle" font-style="italic">Glassy, transparent — hard to see</text>
+                  <text x="360" y="232" font-family="Manrope, sans-serif" font-size="11" fill="#a03318" text-anchor="middle" font-style="italic">Glassy, transparent — hard to see</text>
                   <text x="360" y="250" font-family="Manrope, sans-serif" font-size="11" fill="#2d4360" text-anchor="middle">Dense · smooth · double horns</text>
                   <text x="360" y="266" font-family="Manrope, sans-serif" font-size="10" fill="#2d4360" text-anchor="middle">Runs back, wraps the surface</text>
-                  <text x="360" y="288" font-family="JetBrains Mono, monospace" font-size="10" fill="#b53d1f" text-anchor="middle">0°C to −10°C · warm/wet</text>
+                  <text x="360" y="288" font-family="JetBrains Mono, monospace" font-size="10" fill="#a03318" text-anchor="middle">0°C to −10°C · warm/wet</text>
 
                   <!-- ============ PANEL 3 · MIXED ============ -->
                   <g transform="translate(540,150)">
@@ -376,14 +379,14 @@
                     <g fill="#cdd8df"><circle cx="-11" cy="-1" r="1.2"/><circle cx="-8" cy="3" r="1.2"/><circle cx="-5" cy="-3" r="1"/></g>
                     <circle cx="0" cy="0" r="2.6" fill="none" stroke="#c8901a" stroke-width="1" stroke-dasharray="2,2"/>
                     <line x1="-16" y1="-19" x2="-30" y2="-32" stroke="#7ba6c4" stroke-width="0.9" stroke-dasharray="2,2"/>
-                    <text x="-30" y="-37" font-family="Manrope, sans-serif" font-size="9" fill="#5e7d96" text-anchor="middle">clear horns</text>
+                    <text x="-30" y="-37" font-family="Manrope, sans-serif" font-size="9" fill="#47637a" text-anchor="middle">clear horns</text>
                     <line x1="-10" y1="3" x2="-30" y2="34" stroke="#a9b7c1" stroke-width="0.9" stroke-dasharray="2,2"/>
-                    <text x="-30" y="46" font-family="Manrope, sans-serif" font-size="9" fill="#8a8a8a" text-anchor="middle">rime core</text>
+                    <text x="-30" y="46" font-family="Manrope, sans-serif" font-size="9" fill="#636363" text-anchor="middle">rime core</text>
                   </g>
-                  <text x="601" y="232" font-family="Manrope, sans-serif" font-size="11" fill="#c8901a" text-anchor="middle" font-style="italic">White core + glassy extensions</text>
+                  <text x="601" y="232" font-family="Manrope, sans-serif" font-size="11" fill="#7d5b06" text-anchor="middle" font-style="italic">White core + glassy extensions</text>
                   <text x="601" y="250" font-family="Manrope, sans-serif" font-size="11" fill="#2d4360" text-anchor="middle">Irregular · jagged · unpredictable</text>
                   <text x="601" y="266" font-family="Manrope, sans-serif" font-size="10" fill="#2d4360" text-anchor="middle">Both types form together</text>
-                  <text x="601" y="288" font-family="JetBrains Mono, monospace" font-size="10" fill="#c8901a" text-anchor="middle">−10°C to −15°C · mixed</text>
+                  <text x="601" y="288" font-family="JetBrains Mono, monospace" font-size="10" fill="#7d5b06" text-anchor="middle">−10°C to −15°C · mixed</text>
 
                   <rect x="1" y="1" width="718" height="318" fill="none" stroke="#b9a87a" stroke-width="0.6"/>
                 </svg>
@@ -606,7 +609,7 @@
 
                   <!-- ============================ PANEL A : ICED TAIL · FLAPS UP ============================ -->
                   <g transform="translate(0,16)">
-                    <text x="28" y="20" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.05em" fill="#5d6f3c">ICED TAIL · FLAPS UP</text>
+                    <text x="28" y="20" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.05em" fill="#4d5d31">ICED TAIL · FLAPS UP</text>
                     <text x="28" y="37" font-family="Manrope, sans-serif" font-size="11" fill="#2d4360">tail-down force holds</text>
 
                     <use href="#c172"/>
@@ -614,7 +617,7 @@
 
                     <!-- attached airflow over the tail (gentle downwash) -->
                     <path d="M306,88 C352,98 396,107 460,114" fill="none" stroke="#4a7ba6" stroke-width="1.5" marker-end="url(#ar-sky)" opacity="0.8"/>
-                    <text x="356" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#4a7ba6">smooth flow over tail</text>
+                    <text x="356" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#2f5d85">smooth flow over tail</text>
 
                     <!-- LIFT and WEIGHT oppose on the CG (x=250) -->
                     <line x1="250" y1="68" x2="250" y2="44" stroke="#0c2541" stroke-width="2.4" marker-end="url(#ar-ink)"/>
@@ -629,7 +632,7 @@
                     <line x1="250" y1="210" x2="468" y2="210" stroke="#b9a87a" stroke-width="1" stroke-dasharray="3,3"/>
                     <line x1="250" y1="205" x2="250" y2="215" stroke="#b9a87a" stroke-width="1"/>
                     <line x1="468" y1="205" x2="468" y2="215" stroke="#b9a87a" stroke-width="1"/>
-                    <text x="359" y="207" font-family="JetBrains Mono, monospace" font-size="9" fill="#5d6f3c" text-anchor="middle">tail moment arm</text>
+                    <text x="359" y="207" font-family="JetBrains Mono, monospace" font-size="9" fill="#4d5d31" text-anchor="middle">tail moment arm</text>
 
                     <!-- TAIL-DOWN FORCE (down, intact) -->
                     <line x1="468" y1="124" x2="468" y2="178" stroke="#0c2541" stroke-width="2.4" marker-end="url(#ar-ink)"/>
@@ -638,7 +641,7 @@
 
                   <!-- ============================ PANEL B : ICED TAIL · FLAPS DOWN ============================ -->
                   <g transform="translate(0,298)">
-                    <text x="28" y="20" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.05em" fill="#b53d1f">ICED TAIL · FLAPS DOWN</text>
+                    <text x="28" y="20" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.05em" fill="#a03318">ICED TAIL · FLAPS DOWN</text>
                     <text x="28" y="37" font-family="Manrope, sans-serif" font-size="11" fill="#2d4360">tail stalls → nose drops</text>
 
                     <use href="#c172"/>
@@ -647,18 +650,18 @@
                     <!-- flap deflected DOWN, tucked under the wing trailing edge — highlighted in rust -->
                     <path d="M291,80 L303,81 L310,95 L298,89 Z" fill="#b53d1f" fill-opacity="0.3" stroke="#b53d1f" stroke-width="1.8"/>
                     <line x1="301" y1="60" x2="301" y2="79" stroke="#b53d1f" stroke-width="0.9" stroke-dasharray="2,2"/>
-                    <text x="301" y="54" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600" fill="#b53d1f" text-anchor="middle">flaps down</text>
+                    <text x="301" y="54" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600" fill="#a03318" text-anchor="middle">flaps down</text>
 
                     <!-- steeper, more-vertical downwash, then SEPARATED flow over the iced tail -->
                     <path d="M308,95 C346,116 376,124 404,126" fill="none" stroke="#4a7ba6" stroke-width="1.6" marker-end="url(#ar-sky)" opacity="0.85"/>
                     <line x1="372" y1="130" x2="372" y2="156" stroke="#b9a87a" stroke-width="0.8" stroke-dasharray="2,2"/>
                     <text x="372" y="168" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#2d4360" text-anchor="middle">steeper, more-vertical flow</text>
-                    <text x="372" y="180" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b53d1f" text-anchor="middle">→ higher tail AoA</text>
+                    <text x="372" y="180" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a03318" text-anchor="middle">→ higher tail AoA</text>
                     <!-- separation curls aft of the iced LE -->
                     <path d="M430,112 q10,-7 18,-1 q-9,2 -4,10 q-8,-3 -14,4" fill="none" stroke="#4a7ba6" stroke-width="1.4" stroke-dasharray="3,2.5" opacity="0.85"/>
                     <line x1="476" y1="110" x2="512" y2="92" stroke="#b9a87a" stroke-width="0.8" stroke-dasharray="2,2"/>
-                    <text x="516" y="88" font-family="JetBrains Mono, monospace" font-size="9" fill="#4a7ba6" text-anchor="start">flow separates</text>
-                    <text x="516" y="99" font-family="JetBrains Mono, monospace" font-size="9" fill="#b53d1f" text-anchor="start">tail stalls</text>
+                    <text x="516" y="88" font-family="JetBrains Mono, monospace" font-size="9" fill="#2f5d85" text-anchor="start">flow separates</text>
+                    <text x="516" y="99" font-family="JetBrains Mono, monospace" font-size="9" fill="#a03318" text-anchor="start">tail stalls</text>
 
                     <!-- LIFT and WEIGHT oppose on the CG (identical) -->
                     <line x1="250" y1="68" x2="250" y2="44" stroke="#0c2541" stroke-width="2.4" marker-end="url(#ar-ink)"/>
@@ -672,18 +675,18 @@
                     <line x1="250" y1="218" x2="468" y2="218" stroke="#b9a87a" stroke-width="1" stroke-dasharray="3,3"/>
                     <line x1="250" y1="213" x2="250" y2="223" stroke="#b9a87a" stroke-width="1"/>
                     <line x1="468" y1="213" x2="468" y2="223" stroke="#b9a87a" stroke-width="1"/>
-                    <text x="359" y="215" font-family="JetBrains Mono, monospace" font-size="9" fill="#5d6f3c" text-anchor="middle">tail moment arm</text>
+                    <text x="359" y="215" font-family="JetBrains Mono, monospace" font-size="9" fill="#4d5d31" text-anchor="middle">tail moment arm</text>
 
                     <!-- TAIL-DOWN FORCE — LOST: greyed, dashed, struck through -->
                     <line x1="468" y1="124" x2="468" y2="178" stroke="#0c2541" stroke-width="2.4" marker-end="url(#ar-ink)" opacity="0.2" stroke-dasharray="6,4"/>
                     <line x1="459" y1="144" x2="477" y2="162" stroke="#b53d1f" stroke-width="2.4"/>
                     <line x1="477" y1="144" x2="459" y2="162" stroke="#b53d1f" stroke-width="2.4"/>
-                    <text x="468" y="193" font-family="JetBrains Mono, monospace" font-size="10" fill="#0c2541" text-anchor="middle" opacity="0.5">TAIL-DOWN FORCE</text>
-                    <text x="468" y="205" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b53d1f" text-anchor="middle">LOST</text>
+                    <text x="468" y="193" font-family="JetBrains Mono, monospace" font-size="10" fill="#0c2541" text-anchor="middle" opacity="0.8">TAIL-DOWN FORCE</text>
+                    <text x="468" y="205" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a03318" text-anchor="middle">LOST</text>
 
                     <!-- NOSE PITCHES DOWN — compact rotational arc off the nose, ending downward -->
                     <path d="M122,150 Q92,162 88,196" fill="none" stroke="#b53d1f" stroke-width="2.6" marker-end="url(#ar-rust)"/>
-                    <text x="64" y="214" font-family="Anton, sans-serif" font-size="13" letter-spacing="0.03em" fill="#b53d1f">NOSE PITCHES DOWN</text>
+                    <text x="64" y="214" font-family="Anton, sans-serif" font-size="13" letter-spacing="0.03em" fill="#a03318">NOSE PITCHES DOWN</text>
                   </g>
                 </svg>
                 <figcaption>
@@ -806,27 +809,27 @@
               <!-- ASI case: diaphragm = total (DP+SP); case = static -->
               <rect x="66" y="192" width="168" height="92" rx="6" fill="#fffefa" stroke="#0c2541" stroke-width="1.3"/>
               <path d="M 88,210 L 132,210 C 126,216 138,221 132,225 C 138,229 126,234 132,240 L 88,240 C 94,234 82,229 88,225 C 82,221 94,216 88,210 Z" transform="rotate(90 110 225)" fill="rgba(181,61,31,0.12)" stroke="#b53d1f" stroke-width="1.3"/>
-              <text x="110" y="228" font-family="JetBrains Mono, monospace" font-size="8" fill="#b53d1f" text-anchor="middle" font-weight="700">DP+SP</text>
+              <text x="110" y="228" font-family="JetBrains Mono, monospace" font-size="8" fill="#a03318" text-anchor="middle" font-weight="700">DP+SP</text>
               <text x="110" y="258" font-family="JetBrains Mono, monospace" font-size="8" fill="#2d4360" text-anchor="middle">DIAPHRAGM</text>
-              <text x="196" y="224" font-family="JetBrains Mono, monospace" font-size="13" fill="#4a7ba6" text-anchor="middle" font-weight="700">SP</text>
+              <text x="196" y="224" font-family="JetBrains Mono, monospace" font-size="13" fill="#2f5d85" text-anchor="middle" font-weight="700">SP</text>
               <text x="196" y="240" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2d4360" text-anchor="middle">in case</text>
 
               <!-- VSI case: diaphragm = current static; case = delayed static via leak -->
               <rect x="286" y="192" width="168" height="92" rx="6" fill="#fffefa" stroke="#0c2541" stroke-width="1.3"/>
               <path d="M 308,210 L 352,210 C 346,216 358,221 352,225 C 358,229 346,234 352,240 L 308,240 C 314,234 302,229 308,225 C 302,221 314,216 308,210 Z" fill="rgba(74,123,166,0.15)" stroke="#4a7ba6" stroke-width="1.3"/>
-              <text x="330" y="228" font-family="JetBrains Mono, monospace" font-size="9" fill="#4a7ba6" text-anchor="middle" font-weight="700">SP</text>
+              <text x="330" y="228" font-family="JetBrains Mono, monospace" font-size="9" fill="#2f5d85" text-anchor="middle" font-weight="700">SP</text>
               <text x="330" y="258" font-family="JetBrains Mono, monospace" font-size="8" fill="#2d4360" text-anchor="middle">DIAPHRAGM</text>
-              <text x="416" y="222" font-family="JetBrains Mono, monospace" font-size="9" fill="#4a7ba6" text-anchor="middle" font-weight="700">DELAYED</text>
-              <text x="416" y="236" font-family="JetBrains Mono, monospace" font-size="9" fill="#4a7ba6" text-anchor="middle" font-weight="700">SP</text>
+              <text x="416" y="222" font-family="JetBrains Mono, monospace" font-size="9" fill="#2f5d85" text-anchor="middle" font-weight="700">DELAYED</text>
+              <text x="416" y="236" font-family="JetBrains Mono, monospace" font-size="9" fill="#2f5d85" text-anchor="middle" font-weight="700">SP</text>
 
               <!-- ALT case: sealed aneroid against static -->
               <rect x="506" y="192" width="168" height="92" rx="6" fill="#fffefa" stroke="#0c2541" stroke-width="1.3"/>
               <path d="M 528,210 L 572,210 C 566,216 578,221 572,225 C 578,229 566,234 572,240 L 528,240 C 534,234 522,229 528,225 C 522,221 534,216 528,210 Z" fill="rgba(93,111,60,0.15)" stroke="#5d6f3c" stroke-width="1.3"/>
-              <text x="550" y="221" font-family="JetBrains Mono, monospace" font-size="7" fill="#5d6f3c" text-anchor="middle" font-weight="700">SEALED</text>
-              <text x="550" y="233" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5d6f3c" text-anchor="middle" font-weight="700">29.92"</text>
+              <text x="550" y="221" font-family="JetBrains Mono, monospace" font-size="7" fill="#4d5d31" text-anchor="middle" font-weight="700">SEALED</text>
+              <text x="550" y="233" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#4d5d31" text-anchor="middle" font-weight="700">29.92"</text>
               <text x="550" y="258" font-family="JetBrains Mono, monospace" font-size="8" fill="#2d4360" text-anchor="middle">ANEROID WAFER</text>
               <text x="590" y="270" font-family="JetBrains Mono, monospace" font-size="7" fill="#2d4360" text-anchor="middle">29.92 inHg sealed inside</text>
-              <text x="636" y="224" font-family="JetBrains Mono, monospace" font-size="13" fill="#4a7ba6" text-anchor="middle" font-weight="700">SP</text>
+              <text x="636" y="224" font-family="JetBrains Mono, monospace" font-size="13" fill="#2f5d85" text-anchor="middle" font-weight="700">SP</text>
               <text x="636" y="240" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#2d4360" text-anchor="middle">in case</text>
 
               <!-- ============ PLUMBING ============ -->
@@ -865,7 +868,7 @@
                 <circle cx="104" cy="416" r="2.6" fill="#fffaf0" stroke="#0c2541" stroke-width="1.3"/>
                 <!-- ram air into the tip -->
                 <line x1="8" y1="407" x2="38" y2="407" stroke="#b53d1f" stroke-width="2.4" marker-end="url(#ps-red)"/>
-                <text x="8" y="396" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f">RAM AIR</text>
+                <text x="8" y="396" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318">RAM AIR</text>
                 <!-- labels -->
                 <line x1="49" y1="411" x2="42" y2="430" stroke="#b9a87a" stroke-width="0.9" stroke-dasharray="2,2"/>
                 <text x="38" y="441" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2d4360" text-anchor="middle">ram hole</text>
@@ -908,7 +911,7 @@
             Work every blockage the same way: ask what pressure gets trapped, then ask what each instrument compares. The four cases:
           </p>
 
-          <div style="overflow-x: auto; margin: 1.5rem 0 2rem;">
+          <div class="table-scroll" role="region" aria-label="Pitot-static icing table" tabindex="0" style="overflow-x: auto; margin: 1.5rem 0 2rem;">
           <table class="atmo-table" style="max-width: 100%; width: 100%;">
             <thead>
               <tr><th>Ice blocks…</th><th>ASI</th><th>VSI</th><th>Altimeter</th></tr>
@@ -1159,13 +1162,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="thunderstorm-life-cycle.html" class="concept-nav-link">← Thunderstorm Life Cycle</a>
           <a href="turbulence.html" class="concept-nav-link">Turbulence →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

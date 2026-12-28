@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -92,7 +95,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -212,7 +215,7 @@
             A front is the boundary between two air masses — large bodies of air with relatively uniform temperature and moisture through a horizontal extent. Air masses acquire their characteristics from the surface over which they form (their <strong>source region</strong>): continental source regions produce dry air masses; maritime source regions produce moist ones. Polar source regions produce cold air masses; tropical ones produce warm ones.
           </p>
 
-          <div style="overflow-x: auto; margin: 1rem 0 1.5rem;">
+          <div class="table-scroll" role="region" aria-label="Air mass table" tabindex="0" style="overflow-x: auto; margin: 1rem 0 1.5rem;">
             <table class="atmo-table" style="max-width: 100%; width: 100%;">
               <thead>
                 <tr>
@@ -320,8 +323,8 @@
               <rect width="740" height="432" fill="#fffaf0"/>
 
               <!-- Air-mass headers -->
-              <text x="150" y="22" font-family="Anton, sans-serif" font-size="13" fill="#4a7ba6" text-anchor="middle" letter-spacing="0.07em">COLD AIR · ADVANCING</text>
-              <text x="545" y="22" font-family="Anton, sans-serif" font-size="13" fill="#b53d1f" text-anchor="middle" letter-spacing="0.07em">WARM AIR · RETREATING</text>
+              <text x="150" y="22" font-family="Anton, sans-serif" font-size="13" fill="#2f5d85" text-anchor="middle" letter-spacing="0.07em">COLD AIR · ADVANCING</text>
+              <text x="545" y="22" font-family="Anton, sans-serif" font-size="13" fill="#a03318" text-anchor="middle" letter-spacing="0.07em">WARM AIR · RETREATING</text>
 
               <!-- Air-mass fills: steep cold wedge left, warm air right -->
               <path d="M 310,255 L 195,30 L 14,30 L 14,255 Z" fill="rgba(74,123,166,0.07)"/>
@@ -423,7 +426,7 @@
               <line x1="310" y1="392" x2="660" y2="392" stroke="#b53d1f" stroke-width="1"/>
               <line x1="310" y1="388" x2="310" y2="396" stroke="#b53d1f" stroke-width="1"/>
               <line x1="660" y1="388" x2="660" y2="396" stroke="#b53d1f" stroke-width="1"/>
-              <text x="485" y="412" font-family="JetBrains Mono, monospace" font-size="11" fill="#b53d1f" text-anchor="middle">active weather band ~50–100 nm · squall line possible 50–300 nm ahead</text>
+              <text x="485" y="412" font-family="JetBrains Mono, monospace" font-size="11" fill="#a03318" text-anchor="middle">active weather band ~50–100 nm · squall line possible 50–300 nm ahead</text>
 
               <!-- Outer border -->
               <rect x="1" y="1" width="738" height="430" fill="none" stroke="#b9a87a" stroke-width="0.5"/>
@@ -474,8 +477,8 @@
               <rect width="740" height="450" fill="#fffaf0"/>
 
               <!-- Air-mass headers -->
-              <text x="150" y="22" font-family="Anton, sans-serif" font-size="13" fill="#b53d1f" text-anchor="middle" letter-spacing="0.07em">WARM AIR · ADVANCING</text>
-              <text x="565" y="22" font-family="Anton, sans-serif" font-size="13" fill="#4a7ba6" text-anchor="middle" letter-spacing="0.07em">COLD AIR · RETREATING</text>
+              <text x="150" y="22" font-family="Anton, sans-serif" font-size="13" fill="#a03318" text-anchor="middle" letter-spacing="0.07em">WARM AIR · ADVANCING</text>
+              <text x="565" y="22" font-family="Anton, sans-serif" font-size="13" fill="#2f5d85" text-anchor="middle" letter-spacing="0.07em">COLD AIR · RETREATING</text>
 
               <!-- Air-mass fills: warm air above the frontal surface, cold wedge below it -->
               <path d="M 180,255 L 726,38.8 L 726,30 L 14,30 L 14,255 Z" fill="rgba(181,61,31,0.04)"/>
@@ -572,9 +575,9 @@
 
               <!-- FZRA callout (in clear warm-sector space, leader to the zone) -->
               <rect x="18" y="148" width="128" height="62" fill="rgba(181,61,31,0.08)" stroke="#b53d1f" stroke-width="1" rx="2"/>
-              <text x="82" y="168" font-family="Anton, sans-serif" font-size="11" fill="#b53d1f" text-anchor="middle" letter-spacing="0.05em">FZRA RISK</text>
-              <text x="82" y="184" font-family="Manrope, sans-serif" font-size="10" fill="#b53d1f" text-anchor="middle">warm rain into the</text>
-              <text x="82" y="198" font-family="Manrope, sans-serif" font-size="10" fill="#b53d1f" text-anchor="middle">sub-freezing wedge</text>
+              <text x="82" y="168" font-family="Anton, sans-serif" font-size="11" fill="#a03318" text-anchor="middle" letter-spacing="0.05em">FZRA RISK</text>
+              <text x="82" y="184" font-family="Manrope, sans-serif" font-size="10" fill="#a03318" text-anchor="middle">warm rain into the</text>
+              <text x="82" y="198" font-family="Manrope, sans-serif" font-size="10" fill="#a03318" text-anchor="middle">sub-freezing wedge</text>
               <line x1="146" y1="200" x2="225" y2="235" stroke="#b53d1f" stroke-width="0.9" stroke-dasharray="2,2"/>
 
               <!-- Front movement: into the cold air -->
@@ -613,7 +616,7 @@
               <line x1="180" y1="408" x2="680" y2="408" stroke="#4a7ba6" stroke-width="1"/>
               <line x1="180" y1="404" x2="180" y2="412" stroke="#4a7ba6" stroke-width="1"/>
               <line x1="680" y1="404" x2="680" y2="412" stroke="#4a7ba6" stroke-width="1"/>
-              <text x="430" y="428" font-family="JetBrains Mono, monospace" font-size="11" fill="#4a7ba6" text-anchor="middle">cloud &amp; precip deck: 300–500+ nm ahead of the surface front</text>
+              <text x="430" y="428" font-family="JetBrains Mono, monospace" font-size="11" fill="#2f5d85" text-anchor="middle">cloud &amp; precip deck: 300–500+ nm ahead of the surface front</text>
 
               <!-- Outer border -->
               <rect x="1" y="1" width="738" height="448" fill="none" stroke="#b9a87a" stroke-width="0.5"/>
@@ -804,7 +807,7 @@
             The examiner will almost certainly ask you to compare cold and warm front weather. This table covers every parameter. Know it cold — or at least understand the mechanism behind each row so you can derive the answer even if you can't recall it verbatim.
           </p>
 
-          <div style="overflow-x: auto; margin: 1.5rem 0 2rem;">
+          <div class="table-scroll" role="region" aria-label="Front comparison table" tabindex="0" style="overflow-x: auto; margin: 1.5rem 0 2rem;">
             <table class="atmo-table" style="max-width: 100%; width: 100%;">
               <thead>
                 <tr>
@@ -1241,13 +1244,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="turbulence.html" class="concept-nav-link">← Turbulence</a>
           <a href="winds-aloft-jet-stream.html" class="concept-nav-link">Winds Aloft &amp; Jet Stream →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

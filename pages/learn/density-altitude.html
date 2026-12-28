@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -92,7 +95,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -302,21 +305,21 @@
               <line x1="256" y1="40" x2="700" y2="134" stroke="#b53d1f" stroke-width="1.8" stroke-dasharray="6,3"/>
 
               <!-- DA contour labels: aligned to each contour's right-edge endpoint -->
-              <text x="516" y="324" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5d6f3c" text-anchor="end">2,000</text>
-              <text x="696" y="316" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5d6f3c" text-anchor="end">4,000</text>
-              <text x="696" y="269" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5d6f3c" text-anchor="end">6,000</text>
-              <text x="696" y="222" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#d9a521" font-weight="600" text-anchor="end">8,000</text>
-              <text x="696" y="175" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f" font-weight="600" text-anchor="end">10,000</text>
-              <text x="696" y="129" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f" font-weight="600" text-anchor="end">12,000</text>
+              <text x="516" y="324" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#4d5d31" text-anchor="end">2,000</text>
+              <text x="696" y="316" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#4d5d31" text-anchor="end">4,000</text>
+              <text x="696" y="269" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#4d5d31" text-anchor="end">6,000</text>
+              <text x="696" y="222" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7d5b06" font-weight="600" text-anchor="end">8,000</text>
+              <text x="696" y="175" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318" font-weight="600" text-anchor="end">10,000</text>
+              <text x="696" y="129" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318" font-weight="600" text-anchor="end">12,000</text>
               <!-- DA axis title (right margin, now clear of the contour value labels) -->
               <text x="726" y="185" font-family="Anton, sans-serif" font-size="9" fill="#0c2541" text-anchor="middle" letter-spacing="0.06em" transform="rotate(90,726,185)">DENSITY ALT (ft)</text>
 
               <!-- ===== ISA STANDARD LINE ===== -->
               <!-- From (100,112) at PA=7500/OAT=0°C to (300,330) at PA=0/OAT=15°C -->
               <line x1="100" y1="112" x2="300" y2="330" stroke="#4a7ba6" stroke-width="2" stroke-dasharray="8,4"/>
-              <text x="190" y="228" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a7ba6" transform="rotate(47.5,190,228)" text-anchor="middle" font-weight="700">ISA</text>
+              <text x="190" y="228" font-family="JetBrains Mono, monospace" font-size="10" fill="#2f5d85" transform="rotate(47.5,190,228)" text-anchor="middle" font-weight="700">ISA</text>
               <!-- Arrow indicating "above standard" side -->
-              <text x="420" y="288" font-family="Manrope, sans-serif" font-size="8" fill="#b53d1f" text-anchor="middle" opacity="0.7">← above standard temperature</text>
+              <text x="420" y="288" font-family="Manrope, sans-serif" font-size="8" fill="#a03318" text-anchor="middle" opacity="0.95">← above standard temperature</text>
 
               <!-- ===== WORKED EXAMPLE: Aspen, OAT=30°C, PA=7,620 ft ===== -->
               <!-- x=500, y=330-7620×0.029=109 ≈ 109 -->
@@ -327,9 +330,9 @@
               <circle cx="500" cy="109" r="5" fill="#b53d1f" stroke="#fffaf0" stroke-width="1.5"/>
               <!-- Label box (above the 12,000 contour, leader down to the plotted point) -->
               <rect x="504" y="44" width="145" height="40" fill="rgba(181,61,31,0.1)" stroke="#b53d1f" stroke-width="1" rx="2"/>
-              <text x="577" y="57" font-family="Anton, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle" letter-spacing="0.04em">EXAMPLE: KASE</text>
-              <text x="577" y="69" font-family="Manrope, sans-serif" font-size="8" fill="#b53d1f" text-anchor="middle">OAT 30°C, PA 7,620 ft</text>
-              <text x="577" y="80" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f" text-anchor="middle" font-weight="600">DA ≈ 11,200 ft</text>
+              <text x="577" y="57" font-family="Anton, sans-serif" font-size="9" fill="#a03318" text-anchor="middle" letter-spacing="0.04em">EXAMPLE: KASE</text>
+              <text x="577" y="69" font-family="Manrope, sans-serif" font-size="8" fill="#a03318" text-anchor="middle">OAT 30°C, PA 7,620 ft</text>
+              <text x="577" y="80" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318" text-anchor="middle" font-weight="600">DA ≈ 11,200 ft</text>
               <line x1="550" y1="84" x2="506" y2="105" stroke="#b53d1f" stroke-width="0.8" stroke-dasharray="2,2"/>
 
               <!-- ===== AXES ===== -->
@@ -342,27 +345,27 @@
               <g font-family="JetBrains Mono, monospace" font-size="9" fill="#0c2541" text-anchor="middle">
                 <line x1="100" y1="330" x2="100" y2="336" stroke="#0c2541" stroke-width="1"/>
                 <text x="100" y="348">0°C</text>
-                <text x="100" y="358" fill="#5d6f3c" font-size="8">32°F</text>
+                <text x="100" y="358" fill="#4d5d31" font-size="8">32°F</text>
 
                 <line x1="233" y1="330" x2="233" y2="336" stroke="#0c2541" stroke-width="1"/>
                 <text x="233" y="348">10°C</text>
-                <text x="233" y="358" fill="#5d6f3c" font-size="8">50°F</text>
+                <text x="233" y="358" fill="#4d5d31" font-size="8">50°F</text>
 
                 <line x1="367" y1="330" x2="367" y2="336" stroke="#0c2541" stroke-width="1"/>
                 <text x="367" y="348">20°C</text>
-                <text x="367" y="358" fill="#5d6f3c" font-size="8">68°F</text>
+                <text x="367" y="358" fill="#4d5d31" font-size="8">68°F</text>
 
                 <line x1="500" y1="330" x2="500" y2="336" stroke="#0c2541" stroke-width="1"/>
                 <text x="500" y="348">30°C</text>
-                <text x="500" y="358" fill="#5d6f3c" font-size="8">86°F</text>
+                <text x="500" y="358" fill="#4d5d31" font-size="8">86°F</text>
 
                 <line x1="633" y1="330" x2="633" y2="336" stroke="#0c2541" stroke-width="1"/>
                 <text x="633" y="348">40°C</text>
-                <text x="633" y="358" fill="#5d6f3c" font-size="8">104°F</text>
+                <text x="633" y="358" fill="#4d5d31" font-size="8">104°F</text>
 
                 <line x1="700" y1="330" x2="700" y2="336" stroke="#0c2541" stroke-width="1"/>
                 <text x="700" y="348">45°C</text>
-                <text x="700" y="358" fill="#5d6f3c" font-size="8">113°F</text>
+                <text x="700" y="358" fill="#4d5d31" font-size="8">113°F</text>
               </g>
 
               <!-- Y axis ticks and labels (PA) -->
@@ -392,7 +395,7 @@
 
               <!-- Warning band for DA ≥ 8,000 -->
               <rect x="100" y="40" width="600" height="187" fill="rgba(181,61,31,0.03)"/>
-              <text x="700" y="240" font-family="Manrope, sans-serif" font-size="7.5" fill="#b53d1f" text-anchor="end" opacity="0.7">← significant performance impact</text>
+              <text x="700" y="240" font-family="Manrope, sans-serif" font-size="7.5" fill="#a03318" text-anchor="end" opacity="0.95">← significant performance impact</text>
 
               <!-- Outer border -->
               <rect x="1" y="1" width="738" height="398" fill="none" stroke="#b9a87a" stroke-width="0.5"/>
@@ -438,7 +441,7 @@
           </ul>
 
           <h3>Quantitative takeoff impact</h3>
-          <div style="overflow-x: auto; margin: 1rem 0 1.5rem;">
+          <div class="table-scroll" role="region" aria-label="Performance table" tabindex="0" style="overflow-x: auto; margin: 1rem 0 1.5rem;">
             <table class="atmo-table" style="max-width: 100%; width: 100%;">
               <thead>
                 <tr>
@@ -668,13 +671,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="winds-aloft-jet-stream.html" class="concept-nav-link">← Winds Aloft &amp; Jet Stream</a>
           <a href="altimetry.html" class="concept-nav-link">Altimetry →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

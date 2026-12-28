@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -91,7 +94,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -179,7 +182,7 @@
             A worked example, with example data:
           </p>
 
-          <div style="overflow-x: auto; margin: 1rem 0 1.8rem;">
+          <div class="table-scroll" role="region" aria-label="Example of the retired FB code" tabindex="0" style="overflow-x: auto; margin: 1rem 0 1.8rem;">
             <table class="atmo-table" style="max-width: 100%; width: 100%;">
               <thead>
                 <tr>
@@ -382,7 +385,7 @@
               <rect x="0" y="0"   width="740" height="290" fill="rgba(74,123,166,0.04)"/>
 
               <!-- Stratosphere label -->
-              <text x="370" y="18" font-family="Anton, sans-serif" font-size="11" fill="#4a7ba6" text-anchor="middle" letter-spacing="0.08em" opacity="0.6">STRATOSPHERE</text>
+              <text x="370" y="18" font-family="Anton, sans-serif" font-size="11" fill="#2f5d85" text-anchor="middle" letter-spacing="0.08em" opacity="0.95">STRATOSPHERE</text>
 
               <!-- Altitude reference lines and labels -->
               <!-- FL380 = y=20, FL0 = y=290; scale = 270px / 38000ft -->
@@ -394,7 +397,7 @@
                 <line x1="60" y1="148" x2="730" y2="148"/>
                 <line x1="60" y1="77"  x2="730" y2="77"/>
               </g>
-              <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b9a87a" opacity="0.9">
+              <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6b5d33">
                 <text x="12" y="222">FL100</text>
                 <text x="12" y="151">FL200</text>
                 <text x="12" y="80">FL300</text>
@@ -405,9 +408,9 @@
               <line x1="0" y1="290" x2="740" y2="290" stroke="#b9a87a" stroke-width="1.5"/>
 
               <!-- Axis labels -->
-              <text x="100" y="316" font-family="Anton, sans-serif" font-size="10" fill="#b53d1f" text-anchor="middle" letter-spacing="0.05em">SUBTROPICS</text>
-              <text x="620" y="316" font-family="Anton, sans-serif" font-size="10" fill="#4a7ba6" text-anchor="middle" letter-spacing="0.05em">POLAR</text>
-              <text x="370" y="328" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541" text-anchor="middle" opacity="0.7">← equatorward · · · · · · poleward →</text>
+              <text x="100" y="316" font-family="Anton, sans-serif" font-size="10" fill="#a03318" text-anchor="middle" letter-spacing="0.05em">SUBTROPICS</text>
+              <text x="620" y="316" font-family="Anton, sans-serif" font-size="10" fill="#2f5d85" text-anchor="middle" letter-spacing="0.05em">POLAR</text>
+              <text x="370" y="328" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541" text-anchor="middle" opacity="0.8">← equatorward · · · · · · poleward →</text>
 
               <!-- Tropopause boundary — drawn as a BREAK at the jet, not a continuous line.
                    Higher subtropical tropopause on the left, lower polar tropopause on the
@@ -420,20 +423,20 @@
               <text x="654" y="124" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#0c2541" text-anchor="middle">~FL250–280 (polar)</text>
 
               <!-- Troposphere label -->
-              <text x="370" y="240" font-family="Anton, sans-serif" font-size="11" fill="#4a7ba6" text-anchor="middle" letter-spacing="0.08em" opacity="0.35">TROPOSPHERE</text>
+              <text x="370" y="240" font-family="Anton, sans-serif" font-size="11" fill="#2f5d85" text-anchor="middle" letter-spacing="0.08em" opacity="0.95">TROPOSPHERE</text>
 
               <!-- Warm air (left / subtropical) -->
-              <text x="120" y="190" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle">Warm</text>
-              <text x="120" y="202" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle">subtropical</text>
-              <text x="120" y="214" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle">air</text>
+              <text x="120" y="190" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle">Warm</text>
+              <text x="120" y="202" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle">subtropical</text>
+              <text x="120" y="214" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle">air</text>
 
               <!-- Cold air (right / polar) -->
-              <text x="638" y="200" font-family="Manrope, sans-serif" font-size="9" fill="#4a7ba6" text-anchor="middle">Cold</text>
-              <text x="638" y="212" font-family="Manrope, sans-serif" font-size="9" fill="#4a7ba6" text-anchor="middle">polar air</text>
+              <text x="638" y="200" font-family="Manrope, sans-serif" font-size="9" fill="#2f5d85" text-anchor="middle">Cold</text>
+              <text x="638" y="212" font-family="Manrope, sans-serif" font-size="9" fill="#2f5d85" text-anchor="middle">polar air</text>
 
               <!-- Temperature gradient arrows -->
+              <text x="370" y="186" font-family="Manrope, sans-serif" font-size="8" fill="#0c2541" text-anchor="middle">temperature gradient →</text>
               <g opacity="0.3">
-                <text x="370" y="186" font-family="Manrope, sans-serif" font-size="8" fill="#0c2541" text-anchor="middle">temperature gradient →</text>
                 <line x1="200" y1="192" x2="560" y2="192" stroke="#0c2541" stroke-width="0.8"/>
                 <polygon points="560,192 553,189 553,195" fill="#0c2541"/>
               </g>
@@ -445,20 +448,20 @@
               <!-- CAT callout: tinted box + leader, matching the EXAMPLE/FZRA callout convention used
                    elsewhere on the site instead of cramming text against the halo. -->
               <rect x="584" y="8" width="140" height="46" fill="rgba(181,61,31,0.1)" stroke="#b53d1f" stroke-width="1" rx="2"/>
-              <text x="654" y="24" font-family="Anton, sans-serif" font-size="10" fill="#b53d1f" text-anchor="middle" letter-spacing="0.05em">CAT ZONE</text>
-              <text x="654" y="38" font-family="Manrope, sans-serif" font-size="8.5" fill="#b53d1f" text-anchor="middle">worst on poleward flank</text>
+              <text x="654" y="24" font-family="Anton, sans-serif" font-size="10" fill="#a03318" text-anchor="middle" letter-spacing="0.05em">CAT ZONE</text>
+              <text x="654" y="38" font-family="Manrope, sans-serif" font-size="8.5" fill="#a03318" text-anchor="middle">worst on poleward flank</text>
               <line x1="620" y1="54" x2="562" y2="60" stroke="#b53d1f" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.7"/>
 
               <!-- Jet stream core oval -->
               <ellipse cx="420" cy="62" rx="52" ry="22"
                        fill="rgba(93,111,60,0.25)" stroke="#5d6f3c" stroke-width="2.5"/>
-              <text x="420" y="58" font-family="Anton, sans-serif" font-size="10" fill="#5d6f3c" text-anchor="middle" letter-spacing="0.06em">JET CORE</text>
-              <text x="420" y="72" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5d6f3c" text-anchor="middle">50–200+ kt</text>
+              <text x="420" y="58" font-family="Anton, sans-serif" font-size="10" fill="#3b4922" text-anchor="middle" letter-spacing="0.06em">JET CORE</text>
+              <text x="420" y="72" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#3b4922" text-anchor="middle">50–200+ kt</text>
 
               <!-- Isotach lines (wind speed contours) surrounding the jet -->
               <path d="M 300,62 C 310,35 370,24 420,24 C 470,24 530,35 540,62 C 530,89 470,100 420,100 C 370,100 310,89 300,62 Z"
                     fill="none" stroke="#5d6f3c" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.35"/>
-              <text x="250" y="48" font-family="Manrope, sans-serif" font-size="8.5" fill="#5d6f3c" opacity="0.85" font-style="italic" text-anchor="end">isotachs</text>
+              <text x="250" y="48" font-family="Manrope, sans-serif" font-size="8.5" fill="#4d5d31" font-style="italic" text-anchor="end">isotachs</text>
               <line x1="253" y1="50" x2="295" y2="60" stroke="#5d6f3c" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
 
               <!-- Surface cold front: anchored below the jet, displaced to the WARM (equatorward/left) side of the core -->
@@ -470,7 +473,7 @@
                 <polygon points="415,290 407,278 423,278"/>
                 <polygon points="440,290 432,278 448,278"/>
               </g>
-              <text x="395" y="270" font-family="Manrope, sans-serif" font-size="8.5" fill="#4a7ba6" text-anchor="middle" font-style="italic">Surface front below jet — on the warm side of the core</text>
+              <text x="395" y="270" font-family="Manrope, sans-serif" font-size="8.5" fill="#2f5d85" text-anchor="middle" font-style="italic">Surface front below jet — on the warm side of the core</text>
 
               <!-- Jet to front connecting arrow -->
               <line x1="418" y1="84" x2="398" y2="278" stroke="#0c2541" stroke-width="0.8" stroke-dasharray="3,4" opacity="0.4"/>
@@ -479,7 +482,7 @@
               <line x1="310" y1="100" x2="590" y2="100" stroke="#b53d1f" stroke-width="0.8"/>
               <line x1="310" y1="97"  x2="310" y2="103" stroke="#b53d1f" stroke-width="0.8"/>
               <line x1="590" y1="97"  x2="590" y2="103" stroke="#b53d1f" stroke-width="0.8"/>
-              <text x="450" y="112" font-family="JetBrains Mono, monospace" font-size="8" fill="#b53d1f" text-anchor="middle">CAT risk extends 100–200 nm from jet axis</text>
+              <text x="450" y="112" font-family="JetBrains Mono, monospace" font-size="8" fill="#a03318" text-anchor="middle">CAT risk extends 100–200 nm from jet axis</text>
 
               <!-- Y-axis label -->
               <text x="8" y="165" font-family="Manrope, sans-serif" font-size="8.5" fill="#0c2541" text-anchor="middle" transform="rotate(-90,8,165)">ALTITUDE</text>
@@ -773,13 +776,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="fronts-pressure-systems.html" class="concept-nav-link">← Fronts &amp; Pressure Systems</a>
           <a href="density-altitude.html" class="concept-nav-link">Density Altitude →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -92,7 +95,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav (sticky on desktop) -->
@@ -242,7 +245,7 @@
 
               <!-- Night shading -->
               <rect x="200" y="58" width="240" height="250" fill="#2d4360" opacity="0.06" rx="2"/>
-              <text x="320" y="76" text-anchor="middle" font-family="Anton, sans-serif" font-size="10" fill="#2d4360" opacity="0.45" letter-spacing="0.15em">NIGHT</text>
+              <text x="320" y="76" text-anchor="middle" font-family="Anton, sans-serif" font-size="10" fill="#2d4360" opacity="0.8" letter-spacing="0.15em">NIGHT</text>
 
               <!-- Fog zone shading (where T = Td) -->
               <rect x="367" y="264" width="110" height="44" fill="#4a7ba6" opacity="0.18" rx="3"/>
@@ -308,8 +311,8 @@
                 fill="none" stroke="#b53d1f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 
               <!-- Line labels -->
-              <text x="86" y="88" font-family="Manrope, sans-serif" font-size="10" fill="#b53d1f" font-style="italic">Temperature</text>
-              <text x="86" y="298" font-family="Manrope, sans-serif" font-size="10" fill="#4a7ba6" font-style="italic">Dew point (steady)</text>
+              <text x="86" y="88" font-family="Manrope, sans-serif" font-size="10" fill="#a03318" font-style="italic">Temperature</text>
+              <text x="86" y="298" font-family="Manrope, sans-serif" font-size="10" fill="#2f5d85" font-style="italic">Dew point (steady)</text>
 
               <!-- Annotation: radiative cooling (placed in the clear zone below the descending curve, with a leader to the line so it no longer overlaps it) -->
               <text x="165" y="214" font-family="Manrope, sans-serif" font-size="9" fill="#2d4360" text-anchor="middle">Surface cools under</text>
@@ -323,12 +326,12 @@
               <circle cx="380" cy="284" r="4" fill="#4a7ba6"/>
 
               <!-- FOG label -->
-              <text x="422" y="300" font-family="Anton, sans-serif" font-size="11" fill="#4a7ba6" text-anchor="middle" letter-spacing="0.1em">FOG</text>
+              <text x="422" y="300" font-family="Anton, sans-serif" font-size="11" fill="#2f5d85" text-anchor="middle" letter-spacing="0.1em">FOG</text>
 
               <!-- Annotation: solar heating (kept clear of the rising temperature line) -->
-              <text x="520" y="250" font-family="Manrope, sans-serif" font-size="9" fill="#bd8a14" text-anchor="middle">Solar heating</text>
-              <text x="520" y="261" font-family="Manrope, sans-serif" font-size="9" fill="#bd8a14" text-anchor="middle">raises T above Td</text>
-              <text x="520" y="272" font-family="Manrope, sans-serif" font-size="9" fill="#bd8a14" text-anchor="middle">→ fog dissipates</text>
+              <text x="520" y="250" font-family="Manrope, sans-serif" font-size="9" fill="#7d5b06" text-anchor="middle">Solar heating</text>
+              <text x="520" y="261" font-family="Manrope, sans-serif" font-size="9" fill="#7d5b06" text-anchor="middle">raises T above Td</text>
+              <text x="520" y="272" font-family="Manrope, sans-serif" font-size="9" fill="#7d5b06" text-anchor="middle">→ fog dissipates</text>
             </svg>
             <figcaption>On a clear, calm night, surface temperature (red) falls while dew point (blue dashed) stays steady. When the two lines meet, the air is saturated and fog forms. Solar heating after sunrise raises temperature back above dew point, and the fog burns off. Temperature and dew point are illustrative; real values vary.</figcaption>
           </figure>
@@ -377,8 +380,8 @@
               <line x1="60" y1="190" x2="580" y2="190" stroke="#0c2541" stroke-width="2.5"/>
 
               <!-- Surface temperature labels -->
-              <text x="150" y="210" font-family="Anton, sans-serif" font-size="11" fill="#b53d1f" text-anchor="middle" letter-spacing="0.08em">WARM SOURCE</text>
-              <text x="430" y="210" font-family="Anton, sans-serif" font-size="11" fill="#4a7ba6" text-anchor="middle" letter-spacing="0.08em">COLD SURFACE</text>
+              <text x="150" y="210" font-family="Anton, sans-serif" font-size="11" fill="#a03318" text-anchor="middle" letter-spacing="0.08em">WARM SOURCE</text>
+              <text x="430" y="210" font-family="Anton, sans-serif" font-size="11" fill="#2f5d85" text-anchor="middle" letter-spacing="0.08em">COLD SURFACE</text>
 
               <!-- Wind arrows (left to right) at three altitudes -->
               <!-- Arrow at y=80 -->
@@ -400,17 +403,17 @@
 
               <!-- Temperature profile on right: air cools from bottom up -->
               <!-- Vertical arrow showing cooling direction -->
-              <text x="430" y="42" font-family="Manrope, sans-serif" font-size="10" fill="#4a7ba6" text-anchor="middle">Air cools from below</text>
-              <text x="430" y="54" font-family="Manrope, sans-serif" font-size="10" fill="#4a7ba6" text-anchor="middle">as it contacts cold surface</text>
-              <text x="430" y="66" font-family="Manrope, sans-serif" font-size="10" fill="#4a7ba6" text-anchor="middle">→ T drops to Td → fog</text>
+              <text x="430" y="42" font-family="Manrope, sans-serif" font-size="10" fill="#2f5d85" text-anchor="middle">Air cools from below</text>
+              <text x="430" y="54" font-family="Manrope, sans-serif" font-size="10" fill="#2f5d85" text-anchor="middle">as it contacts cold surface</text>
+              <text x="430" y="66" font-family="Manrope, sans-serif" font-size="10" fill="#2f5d85" text-anchor="middle">→ T drops to Td → fog</text>
 
               <!-- Source conditions label (moved into the clear gap below the wind arrows, clear of the y=110 arrow) -->
-              <text x="150" y="162" font-family="JetBrains Mono, monospace" font-size="9" fill="#b53d1f" text-anchor="middle">T = 22°C</text>
-              <text x="150" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="#b53d1f" text-anchor="middle">Td = 18°C</text>
+              <text x="150" y="162" font-family="JetBrains Mono, monospace" font-size="9" fill="#a03318" text-anchor="middle">T = 22°C</text>
+              <text x="150" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="#a03318" text-anchor="middle">Td = 18°C</text>
 
               <!-- No-burnoff note (seated in the clear gap between the top two arrows) -->
-              <text x="432" y="92" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle" font-style="italic">Solar heating does NOT clear</text>
-              <text x="432" y="103" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle" font-style="italic">advection fog — needs wind shift</text>
+              <text x="432" y="92" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle" font-style="italic">Solar heating does NOT clear</text>
+              <text x="432" y="103" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle" font-style="italic">advection fog — needs wind shift</text>
 
               <!-- Border -->
               <rect x="1" y="1" width="618" height="228" fill="none" stroke="#b9a87a" stroke-width="0.5"/>
@@ -492,8 +495,8 @@
               <text x="467" y="29" font-family="Anton, sans-serif" font-size="13" fill="#0c2541" text-anchor="middle" letter-spacing="0.07em">FREEZING FOG  (FZFG)</text>
 
               <!-- Temperature labels -->
-              <text x="153" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a7ba6" text-anchor="middle">T = +4°C · droplets liquid</text>
-              <text x="467" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#b53d1f" text-anchor="middle">T = −3°C · droplets supercooled</text>
+              <text x="153" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#2f5d85" text-anchor="middle">T = +4°C · droplets liquid</text>
+              <text x="467" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#a03318" text-anchor="middle">T = −3°C · droplets supercooled</text>
 
               <!-- Fog droplets — Panel A (liquid, blue) -->
               <g fill="#4a7ba6" opacity="0.65">
@@ -514,8 +517,8 @@
 
               <!-- Panel A surface — clean -->
               <line x1="18" y1="208" x2="292" y2="208" stroke="#5d6f3c" stroke-width="2.5"/>
-              <text x="155" y="224" font-family="Manrope, sans-serif" font-size="9" fill="#5d6f3c" text-anchor="middle">Surface — dry, clean</text>
-              <text x="155" y="237" font-family="Manrope, sans-serif" font-size="9" fill="#4a7ba6" text-anchor="middle" font-style="italic">No icing hazard to aircraft or pavement</text>
+              <text x="155" y="224" font-family="Manrope, sans-serif" font-size="9" fill="#4d5d31" text-anchor="middle">Surface — dry, clean</text>
+              <text x="155" y="237" font-family="Manrope, sans-serif" font-size="9" fill="#2f5d85" text-anchor="middle" font-style="italic">No icing hazard to aircraft or pavement</text>
 
               <!-- Fog droplets — Panel B (supercooled, darker) -->
               <g fill="#2d4360" opacity="0.7">
@@ -538,8 +541,8 @@
               <rect x="322" y="198" width="290" height="10" fill="#4a7ba6" opacity="0.30" rx="1"/>
               <line x1="322" y1="208" x2="612" y2="208" stroke="#5d6f3c" stroke-width="2.5"/>
               <!-- Rime deposit label arrow -->
-              <text x="467" y="224" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle">Rime ice deposit on surface</text>
-              <text x="467" y="237" font-family="Manrope, sans-serif" font-size="9" fill="#b53d1f" text-anchor="middle" font-style="italic">Droplets freeze on contact — aircraft &amp; pavement icing</text>
+              <text x="467" y="224" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle">Rime ice deposit on surface</text>
+              <text x="467" y="237" font-family="Manrope, sans-serif" font-size="9" fill="#a03318" text-anchor="middle" font-style="italic">Droplets freeze on contact — aircraft &amp; pavement icing</text>
 
               <!-- Outer border -->
               <rect x="1" y="1" width="618" height="263" fill="none" stroke="#b9a87a" stroke-width="0.5"/>
@@ -579,10 +582,10 @@
               <line x1="30" y1="310" x2="690" y2="310" stroke="#0c2541" stroke-width="1.2"/>
 
               <!-- ===== air-mass labels ===== -->
-              <text x="60" y="74" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.05em" fill="#b53d1f">WARM AIR</text>
+              <text x="60" y="74" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.05em" fill="#a03318">WARM AIR</text>
               <text x="60" y="91" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#2d4360">moist · overruns the front</text>
               <!-- warm front advancing (near the surface front) -->
-              <text x="150" y="270" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.06em" fill="#b53d1f">WARM FRONT ADVANCING</text>
+              <text x="150" y="270" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.06em" fill="#a03318">WARM FRONT ADVANCING</text>
               <line x1="290" y1="266" x2="326" y2="266" stroke="#b53d1f" stroke-width="2.2" marker-end="url(#ff-move)"/>
               <text x="694" y="190" font-family="Anton, sans-serif" font-size="14" letter-spacing="0.05em" fill="#1a5ba6" text-anchor="end">COLD AIR</text>
               <text x="694" y="205" font-family="JetBrains Mono, monospace" font-size="10" fill="#0c2541" text-anchor="end">cool wedge</text>
@@ -636,7 +639,7 @@
                 <path d="M168,310 a11,11 0 0 1 22,0 Z" fill="#b53d1f"/>
                 <path d="M198,310 a11,11 0 0 1 22,0 Z" fill="#b53d1f"/>
                 <path d="M228,310 a11,11 0 0 1 22,0 Z" fill="#b53d1f"/>
-                <text x="150" y="293" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b53d1f">surface warm front</text>
+                <text x="150" y="293" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a03318">surface warm front</text>
               </g>
 
               <!-- numbered steps -->
@@ -931,13 +934,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="stability-lapse-rates.html" class="concept-nav-link">← Stability &amp; Lapse Rates</a>
           <a href="thunderstorm-life-cycle.html" class="concept-nav-link">Thunderstorm Life Cycle →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

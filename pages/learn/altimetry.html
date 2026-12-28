@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -62,6 +63,8 @@
       </div>
     </div>
   </header>
+
+  <main id="main" tabindex="-1">
 
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
@@ -96,7 +99,7 @@
   </section>
 
   <!-- ============== Body content ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar nav -->
@@ -153,7 +156,7 @@
 
                   <!-- ================= CAUSE STRIP ================= -->
                   <rect x="16" y="16" width="688" height="132" rx="3" fill="#f4ecd6" stroke="#b9a87a" stroke-width="1"/>
-                  <text x="30" y="38" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.12em" fill="#5d6f3c">THE CAUSE — "HIGH TO LOW, LOOK OUT BELOW"</text>
+                  <text x="30" y="38" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.12em" fill="#4d5d31">THE CAUSE — "HIGH TO LOW, LOOK OUT BELOW"</text>
 
                   <!-- HIGH region (left) -->
                   <g>
@@ -168,7 +171,7 @@
                     <ellipse cx="602" cy="86" rx="64" ry="36" fill="none" stroke="#b53d1f" stroke-width="1"/>
                     <ellipse cx="602" cy="86" rx="44" ry="24" fill="none" stroke="#b53d1f" stroke-width="1"/>
                     <ellipse cx="602" cy="86" rx="24" ry="13" fill="none" stroke="#b53d1f" stroke-width="1"/>
-                    <text x="602" y="92" font-family="Anton, sans-serif" font-size="22" fill="#b53d1f" text-anchor="middle">L</text>
+                    <text x="602" y="92" font-family="Anton, sans-serif" font-size="22" fill="#a03318" text-anchor="middle">L</text>
                     <text x="602" y="136" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2d4360" text-anchor="middle">now here · actually 29.89"</text>
                   </g>
                   <!-- flight path arrow -->
@@ -181,10 +184,10 @@
                   <rect x="16" y="156" width="338" height="396" rx="3" fill="#fbf6ea" stroke="#b9a87a" stroke-width="1"/>
                   <rect x="366" y="156" width="338" height="396" rx="3" fill="#fbf2ee" stroke="#b9a87a" stroke-width="1"/>
                   <text x="185" y="180" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.04em" fill="#3a7d44" text-anchor="middle">SETTING CORRECT</text>
-                  <text x="535" y="180" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.04em" fill="#b53d1f" text-anchor="middle">SETTING TOO LOW</text>
+                  <text x="535" y="180" font-family="Anton, sans-serif" font-size="15" letter-spacing="0.04em" fill="#a03318" text-anchor="middle">SETTING TOO LOW</text>
 
                   <!-- ===== altitude gridlines (shared mapping: 0ft=y500, 60px/1000ft) ===== -->
-                  <g font-family="JetBrains Mono, monospace" font-size="8" fill="#9a8f7a">
+                  <g font-family="JetBrains Mono, monospace" font-size="8" fill="#6b6250">
                     <line x1="60" y1="320" x2="330" y2="320" stroke="#e2d8bd" stroke-width="1"/><text x="34" y="323">3,000</text>
                     <line x1="60" y1="380" x2="330" y2="380" stroke="#e2d8bd" stroke-width="1"/><text x="34" y="383">2,000</text>
                     <line x1="60" y1="440" x2="330" y2="440" stroke="#e2d8bd" stroke-width="1"/><text x="34" y="443">1,000</text>
@@ -225,7 +228,7 @@
                   <text x="70" y="219" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c2541">Reads&#160;&#160;3,000 ft</text>
                   <text x="70" y="234" font-family="JetBrains Mono, monospace" font-size="9" fill="#3a7d44">True&#160;&#160;&#160;&#160;3,000 ft ✓</text>
                   <!-- kollsman -->
-                  <rect x="60" y="516" width="150" height="20" rx="2" fill="#3a7d44"/>
+                  <rect x="60" y="516" width="150" height="20" rx="2" fill="#2f6b39"/>
                   <text x="135" y="530" font-family="JetBrains Mono, monospace" font-size="9" fill="#f4ecd6" text-anchor="middle" font-weight="700">SET 30.19" ✓</text>
 
                   <!-- ===== RIGHT: too low — true 2,700 (y=338), indicated ghost at 3,000 (y=320) ===== -->
@@ -235,21 +238,21 @@
                   <line x1="556" y1="320" x2="556" y2="338" stroke="#b53d1f" stroke-width="1.4"/>
                   <line x1="551" y1="320" x2="561" y2="320" stroke="#b53d1f" stroke-width="1.4"/>
                   <line x1="551" y1="338" x2="561" y2="338" stroke="#b53d1f" stroke-width="1.4"/>
-                  <text x="566" y="332" font-family="JetBrains Mono, monospace" font-size="8" fill="#b53d1f">300 ft high</text>
-                  <text x="566" y="316" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9a8f7a">indicated</text>
+                  <text x="566" y="332" font-family="JetBrains Mono, monospace" font-size="8" fill="#a03318">300 ft high</text>
+                  <text x="566" y="316" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#6b6250">indicated</text>
                   <text x="566" y="348" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#0c2541">true</text>
                   <!-- clearance now only 1,200 -->
                   <line x1="640" y1="338" x2="640" y2="410" stroke="#b53d1f" stroke-width="1" stroke-dasharray="3,3"/>
                   <line x1="634" y1="338" x2="646" y2="338" stroke="#b53d1f" stroke-width="1.4"/>
                   <line x1="634" y1="410" x2="646" y2="410" stroke="#b53d1f" stroke-width="1.4"/>
                   <line x1="525" y1="410" x2="640" y2="410" stroke="#b53d1f" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.6"/>
-                  <text x="600" y="368" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f" text-anchor="middle">1,200 ft</text>
-                  <text x="600" y="380" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f" text-anchor="middle">above peak</text>
+                  <text x="600" y="368" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318" text-anchor="middle">1,200 ft</text>
+                  <text x="600" y="380" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318" text-anchor="middle">above peak</text>
                   <!-- readout card -->
                   <rect x="410" y="200" width="160" height="58" rx="2" fill="#fffefa" stroke="#b53d1f" stroke-width="1"/>
                   <rect x="410" y="200" width="160" height="3" fill="#b53d1f"/>
                   <text x="420" y="219" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c2541">Reads&#160;&#160;3,000 ft</text>
-                  <text x="420" y="234" font-family="JetBrains Mono, monospace" font-size="9" fill="#b53d1f">True&#160;&#160;&#160;&#160;2,700 ft ✗</text>
+                  <text x="420" y="234" font-family="JetBrains Mono, monospace" font-size="9" fill="#a03318">True&#160;&#160;&#160;&#160;2,700 ft ✗</text>
                   <text x="420" y="249" font-family="JetBrains Mono, monospace" font-size="8" fill="#2d4360">300 ft below where you think</text>
                   <!-- kollsman -->
                   <rect x="410" y="516" width="160" height="20" rx="2" fill="#b53d1f"/>
@@ -347,7 +350,7 @@
             This table is the lookup table for every altimeter problem on a written exam. Know how to use it in both directions — altitude from pressure and pressure from altitude.
           </p>
 
-          <div style="overflow-x: auto; margin: 1.5rem 0 2rem;">
+          <div class="table-scroll" role="region" aria-label="Altimetry table" tabindex="0" style="overflow-x: auto; margin: 1.5rem 0 2rem;">
           <table class="atmo-table" style="max-width: 100%; width: 100%;">
             <thead>
               <tr><th>Altitude (ft MSL)</th><th>Pressure ("Hg)</th></tr>
@@ -481,7 +484,7 @@
                     <rect x="150" y="40" width="6" height="20" rx="3" fill="#d8cdb2" stroke="#b06a28" stroke-width="0.8"/>
                     <rect x="150" y="49" width="6" height="11" rx="3" fill="#b53d1f"/>
                     <circle cx="153" cy="62" r="5" fill="#b53d1f"/>
-                    <text x="172" y="50" font-family="Anton, sans-serif" font-size="14" letter-spacing="0.04em" fill="#b53d1f">WARM COLUMN</text>
+                    <text x="172" y="50" font-family="Anton, sans-serif" font-size="14" letter-spacing="0.04em" fill="#a03318">WARM COLUMN</text>
                     <text x="172" y="63" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2d4360">air expands · surfaces spread apart</text>
                   </g>
                   <g>
@@ -495,7 +498,7 @@
                   <!-- ground -->
                   <rect x="40" y="438" width="640" height="12" fill="#d8cdb2"/>
                   <line x1="40" y1="438" x2="680" y2="438" stroke="#0c2541" stroke-width="1.2"/>
-                  <text x="360" y="460" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#5d6f3c" text-anchor="middle">sea level</text>
+                  <text x="360" y="460" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#4d5d31" text-anchor="middle">sea level</text>
 
                   <!-- pressure surfaces: warmY (spread) → coldY (compressed), sloping down across the middle -->
                   <!-- 30.00 (near ground) -->
@@ -511,12 +514,12 @@
 
                   <!-- pressure labels -->
                   <g font-family="JetBrains Mono, monospace" font-size="9" fill="#2d4360">
-                    <text x="34" y="119" text-anchor="end" fill="#b53d1f" font-weight="700">26.00"</text>
+                    <text x="34" y="119" text-anchor="end" fill="#a03318" font-weight="700">26.00"</text>
                     <text x="34" y="185" text-anchor="end">27.00"</text>
                     <text x="34" y="253" text-anchor="end">28.00"</text>
                     <text x="34" y="319" text-anchor="end">29.00"</text>
                     <text x="34" y="369" text-anchor="end">30.00"</text>
-                    <text x="686" y="251" text-anchor="start" fill="#b53d1f" font-weight="700">26.00"</text>
+                    <text x="686" y="251" text-anchor="start" fill="#a03318" font-weight="700">26.00"</text>
                     <text x="686" y="289" text-anchor="start">27.00"</text>
                     <text x="686" y="327" text-anchor="start">28.00"</text>
                     <text x="686" y="365" text-anchor="start">29.00"</text>
@@ -541,11 +544,11 @@
                   <!-- true-altitude loss arrow -->
                   <line x1="624" y1="120" x2="624" y2="244" stroke="#b53d1f" stroke-width="1.6" marker-end="url(#ac-red)"/>
                   <line x1="618" y1="120" x2="630" y2="120" stroke="#b53d1f" stroke-width="1.2"/>
-                  <text x="636" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="#b53d1f" font-weight="700">≈1,200 ft</text>
-                  <text x="636" y="188" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#b53d1f">true lost</text>
+                  <text x="636" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="#a03318" font-weight="700">≈1,200 ft</text>
+                  <text x="636" y="188" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a03318">true lost</text>
 
                   <!-- the surface the plane holds, label -->
-                  <text x="220" y="110" font-family="Manrope, sans-serif" font-size="8.5" fill="#b53d1f" font-style="italic">constant pressure surface (26.00") = the path the aircraft flies</text>
+                  <text x="220" y="110" font-family="Manrope, sans-serif" font-size="8.5" fill="#a03318" font-style="italic">constant pressure surface (26.00") = the path the aircraft flies</text>
 
                   <rect x="1" y="1" width="718" height="558" fill="none" stroke="#b9a87a" stroke-width="0.6"/>
                 </svg>
@@ -711,13 +714,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="density-altitude.html" class="concept-nav-link">← Density Altitude</a>
           <a href="weather-charts.html" class="concept-nav-link">Weather Charts →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->

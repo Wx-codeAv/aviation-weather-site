@@ -23,13 +23,14 @@
   <link rel="stylesheet" href="../../css/main.css?v=2026-12-28b">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============== Header ============== -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand">Crosswind<span class="brand-mark">Wx</span></a>
       <div class="header-actions">
-        <nav class="site-nav" id="primary-nav">
+        <nav class="site-nav" id="primary-nav" aria-label="Main">
           <ul class="nav-links">
             <li><a href="../learn.html">Learn</a></li>
             <li><a href="../acs.html">ACS</a></li>
@@ -63,6 +64,8 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- ============== Breadcrumb ============== -->
   <div class="breadcrumb">
     <div class="container">
@@ -91,7 +94,7 @@
   </section>
 
   <!-- ============== Body ============== -->
-  <main class="concept-body">
+  <div class="concept-body">
     <div class="container concept-grid">
 
       <!-- Sidebar TOC -->
@@ -125,55 +128,55 @@
               <rect width="700" height="360" fill="#fffaf0"/>
 
               <!-- ── Level 1: Synoptic Charts ── -->
-              <rect x="50" y="18" width="600" height="46" fill="#4a7ba6" rx="2"/>
-              <text x="76" y="36" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(244,236,214,0.7)" letter-spacing="0.14em">LEVEL 01</text>
+              <rect x="50" y="18" width="600" height="46" fill="#33618a" rx="2"/>
+              <text x="76" y="36" font-family="JetBrains Mono,monospace" font-size="9" fill="#f4ecd6" letter-spacing="0.14em">LEVEL 01</text>
               <text x="76" y="52" font-family="Anton,sans-serif" font-size="14" fill="#f4ecd6" letter-spacing="0.04em">SYNOPTIC CHARTS</text>
-              <text x="580" y="46" font-family="Manrope,sans-serif" font-size="9.5" fill="rgba(244,236,214,0.8)" text-anchor="end">Surface Analysis · Prog Charts · Upper-Level Charts</text>
+              <text x="580" y="46" font-family="Manrope,sans-serif" font-size="9.5" fill="#f4ecd6" text-anchor="end">Surface Analysis · Prog Charts · Upper-Level Charts</text>
 
               <!-- connector -->
               <polygon points="348,66 352,66 352,76 348,76" fill="#b9a87a"/>
 
               <!-- ── Level 2: Regional Forecasts ── -->
-              <rect x="75" y="78" width="550" height="46" fill="#3a6e8a" rx="2"/>
-              <text x="101" y="96" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(244,236,214,0.7)" letter-spacing="0.14em">LEVEL 02</text>
+              <rect x="75" y="78" width="550" height="46" fill="#336179" rx="2"/>
+              <text x="101" y="96" font-family="JetBrains Mono,monospace" font-size="9" fill="#f4ecd6" letter-spacing="0.14em">LEVEL 02</text>
               <text x="101" y="112" font-family="Anton,sans-serif" font-size="14" fill="#f4ecd6" letter-spacing="0.04em">REGIONAL FORECASTS</text>
-              <text x="560" y="106" font-family="Manrope,sans-serif" font-size="9.5" fill="rgba(244,236,214,0.8)" text-anchor="end">GFA · AFD · Winds &amp; Temps Aloft</text>
+              <text x="560" y="106" font-family="Manrope,sans-serif" font-size="9.5" fill="#f4ecd6" text-anchor="end">GFA · AFD · Winds &amp; Temps Aloft</text>
 
               <!-- connector -->
               <polygon points="348,126 352,126 352,136 348,136" fill="#b9a87a"/>
 
               <!-- ── Level 3: Hazard Advisories ── -->
               <rect x="100" y="138" width="500" height="46" fill="#8f3218" rx="2"/>
-              <text x="126" y="156" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(244,236,214,0.7)" letter-spacing="0.14em">LEVEL 03</text>
+              <text x="126" y="156" font-family="JetBrains Mono,monospace" font-size="9" fill="#f4ecd6" letter-spacing="0.14em">LEVEL 03</text>
               <text x="126" y="172" font-family="Anton,sans-serif" font-size="14" fill="#f4ecd6" letter-spacing="0.04em">HAZARD ADVISORIES</text>
-              <text x="538" y="166" font-family="Manrope,sans-serif" font-size="9.5" fill="rgba(244,236,214,0.8)" text-anchor="end">SIGMETs · Convective SIGMETs · AIRMETs</text>
+              <text x="538" y="166" font-family="Manrope,sans-serif" font-size="9.5" fill="#f4ecd6" text-anchor="end">SIGMETs · Convective SIGMETs · AIRMETs</text>
 
               <!-- connector -->
               <polygon points="348,186 352,186 352,196 348,196" fill="#b9a87a"/>
 
               <!-- ── Level 4: Airport-Specific ── -->
               <rect x="125" y="198" width="450" height="46" fill="#4a5e2a" rx="2"/>
-              <text x="151" y="216" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(244,236,214,0.7)" letter-spacing="0.14em">LEVEL 04</text>
+              <text x="151" y="216" font-family="JetBrains Mono,monospace" font-size="9" fill="#f4ecd6" letter-spacing="0.14em">LEVEL 04</text>
               <text x="151" y="232" font-family="Anton,sans-serif" font-size="14" fill="#f4ecd6" letter-spacing="0.04em">AIRPORT-SPECIFIC</text>
-              <text x="514" y="226" font-family="Manrope,sans-serif" font-size="9.5" fill="rgba(244,236,214,0.8)" text-anchor="end">METAR · TAF · ATIS</text>
+              <text x="514" y="226" font-family="Manrope,sans-serif" font-size="9.5" fill="#f4ecd6" text-anchor="end">METAR · TAF · ATIS</text>
 
               <!-- connector -->
               <polygon points="348,246 352,246 352,256 348,256" fill="#b9a87a"/>
 
               <!-- ── Level 5: Real-Time ── -->
               <rect x="150" y="258" width="400" height="46" fill="#0c2541" rx="2"/>
-              <text x="176" y="276" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(244,236,214,0.7)" letter-spacing="0.14em">LEVEL 05</text>
+              <text x="176" y="276" font-family="JetBrains Mono,monospace" font-size="9" fill="#f4ecd6" letter-spacing="0.14em">LEVEL 05</text>
               <text x="176" y="292" font-family="Anton,sans-serif" font-size="14" fill="#f4ecd6" letter-spacing="0.04em">REAL-TIME EN ROUTE</text>
-              <text x="490" y="286" font-family="Manrope,sans-serif" font-size="9.5" fill="rgba(244,236,214,0.8)" text-anchor="end">PIREPs · NOTAMs</text>
+              <text x="490" y="286" font-family="Manrope,sans-serif" font-size="9.5" fill="#f4ecd6" text-anchor="end">PIREPs · NOTAMs</text>
 
               <!-- Left axis label -->
-              <text x="28" y="185" font-family="Anton,sans-serif" font-size="9" fill="#b9a87a" text-anchor="middle" letter-spacing="0.1em" transform="rotate(-90,28,185)">BIG PICTURE → SPECIFIC</text>
+              <text x="28" y="185" font-family="Anton,sans-serif" font-size="9" fill="#6b5d33" text-anchor="middle" letter-spacing="0.1em" transform="rotate(-90,28,185)">BIG PICTURE → SPECIFIC</text>
 
               <!-- Right axis label -->
-              <text x="675" y="185" font-family="Anton,sans-serif" font-size="9" fill="#b9a87a" text-anchor="middle" letter-spacing="0.1em" transform="rotate(90,675,185)">DAYS AHEAD → NOW</text>
+              <text x="675" y="185" font-family="Anton,sans-serif" font-size="9" fill="#6b5d33" text-anchor="middle" letter-spacing="0.1em" transform="rotate(90,675,185)">DAYS AHEAD → NOW</text>
 
               <!-- Bottom note -->
-              <text x="350" y="330" font-family="Manrope,sans-serif" font-size="8.5" fill="#888" text-anchor="middle">Work top to bottom. Each level narrows the picture.</text>
+              <text x="350" y="330" font-family="Manrope,sans-serif" font-size="8.5" fill="#636363" text-anchor="middle">Work top to bottom. Each level narrows the picture.</text>
 
               <!-- Outer border -->
               <rect x="1" y="1" width="698" height="358" fill="none" stroke="#b9a87a" stroke-width="0.5"/>
@@ -195,7 +198,7 @@
 
           <div class="ladder-product-row">
             <div class="ladder-product">
-              <span class="ladder-product-tag" style="background:#4a7ba6;">Surface Analysis Chart</span>
+              <span class="ladder-product-tag" style="background:#33618a;">Surface Analysis Chart</span>
               <ul class="hazard-list">
                 <li>Current positions of Highs, Lows, and fronts across the country</li>
                 <li>Isobar spacing tells you wind strength — tightly packed = strong winds</li>
@@ -203,7 +206,7 @@
               </ul>
             </div>
             <div class="ladder-product">
-              <span class="ladder-product-tag" style="background:#4a7ba6;">Prog Charts (12/24/36/48hr)</span>
+              <span class="ladder-product-tag" style="background:#33618a;">Prog Charts (12/24/36/48hr)</span>
               <ul class="hazard-list">
                 <li>Where fronts and pressure systems will be at each valid time</li>
                 <li>Lower panel shows IFR/MVFR shading and precipitation symbols</li>
@@ -211,7 +214,7 @@
               </ul>
             </div>
             <div class="ladder-product">
-              <span class="ladder-product-tag" style="background:#4a7ba6;">Upper-Level Charts (300/500mb)</span>
+              <span class="ladder-product-tag" style="background:#33618a;">Upper-Level Charts (300/500mb)</span>
               <ul class="hazard-list">
                 <li>500mb is the steering level — explains why surface systems move the way they do</li>
                 <li>300mb shows jet stream position and CAT risk zones</li>
@@ -436,13 +439,15 @@
         </section>
 
         <!-- Bottom nav -->
-        <nav class="concept-nav-bottom">
+        <nav class="concept-nav-bottom" aria-label="Previous and next lesson">
           <a href="weather-charts.html" class="concept-nav-link">← Weather Charts</a>
           <a href="pireps.html" class="concept-nav-link">PIREPs →</a>
         </nav>
 
       </article>
     </div>
+  </div>
+
   </main>
 
   <!-- ============== Footer ============== -->
