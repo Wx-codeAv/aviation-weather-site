@@ -10,6 +10,11 @@
 // in pages/decoder.html. tests/live-weather.test.js checks that the two match.
 const LIVE_WEATHER_URL = '';
 
+// The service answers only this site. Anywhere else, such as the conference copy on a laptop, every lookup would fail,
+// so the lookup doesn't appear. Don't add a switch: to test locally, load this address in a test browser and route it
+// to the local files.
+const LIVE_SITE = 'https://crosswindwx.com';
+
 const LIVE_MINUTE = 60000;
 const LIVE_HOUR = 60 * LIVE_MINUTE;
 const METAR_OLD_MS = 75 * LIVE_MINUTE;
@@ -305,7 +310,7 @@ function liveWake() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const box = liveEl('live-lookup');
-  if (!LIVE_WEATHER_URL || !box) return;
+  if (!LIVE_WEATHER_URL || location.origin !== LIVE_SITE || !box) return;
   box.hidden = false;
   liveEl('live-go').addEventListener('click', liveLookup);
   liveEl('live-id').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); liveLookup(); } });

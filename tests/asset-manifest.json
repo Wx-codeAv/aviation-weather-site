@@ -2,7 +2,7 @@
   "version": "2026-12-28e",
   "files": {
     "css/main.css": "4f3c3bdcc436f299d8abdc284ed3345d102198a7bd438d740604ebdfd652714a",
-    "js/live-weather.js": "0de845e54f025ec9a4e0dcf981680ed9f8972bea4dc2ca101ac4a5aa5293d6dc",
+    "js/live-weather.js": "0e23e22a473c99eabd7f1e2205ec5066690963cc5c5040ceaa574ce9a409a24e",
     "js/main.js": "4d5fc2595fbf3671ebd0bdf897cf0714f6062df65c67f368d361f9e5f790e53b",
     "js/metar-decoder.js": "039d7cebc67b350312ebd0d4fca55422c8166fcd909b457bb32899cfff210b98",
     "js/minimums-check.js": "228d2a8e6c14cdc990666df5e49829e0e5a086216d9240906fd072ec5361ce38",

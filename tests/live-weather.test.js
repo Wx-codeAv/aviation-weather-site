@@ -11,6 +11,7 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const PAGE = read('pages/decoder.html');
 const SOURCE = read('js/live-weather.js');
 const ADDRESS = 'https://lookup.example.workers.dev';
+const SITE = 'https://crosswindwx.com';
 const MIN = 60000, HOUR = 60 * MIN;
 const NOON = Date.UTC(2026, 11, 28, 12);
 
@@ -29,7 +30,7 @@ const ok = (body) => ({ ok: true, json: async () => body });
 
 const MINIMUMS = read('js/minimums-check.js').match(/MINIMUMS_KEY = '([^']+)'/)[1];
 
-function makePage({ address = ADDRESS, serverNow = NOON, deviceNow = serverNow, saved = null } = {}) {
+function makePage({ address = ADDRESS, serverNow = NOON, deviceNow = serverNow, saved = null, origin = SITE, search = '' } = {}) {
   const els = {}, listeners = {}, timers = [], scrolled = [];
   const clock = { server: serverNow, wall: deviceNow, steady: 1000 };
   const on = (target) => (type, fn) => { (listeners[`${target}:${type}`] = listeners[`${target}:${type}`] || []).push(fn); };
@@ -50,7 +51,7 @@ function makePage({ address = ADDRESS, serverNow = NOON, deviceNow = serverNow, 
   class FakeDate extends Date { constructor(...a) { super(...(a.length ? a : [clock.wall])); } static now() { return clock.wall; } }
   const requests = [];
   const context = {
-    console, URLSearchParams, AbortController, SyntaxError, document, location: { search: '' }, Date: FakeDate, performance: { now: () => clock.steady },
+    console, URLSearchParams, AbortController, SyntaxError, document, location: { ...Object.fromEntries(['origin', 'protocol', 'host', 'hostname', 'port'].map((k) => [k, origin === 'null' ? '' : new URL(origin)[k]])), origin, href: `${origin}/pages/decoder.html${search}`, search, hash: '' }, Date: FakeDate, performance: { now: () => clock.steady },
     localStorage: { getItem: (key) => (saved && key === MINIMUMS ? JSON.stringify(saved) : null), setItem() {} },
     addEventListener: on('window'), setInterval: (fn, ms) => { timers.push({ fn, ms }); }, requestAnimationFrame: (f) => f(),
     setTimeout: (fn, ms) => { const t = { fn, ms, once: true }; timers.push(t); return t; }, clearTimeout: (t) => { if (t) t.off = true; },
@@ -112,6 +113,45 @@ test('with no address, the lookup stays hidden, does nothing, and pasting works'
   page.fire('btn-decode:click');
   assert.ok(page.shows('decoder-output'));
   assert.equal(page.shows('live-status'), false);
+});
+
+// The lookup service answers only https://crosswindwx.com, so anywhere else every lookup would fail.
+// There is no switch for local testing. Load the page as https://crosswindwx.com and route it to the local files instead.
+for (const [where, origin, search = ''] of [
+  ['the laptop conference copy', 'http://127.0.0.1:8000'],
+  ['the conference copy with extras in its address', 'http://127.0.0.1:8000', '?live=1&debug=1&origin=https://crosswindwx.com'],
+  ['localhost', 'http://localhost:8000'],
+  ['a file opened from disk', 'null'],
+  ['the site without https', 'http://crosswindwx.com'],
+  ['the www address', 'https://www.crosswindwx.com'],
+  ['another port', 'https://crosswindwx.com:8443'],
+  ['a lookalike address', 'https://crosswindwx.com.example.com'],
+]) {
+  test(`the lookup stays hidden and does nothing on ${where}`, async () => {
+    const page = makePage({ origin, search });
+    assert.equal(page.el('live-lookup').hidden, true);
+    assert.equal(page.listeners['live-go:click'], undefined);
+    assert.equal(page.timers.length, 0);
+    await page.look('KMCI');
+    assert.equal(page.requests.length, 0);
+  });
+}
+
+test('pasting works the same on the site and on the conference copy', () => {
+  const results = [SITE, 'http://127.0.0.1:8000'].map((origin) => {
+    const page = makePage({ origin, saved: { ceiling: 3000, visibility: 5, crosswind: 8, wind: 15, gusts: 20 } });
+    page.el('metar-input').value = 'METAR KMCI 281153Z 27018G25KT 3SM BR BKN015 08/M05 A3010';
+    page.fire('btn-decode:click');
+    assert.ok(page.shows('decoder-output'));
+    page.fire('tab-taf:click');
+    page.el('taf-input').value = 'TAF KMCI 281120Z 2812/2912 18010KT P6SM BKN020 FM281800 20015KT 2SM BR OVC008';
+    page.fire('btn-decode-taf:click');
+    assert.ok(page.shows('taf-output'));
+    const ids = ['cat-badge', 'decoder-output', 'decoder-error', 'minimums-check', 'taf-output', 'taf-error', 'taf-station', 'taf-timeline', 'taf-slider', 'taf-mins'];
+    return JSON.stringify(ids.map((id) => [id, page.el(id).hidden, page.el(id).textContent, page.el(id).innerHTML]));
+  });
+  assert.match(results[0], /IFR/);
+  assert.equal(results[1], results[0]);
 });
 
 // ── A good answer ──

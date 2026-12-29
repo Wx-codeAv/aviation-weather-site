@@ -93,6 +93,9 @@ Approved by the project author on 2026-12-28: one small Cloudflare Worker that p
 - It covers all airports, not only U.S. ones.
 - It stores nothing, logs nothing, and holds no secrets.
 - Pasting a report must always work without it.
+- A METAR 75 minutes old is "old" and gets an amber warning.
+- A METAR over 2 hours old is "too old". The page shows only its raw text and age, with no decode, no flight category, and no minimums result.
+- A TAF that is still valid but was issued more than 8 hours ago gets an amber warning.
 - Any other server-side feature needs its own approval.
 
 ## What to push back on
