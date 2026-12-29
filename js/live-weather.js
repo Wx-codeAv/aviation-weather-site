@@ -8,7 +8,7 @@
 // The one place the lookup service's address goes, with no path: 'https://name.example.workers.dev'
 // While it is empty, the lookup doesn't appear. When you set it, add the same address to connect-src
 // in pages/decoder.html. tests/live-weather.test.js checks that the two match.
-const LIVE_WEATHER_URL = '';
+const LIVE_WEATHER_URL = 'https://crosswindwx-weather.crosswindwx.workers.dev';
 
 // The service answers only this site. Anywhere else, such as the conference copy on a laptop, every lookup would fail,
 // so the lookup doesn't appear. Don't add a switch: to test locally, load this address in a test browser and route it
